@@ -1,7 +1,7 @@
 // An illustrated map of Paris (simplified, fictional pins): zoom and pan, place names, plate pins and a sheet at the
 // bottom for the selected restaurant. Drawn with simple shapes and the design system colors.
 // Not a design system component yet (missing component "Map", B190).
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ZoomControls } from "@ds/components";
 import type { Restaurant } from "./data";
 
@@ -62,12 +62,13 @@ export function ParisMap({ restaurants, selectedId, onSelect, children }: MapPro
     }, 0);
   };
   const select = (id: string) => {
-    if (drag.current?.moved) return;
-    onSelect(id);
-    // Keep the chosen pin above the sheet: put it in the upper part of the map.
-    const r = restaurants.find((p) => p.id === id);
-    if (r) setCenter({ x: r.x, y: r.y + h * 0.22 });
+    if (!drag.current?.moved) onSelect(id);
   };
+  // A selected restaurant (tapped on the map, or found by the search) is kept above the sheet: in the upper part of the map.
+  useEffect(() => {
+    const r = restaurants.find((p) => p.id === selectedId);
+    if (r) setCenter({ x: r.x, y: r.y + h * 0.22 });
+  }, [selectedId]);
   const selected = restaurants.find((r) => r.id === selectedId);
 
   return (
@@ -140,7 +141,11 @@ export function ParisMap({ restaurants, selectedId, onSelect, children }: MapPro
           );
         })}
         {selected && (
-          <g className="hungry-pin-bubble" transform={`translate(${selected.x} ${selected.y - 34})`} aria-hidden="true">
+          <g
+            className="hungry-pin-bubble"
+            transform={`translate(${selected.x} ${selected.y < 110 ? selected.y + 36 : selected.y - 34})`}
+            aria-hidden="true"
+          >
             <rect x={-(selected.name.length * 3.4 + 10)} y="-11" width={selected.name.length * 6.8 + 20} height="22" rx="11" />
             <text textAnchor="middle" y="4">
               {selected.name}

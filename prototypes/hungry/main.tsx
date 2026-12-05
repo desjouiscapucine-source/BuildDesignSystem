@@ -1,6 +1,6 @@
 // Hungry — two iPhone screens to book a restaurant table in under 5 minutes (B190).
 // Built only with components from "@ds/components", inside the shared Screen layout.
-import { StrictMode, useMemo, useState } from "react";
+import { StrictMode, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../_shared/setup";
 import "./main.css";
@@ -35,6 +35,12 @@ function ChooseRestaurant({ onChoose }: { onChoose: (restaurant: Restaurant) => 
   const [district, setDistrict] = useState(ALL);
   const [cuisine, setCuisine] = useState(ALL);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [suggesting, setSuggesting] = useState(false);
+
+  const matches = (r: Restaurant, text: string) =>
+    [r.name, r.cuisine, r.district].some((field) => field.toLowerCase().includes(text.trim().toLowerCase()));
+  // Suggestions under the search field, from the first letter: name, with the cuisine and the district.
+  const suggestions = useMemo(() => (query.trim() ? restaurants.filter((r) => matches(r, query)) : []), [query]);
 
   const shown = useMemo(
     () =>
@@ -42,12 +48,13 @@ function ChooseRestaurant({ onChoose }: { onChoose: (restaurant: Restaurant) => 
         (r) =>
           (district === ALL || r.district === district) &&
           (cuisine === ALL || r.cuisine === cuisine) &&
-          r.name.toLowerCase().includes(query.trim().toLowerCase()),
+          matches(r, query),
       ),
     [query, district, cuisine],
   );
   // A pin hidden by the filters is no longer selected.
-  const selected = shown.find((r) => r.id === selectedId);
+  // A restaurant found by the search is already selected: the one chosen in the suggestions, or the only result.
+  const selected = shown.find((r) => r.id === selectedId) ?? (shown.length === 1 ? shown[0] : undefined);
 
   return (
     <>
@@ -55,7 +62,45 @@ function ChooseRestaurant({ onChoose }: { onChoose: (restaurant: Restaurant) => 
         <HungryLogo />
       </div>
       <Screen title="Restaurants" subtitle="Réservez en moins de 5 minutes">
-        <TextInput type="search" placeholder="Rechercher un restaurant" value={query} onChange={setQuery} />
+        <div className="hungry-search">
+          <TextInput
+            type="search"
+            placeholder="Rechercher un restaurant"
+            value={query}
+            onChange={(value) => {
+              setQuery(value);
+              setSuggesting(true);
+            }}
+            onFocus={() => setSuggesting(true)}
+            onBlur={() => setTimeout(() => setSuggesting(false), 150)} // after the click on a suggestion
+            onKeyDown={(event) => {
+              if (event.key === "Escape") setSuggesting(false);
+            }}
+          />
+          {suggesting && suggestions.length > 0 && (
+            // The list never takes the focus from the field (onMouseDown), so the field keeps its text and caret.
+            <ul className="hungry-suggestions" aria-label="Suggestions" onMouseDown={(event) => event.preventDefault()}>
+              {suggestions.map((r) => (
+                <li key={r.id}>
+                  <button
+                    type="button"
+                    className="hungry-suggestion"
+                    onClick={() => {
+                      setQuery(r.name);
+                      setSelectedId(r.id);
+                      setSuggesting(false);
+                    }}
+                  >
+                    <span className="ds-text-label">{r.name}</span>
+                    <span className="ds-text-body-sm hungry-suggestion-detail">
+                      {r.cuisine} · {r.district}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
         <div className="hungry-filters">
           <Select
             label="Quartier"
@@ -205,25 +250,50 @@ function Book({ restaurant, onBack }: { restaurant: Restaurant; onBack: () => vo
   );
 }
 
+type ScreenName = "list" | "book";
+
+/** The journey on one phone: restaurants, then the booking, then back to the restaurants. */
 function Prototype() {
+  const [screen, setScreen] = useState<ScreenName>("list");
   const [restaurant, setRestaurant] = useState<Restaurant>(restaurants[0]);
   const [bookKey, setBookKey] = useState(0);
+  const scroller = useRef<HTMLDivElement>(null);
+
+  const goTo = (next: ScreenName) => {
+    setScreen(next);
+    scroller.current?.scrollTo({ top: 0 }); // the screen scrolls inside the phone, under the status bar
+  };
   const choose = (r: Restaurant) => {
     setRestaurant(r);
-    setBookKey((k) => k + 1);
+    setBookKey((k) => k + 1); // a new booking starts empty
+    goTo("book");
   };
+
+  // Both screens stay mounted: the search and the filters of screen 1 are kept when the user comes back.
   return (
-    <div className="hungry-stage">
-      <div className="hungry-phone-wrap">
-        <p className="ds-text-label hungry-phone-label">Écran 1 — Choisir un restaurant</p>
+    <div className="hungry-stage hungry-stage--single">
+      <div className="hungry-device">
         <div className="hungry-phone">
-          <ChooseRestaurant onChoose={choose} />
-        </div>
-      </div>
-      <div className="hungry-phone-wrap">
-        <p className="ds-text-label hungry-phone-label">Écran 2 — Réserver une table</p>
-        <div className="hungry-phone">
-          <Book key={bookKey} restaurant={restaurant} onBack={() => window.scrollTo({ top: 0 })} />
+          <div className="hungry-statusbar" aria-hidden="true">
+            <span className="ds-text-label hungry-statusbar-time">9:41</span>
+            <span className="hungry-island" />
+            <span className="hungry-statusbar-icons">
+              <span className="ds-icon">signal_cellular_alt</span>
+              <span className="ds-icon">wifi</span>
+              <span className="ds-icon">battery_full</span>
+            </span>
+          </div>
+          <div className="hungry-scroll" ref={scroller}>
+            <div hidden={screen !== "list"}>
+              <ChooseRestaurant onChoose={choose} />
+            </div>
+            <div hidden={screen !== "book"}>
+              <Book key={bookKey} restaurant={restaurant} onBack={() => goTo("list")} />
+            </div>
+          </div>
+          <div className="hungry-home" aria-hidden="true">
+            <span className="hungry-home-bar" />
+          </div>
         </div>
       </div>
     </div>

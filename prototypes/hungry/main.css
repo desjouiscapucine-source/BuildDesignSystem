@@ -65,8 +65,84 @@
 .hungry-pin-bubble text { fill: var(--color-text-inverse); font-family: var(--typography-label-sm-family); font-size: var(--typography-label-sm-size); font-weight: var(--typography-label-sm-weight); }
 .hungry-pin:focus-visible { outline: none; }
 .hungry-pin:focus-visible .hungry-pin-rim { stroke: var(--color-border-focus); stroke-width: var(--border-width-4); }
-.hungry-map-zoom { position: absolute; top: var(--space-8); left: var(--space-8); background: var(--color-background-surface); border-radius: var(--radius-8); box-shadow: var(--shadow-dropdown); }
+.hungry-map-zoom { position: absolute; top: var(--space-8); right: var(--space-8); background: var(--color-background-surface); border-radius: var(--radius-8); box-shadow: var(--shadow-dropdown); }
 .hungry-map-sheet { position: absolute; left: var(--space-8); right: var(--space-8); bottom: var(--space-8); box-shadow: var(--shadow-panel); border-radius: var(--radius-8); background: var(--color-background-surface); }
 .hungry-map-hint { margin: 0; padding: var(--space-8) var(--space-16); text-align: center; color: var(--color-text-secondary); }
 
 .hungry-plate-rim--flat { filter: none; }
+
+.hungry-stage--single { justify-content: center; }
+
+/* iPhone device around the screen: bezel, dynamic island, status bar and home indicator (tokens only). */
+.hungry-device {
+  padding: calc(var(--space-8) + var(--space-4));
+  background: var(--color-background-inverse);
+  border-radius: calc(var(--space-16) * 3.5);
+  box-shadow: var(--shadow-panel);
+}
+.hungry-stage--single .hungry-phone {
+  border: none;
+  border-radius: calc(var(--space-16) * 3);
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+}
+/* The phone has the height of the screen (the fold): the status bar and the home indicator stay, the screen scrolls between them. */
+.hungry-stage--single .hungry-phone { height: var(--size-viewport-mobile-height); min-height: 0; }
+.hungry-scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
+.hungry-scroll::-webkit-scrollbar { display: none; }
+.hungry-statusbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(var(--space-40) + var(--space-8));
+  padding: 0 var(--space-32);
+}
+.hungry-statusbar-time { color: var(--color-text-primary); }
+.hungry-statusbar-icons { display: flex; align-items: center; gap: var(--space-4); color: var(--color-icon-primary); }
+.hungry-statusbar-icons .ds-icon { font-size: var(--icon-size-16); }
+.hungry-island {
+  position: absolute;
+  left: 50%;
+  top: var(--space-8);
+  width: calc(var(--space-64) * 2);
+  height: calc(var(--space-32) + var(--space-4));
+  transform: translateX(-50%);
+  border-radius: var(--space-64);
+  background: var(--color-background-inverse);
+}
+.hungry-home { display: flex; justify-content: center; padding: var(--space-8) 0; }
+.hungry-home-bar { width: calc(var(--space-64) * 2); height: var(--border-width-4); border-radius: var(--space-64); background: var(--color-background-inverse); }
+
+/* Search field with suggestions under it. */
+.hungry-search { position: relative; }
+.hungry-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: var(--z-index-dropdown);
+  margin: var(--space-4) 0 0;
+  padding: var(--space-4);
+  list-style: none;
+  background: var(--color-background-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-8);
+  box-shadow: var(--shadow-dropdown);
+}
+.hungry-suggestion {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: var(--space-8) var(--space-8);
+  border: none;
+  border-radius: var(--radius-4);
+  background: none;
+  color: var(--color-text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+.hungry-suggestion:hover { background: var(--color-background-subtle); }
+.hungry-suggestion-detail { color: var(--color-text-secondary); }

@@ -2234,6 +2234,10 @@
         {
           "feedback": "Hungry mockup: two iPhone screens (restaurants as a list or on an illustrated map with zoom, booking with the unavailable time slot message and the confirmation). Logo: a bitten plate with a kawaii face and the word. Mascot: a plate with cutlery, in three states. Button text centered. Screens, logo and mascot exported to Figma. Validated as is.",
           "decision": "validated"
+        },
+        {
+          "feedback": "The prototype is now one clickable iPhone: restaurants (list or map) then booking, with the device frame (island, status bar, home indicator), a screen that scrolls inside the phone, search suggestions under the field (name, cuisine and district), and the restaurant found by the search already selected on the map. Validated as is.",
+          "decision": "validated"
         }
       ],
       "components": [
@@ -2248,6 +2252,7 @@
       ],
       "missingComponents": [
         "Map",
+        "Autocomplete (search suggestions)",
         "Date picker",
         "Number-of-people stepper",
         "Alert message",

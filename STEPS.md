@@ -6828,3 +6828,21 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `prototypes/hungry/` (`main.tsx`, `main.css`, `Mascot.tsx`, `Map.tsx`, `data.ts`, `index.html`, `spec.md`), `projects/restaurant-booking-ios/project.json`, `backlog/backlog.json`, `audits/2026-12-05-B190-4.md`, `STEPS.md`
+
+---
+
+## Step B190-5 — Restaurant booking iOS: one clickable iPhone
+
+**Date:** 2026-12-05
+
+**What was done**
+- The prototype `prototypes/hungry/` is now one clickable journey on a single phone (chosen by the Design System Lead, option 2): restaurants (list or map) → "Réserver" → booking → confirmation → back to the restaurants, which keep their search and filters.
+- Device frame around the screen (asked by the Design System Lead): bezel, dynamic island, status bar (9:41 and icons) and home indicator, with tokens only.
+- The phone has the height of the fold (the design system mobile frame, 812 px): the screen scrolls inside the phone, between the status bar and the home indicator; the logo and the title scroll with the screen (decided by the Design System Lead).
+- Search suggestions under the field (decided by the Design System Lead): from the first letter, the name with the cuisine and the district; the search matches the three; tapping a suggestion fills the field and filters the list and the map.
+- A restaurant found by the search is already selected on the map (the one chosen in the suggestions, or the only result); the map moves to show it above the sheet. The zoom controls moved to the top right, and the name bubble goes under the pin when the pin is high.
+- Ticket B190: missing component "Autocomplete (search suggestions)" added, second iteration `validated`.
+- Compliance audit: carry-over, 0 new finding, 19 open findings all covered by existing tickets. Question left to the Design System Lead: is the device frame a component, a shared prototype helper, or neither?
+
+**Files**
+- `prototypes/hungry/` (`main.tsx`, `main.css`, `Map.tsx`, `spec.md`), `backlog/backlog.json`, `audits/2026-12-05-B190-5.md`, `STEPS.md`
