@@ -6764,3 +6764,19 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `docs/src/pages/ProjectPage.tsx`, `docs/src/projects.ts`, `docs/src/docs.css`, `.claude/skills/card/SKILL.md`, `.claude/skills/navigation/SKILL.md`, `backlog/backlog.json`, `audits/2026-12-05-B189-1.md`, `STEPS.md`
+
+---
+
+## Step B190-1 — Restaurant booking iOS: persona and service blueprint
+
+**Date:** 2026-12-05
+
+**What was done**
+- Branch `project/restaurant-booking-ios`, ticket B190 reserved (Prototypes, high, not planned): two iPhone (iOS) screens to book a restaurant in under 5 minutes, for Parisians. Brief started (step 1 persona, step 2 user journey).
+- Persona **Camille**, written from what the Design System Lead said in the chat: senior manager in Paris, 30-40 years old, 3,500 EUR salary; books a table for a colleague's farewell party (5 people), 3 days before, in the metro on the way home; no time to call restaurants; needs to see availability right away and be sure the booking is confirmed. Name proposed by Claude and approved.
+- Service blueprint, need and 5 steps validated by the Design System Lead (Decide to book, Choose a restaurant, Check availability, Book, Receive the confirmation); the cells proposed by Claude (physical evidence, user actions, front stage) kept as proposed; back stage, support processes and emotions left empty on purpose.
+- The Design System Lead asked for the blueprint as a table on the site: ticket B191 reserved on `governance/blueprint-table` (Tooling, high, not planned), worked in the Gouvernance conversation.
+- Compliance audit: carry-over, 0 new finding, 19 open findings all covered by existing tickets.
+
+**Files**
+- `projects/restaurant-booking-ios/project.json`, `backlog/backlog.json`, `audits/2026-12-05-B190-1.md`, `STEPS.md`

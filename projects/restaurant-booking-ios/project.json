@@ -1,0 +1,49 @@
+{
+  "name": "Restaurant booking iOS",
+  "lead": "Book a table on iPhone in under 5 minutes",
+  "ticket": "B190",
+  "persona": {
+    "name": "Camille",
+    "role": "Parisian senior manager, 30-40 years old, 3,500 EUR salary.",
+    "goals": "Book a table in a restaurant in under 5 minutes, from a choice of restaurants. Has to find a restaurant for a colleague's farewell party.",
+    "frustrations": "Works a lot and has no time to call restaurants.",
+    "contextOfUse": "iPhone (iOS), in the metro on the way home from work, 3 days before the restaurant, booking for 5 people (farewell party with colleagues).",
+    "needs": "See availability right away, and be sure the booking is confirmed."
+  },
+  "blueprint": {
+    "user": "Camille",
+    "steps": [
+      {
+        "title": "Decide to book",
+        "physicalEvidence": "iPhone, metro",
+        "userActions": "Opens the app on the way home from work.",
+        "painPoints": "Has no time to call restaurants."
+      },
+      {
+        "title": "Choose a restaurant",
+        "physicalEvidence": "Screen 1: choice of restaurants",
+        "userActions": "Browses the restaurants and picks one.",
+        "frontStage": "Shows a list of restaurants."
+      },
+      {
+        "title": "Check availability",
+        "physicalEvidence": "Available time slots",
+        "userActions": "Looks at the time slots, 3 days before.",
+        "frontStage": "Shows the availability right away."
+      },
+      {
+        "title": "Book",
+        "physicalEvidence": "Screen 2: booking",
+        "userActions": "Gives the date, the time and 5 people, then confirms.",
+        "frontStage": "Records the booking request."
+      },
+      {
+        "title": "Receive the confirmation",
+        "physicalEvidence": "Confirmation message",
+        "userActions": "Reads the confirmation.",
+        "frontStage": "Confirms the booking.",
+        "painPoints": "Needs to be sure the booking is confirmed."
+      }
+    ]
+  }
+}
