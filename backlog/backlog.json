@@ -2218,15 +2218,40 @@
       "id": "B190",
       "title": "Project: restaurant booking on iPhone (2 screens, under 5 minutes)",
       "category": "Prototypes",
-      "status": "in-progress",
+      "status": "done",
       "origin": "decided",
       "priority": "high",
       "description": "Two iPhone (iOS) screens that let Parisians book a table in a restaurant in under 5 minutes, with a choice of restaurants.",
       "why": "The Design System Lead gave this brief on 2026-12-05: Parisian senior managers (30-40 years old, 3,500 EUR salary) want to book a restaurant fast and from a choice of restaurants.",
-      "scope": "Included: the brief steps in order (persona, user journey, user flow, benchmark), each validated by the Design System Lead, then the design of two iPhone screens in the UX playground (B130). Outputs kept in projects/restaurant-booking-ios/project.json. Not included: anything outside the two screens; decisions still to ask: which two screens, what the 5 minutes cover, whether search and filters are in scope, iOS adaptations of the components.",
+      "scope": "Included: the brief steps in order (persona, user journey, user flow, benchmark), each validated by the Design System Lead, then the design of two iPhone screens in Figma (file All project, page Use case). Outputs kept in projects/restaurant-booking-ios/project.json and in Figma. Decisions of the Design System Lead (2026-12-05): the app is called Hungry; warm playful style, with the design system colors; the logo is the word Hungry whose H bars are a fork and a knife, in the brand brown; the mascot is a plate with a face and cutlery, in three states (neutral, happy, sorry), used as an illustration in the screens (confirmation, time slot no longer available); the screens are designed in Figma. Not included: anything outside the two screens; decisions still to ask: the content of the screens (restaurants, copy), the compact logo for screen 1, the integration of the design system components in Figma.",
       "doneWhen": [
         "The persona, the user journey, the user flow and the benchmark are validated and written in projects/restaurant-booking-ios/project.json.",
-        "The two iPhone screens are designed in the UX playground and validated by the Design System Lead."
+        "The Hungry logo and mascot are validated in Figma.",
+        "The two iPhone screens are designed in Figma and validated by the Design System Lead."
+      ],
+      "prototype": "hungry",
+      "iterations": [
+        {
+          "feedback": "Hungry mockup: two iPhone screens (restaurants as a list or on an illustrated map with zoom, booking with the unavailable time slot message and the confirmation). Logo: a bitten plate with a kawaii face and the word. Mascot: a plate with cutlery, in three states. Button text centered. Screens, logo and mascot exported to Figma. Validated as is.",
+          "decision": "validated"
+        }
+      ],
+      "components": [
+        "Button",
+        "Card",
+        "IconButton",
+        "Select",
+        "Tabs",
+        "Tag",
+        "TextInput",
+        "ZoomControls"
+      ],
+      "missingComponents": [
+        "Map",
+        "Date picker",
+        "Number-of-people stepper",
+        "Alert message",
+        "ChipGroup (B094)"
       ]
     }
   ]

@@ -1,0 +1,72 @@
+/* Hungry — two iPhone screens in simulated phone frames. Design tokens only. */
+.hungry-stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-24);
+  padding: var(--space-24);
+  align-items: flex-start;
+}
+.hungry-phone-wrap { display: flex; flex-direction: column; gap: var(--space-8); }
+.hungry-phone-label { margin: 0; color: var(--color-text-secondary); }
+.hungry-phone {
+  width: var(--size-viewport-mobile);
+  min-height: var(--size-viewport-mobile-height);
+  background: var(--color-background-page);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-16);
+  box-shadow: var(--shadow-frame);
+  overflow: hidden;
+}
+.hungry-phone .prototype-screen { padding: var(--space-24); }
+
+/* Logo and mascot: colors from tokens. */
+.hungry-logo { display: inline-flex; align-items: center; gap: var(--space-8); color: var(--color-text-brand); }
+.hungry-logo-plate { height: var(--space-40); width: var(--space-40); }
+.hungry-logo-word { margin: 0; color: var(--color-text-brand); line-height: 1; }
+.hungry-brand rect { fill: var(--color-icon-brand); }
+.hungry-plate { width: 100%; max-width: var(--size-viewport-mobile); height: auto; }
+.hungry-plate-rim { fill: var(--color-background-brand-subtle); stroke: var(--color-border-strong); stroke-width: var(--border-width-2); filter: drop-shadow(var(--shadow-dropdown)); }
+.hungry-plate-inner { fill: var(--color-background-surface); stroke: var(--color-border-default); stroke-width: var(--border-width-2); }
+.hungry-face path { stroke: var(--color-icon-brand); stroke-width: var(--border-width-4); stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.hungry-face .hungry-face-fill { fill: var(--color-icon-brand); }
+.hungry-face ellipse { stroke: none; }
+.hungry-face .hungry-face-light { fill: var(--color-background-surface); stroke: none; }
+
+.hungry-header { display: flex; align-items: center; justify-content: space-between; }
+.hungry-filters { display: flex; flex-direction: column; gap: var(--space-8); }
+.hungry-list { display: flex; flex-direction: column; gap: var(--space-16); margin: 0; padding: 0; list-style: none; }
+.hungry-tags { display: flex; flex-wrap: wrap; gap: var(--space-8); margin: var(--space-8) 0; }
+.hungry-mascot { display: flex; justify-content: center; }
+.hungry-form { display: flex; flex-direction: column; gap: var(--space-16); }
+.hungry-empty { color: var(--color-text-secondary); text-align: center; }
+.hungry-top { display: flex; align-items: center; justify-content: space-between; padding: var(--space-24) var(--space-24) 0; }
+.hungry-form > .ds-button { width: 100%; }
+/* The text of a button is centered in it, also when the button fills the width. */
+.hungry-phone .ds-button { justify-content: center; }
+
+/* Illustrated map: warm colors, plate pins, place names, zoom controls and a sheet over the bottom of the map. */
+.hungry-map-view { position: relative; }
+.hungry-map { display: block; width: 100%; height: auto; border: var(--border-width-1) solid var(--color-border-default); border-radius: var(--radius-16); touch-action: none; cursor: grab; }
+.hungry-map-land { fill: var(--color-background-brand-subtle); }
+.hungry-map-park { fill: var(--color-background-success-subtle); }
+.hungry-map-road { fill: none; stroke: var(--color-background-surface); stroke-width: var(--border-width-4); stroke-linecap: round; }
+.hungry-map-river { fill: none; stroke: var(--color-background-info-subtle); stroke-width: var(--space-16); stroke-linecap: round; }
+.hungry-map-place, .hungry-map-river-name { font-family: var(--typography-label-sm-family); font-size: var(--typography-label-sm-size); font-weight: var(--typography-label-sm-weight); fill: var(--color-text-secondary); paint-order: stroke; stroke: var(--color-background-brand-subtle); stroke-width: var(--border-width-4); pointer-events: none; }
+.hungry-map-river-name { fill: var(--color-text-info); stroke: var(--color-background-info-subtle); }
+.hungry-pin { cursor: pointer; }
+.hungry-pin-rim { fill: var(--color-background-surface); stroke: var(--color-border-strong); stroke-width: var(--border-width-2); filter: drop-shadow(var(--shadow-dropdown)); }
+.hungry-pin-plate { fill: var(--color-background-brand-subtle); stroke: var(--color-border-default); stroke-width: var(--border-width-1); }
+.hungry-pin--selected .hungry-pin-rim { fill: var(--color-background-brand); }
+.hungry-pin--selected .hungry-pin-plate { fill: var(--color-background-surface); }
+.hungry-pin-face circle, .hungry-pin-face ellipse { fill: var(--color-icon-brand); }
+.hungry-pin-face .hungry-pin-light { fill: var(--color-background-surface); }
+.hungry-pin-face path { fill: none; stroke: var(--color-icon-brand); stroke-width: var(--border-width-2); stroke-linecap: round; }
+.hungry-pin-bubble rect { fill: var(--color-background-brand); }
+.hungry-pin-bubble text { fill: var(--color-text-inverse); font-family: var(--typography-label-sm-family); font-size: var(--typography-label-sm-size); font-weight: var(--typography-label-sm-weight); }
+.hungry-pin:focus-visible { outline: none; }
+.hungry-pin:focus-visible .hungry-pin-rim { stroke: var(--color-border-focus); stroke-width: var(--border-width-4); }
+.hungry-map-zoom { position: absolute; top: var(--space-8); left: var(--space-8); background: var(--color-background-surface); border-radius: var(--radius-8); box-shadow: var(--shadow-dropdown); }
+.hungry-map-sheet { position: absolute; left: var(--space-8); right: var(--space-8); bottom: var(--space-8); box-shadow: var(--shadow-panel); border-radius: var(--radius-8); background: var(--color-background-surface); }
+.hungry-map-hint { margin: 0; padding: var(--space-8) var(--space-16); text-align: center; color: var(--color-text-secondary); }
+
+.hungry-plate-rim--flat { filter: none; }

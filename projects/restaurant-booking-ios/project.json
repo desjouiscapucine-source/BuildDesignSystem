@@ -100,6 +100,16 @@
         "name": "Mobbin",
         "url": "https://mobbin.com",
         "why": "A library of real app screens to compare booking journeys, linked to the trends 3.3 (multi-step forms with progress) and 4.3 (illustrated empty states) of the reference file."
+      },
+      {
+        "name": "Duolingo",
+        "url": "https://blog.duolingo.com/shape-language-duolingos-art-style/",
+        "why": "Playful: a mascot with simple, rounded shapes, exaggeration and humor, and an illustration style that works at every size."
+      },
+      {
+        "name": "UX Planet: CafeX",
+        "url": "https://uxplanet.org/how-we-used-animation-to-bring-humanity-to-the-cafex-robot-barista-app-cd455b92a11c",
+        "why": "Playful: animation that brings humanity to an ordering app, with gentle micro-interactions in the service of the action."
       }
     ]
   }

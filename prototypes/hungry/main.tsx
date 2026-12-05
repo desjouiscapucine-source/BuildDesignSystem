@@ -1,0 +1,237 @@
+// Hungry — two iPhone screens to book a restaurant table in under 5 minutes (B190).
+// Built only with components from "@ds/components", inside the shared Screen layout.
+import { StrictMode, useMemo, useState } from "react";
+import { createRoot } from "react-dom/client";
+import "../_shared/setup";
+import "./main.css";
+import { Button, Card, IconButton, Select, Tabs, Tag, TextInput } from "@ds/components";
+import { Screen } from "../_shared/Screen";
+import { HungryLogo, Plate } from "./Mascot";
+import { ParisMap } from "./Map";
+import { cuisines, days, districts, guests, restaurants, times, unavailableTime, type Restaurant } from "./data";
+
+const ALL = "all";
+
+/** The card of a restaurant: tags, description and the booking button. */
+function RestaurantCard({ restaurant: r, onChoose, compact = false }: { restaurant: Restaurant; onChoose: (restaurant: Restaurant) => void; compact?: boolean }) {
+  return (
+    <Card title={r.name}>
+      <div className="hungry-tags">
+        <Tag tone="brand">{r.cuisine}</Tag>
+        <Tag>{r.district}</Tag>
+        <Tag>{r.price}</Tag>
+      </div>
+      {!compact && <p>{r.description}</p>}
+      <Button variant="secondary" icon="restaurant" onClick={() => onChoose(r)}>
+        Réserver
+      </Button>
+    </Card>
+  );
+}
+
+/** Screen 1: choose a restaurant (search and filters), as a list or on the map. */
+function ChooseRestaurant({ onChoose }: { onChoose: (restaurant: Restaurant) => void }) {
+  const [query, setQuery] = useState("");
+  const [district, setDistrict] = useState(ALL);
+  const [cuisine, setCuisine] = useState(ALL);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  const shown = useMemo(
+    () =>
+      restaurants.filter(
+        (r) =>
+          (district === ALL || r.district === district) &&
+          (cuisine === ALL || r.cuisine === cuisine) &&
+          r.name.toLowerCase().includes(query.trim().toLowerCase()),
+      ),
+    [query, district, cuisine],
+  );
+  // A pin hidden by the filters is no longer selected.
+  const selected = shown.find((r) => r.id === selectedId);
+
+  return (
+    <>
+      <div className="hungry-top">
+        <HungryLogo />
+      </div>
+      <Screen title="Restaurants" subtitle="Réservez en moins de 5 minutes">
+        <TextInput type="search" placeholder="Rechercher un restaurant" value={query} onChange={setQuery} />
+        <div className="hungry-filters">
+          <Select
+            label="Quartier"
+            placeholder="Choisir un quartier"
+            value={district}
+            onChange={setDistrict}
+            options={[{ value: ALL, label: "Tous les quartiers" }, ...districts.map((d) => ({ value: d, label: d }))]}
+          />
+          <Select
+            label="Cuisine"
+            placeholder="Choisir une cuisine"
+            value={cuisine}
+            onChange={setCuisine}
+            options={[{ value: ALL, label: "Toutes les cuisines" }, ...cuisines.map((c) => ({ value: c, label: c }))]}
+          />
+        </div>
+        <Tabs
+          label="Affichage des restaurants"
+          tabs={[
+            {
+              id: "list",
+              label: "Liste",
+              content:
+                shown.length === 0 ? (
+                  <p className="hungry-empty">Aucun restaurant ne correspond à votre recherche.</p>
+                ) : (
+                  <ul className="hungry-list">
+                    {shown.map((r) => (
+                      <li key={r.id}>
+                        <RestaurantCard restaurant={r} onChoose={onChoose} />
+                      </li>
+                    ))}
+                  </ul>
+                ),
+            },
+            {
+              id: "map",
+              label: "Carte",
+              content: (
+                <ParisMap restaurants={shown} selectedId={selected?.id ?? null} onSelect={setSelectedId}>
+                  {selected ? (
+                    <RestaurantCard restaurant={selected} onChoose={onChoose} compact />
+                  ) : (
+                    <p className="hungry-map-hint">
+                      {shown.length === 0
+                        ? "Aucun restaurant ne correspond à votre recherche."
+                        : "Touchez une assiette pour voir le restaurant."}
+                    </p>
+                  )}
+                </ParisMap>
+              ),
+            },
+          ]}
+        />
+      </Screen>
+    </>
+  );
+}
+
+type Status = "form" | "unavailable" | "confirmed";
+
+/** Screen 2: book the table, with the unavailable time slot message and the confirmation. */
+function Book({ restaurant, onBack }: { restaurant: Restaurant; onBack: () => void }) {
+  const [day, setDay] = useState(days[0].value);
+  const [time, setTime] = useState("20:00");
+  const [people, setPeople] = useState("5");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<Status>("form");
+
+  const confirm = () => {
+    setSubmitted(true);
+    if (!name.trim() || !phone.trim()) return;
+    setStatus(time === unavailableTime ? "unavailable" : "confirmed");
+  };
+  const dayLabel = days.find((d) => d.value === day)?.label ?? "";
+  const timeLabel = times.find((t) => t.value === time)?.label ?? "";
+
+  return (
+    <>
+      <div className="hungry-top">
+        <IconButton variant="secondary" icon="arrow_back" label="Revenir aux restaurants" onClick={onBack} />
+        <HungryLogo />
+      </div>
+      <Screen title="Réservation" subtitle={`${restaurant.name} · ${restaurant.district}`}>
+        {status === "confirmed" ? (
+          <>
+            <div className="hungry-mascot">
+              <Plate state="happy" />
+            </div>
+            <Card title="Votre table est réservée !">
+              <p>
+                {restaurant.name}, {dayLabel.toLowerCase()} à {timeLabel}, pour {people} personnes. Un SMS de confirmation
+                est envoyé au {phone}.
+              </p>
+              <Button variant="secondary" onClick={onBack}>
+                Réserver un autre restaurant
+              </Button>
+            </Card>
+          </>
+        ) : (
+          <div className="hungry-form">
+            {status === "unavailable" && (
+              <>
+                <div className="hungry-mascot">
+                  <Plate state="sorry" />
+                </div>
+                <Card title="Ce créneau n'est plus disponible">
+                  <p>Une autre table s'est remplie entre-temps. Choisissez un autre horaire : les créneaux restent libres.</p>
+                </Card>
+              </>
+            )}
+            <Select label="Jour" value={day} onChange={setDay} options={days} />
+            <Select
+              label="Heure"
+              value={time}
+              onChange={(v) => {
+                setTime(v);
+                setStatus("form");
+              }}
+              options={times}
+            />
+            <Select label="Personnes" value={people} onChange={setPeople} options={guests} />
+            <TextInput
+              label="Nom"
+              icon="person"
+              value={name}
+              onChange={setName}
+              required
+              error={submitted && !name.trim() ? "Indiquez votre nom pour réserver." : undefined}
+            />
+            <TextInput
+              label="Téléphone"
+              icon="call"
+              helpText="Pour recevoir la confirmation"
+              value={phone}
+              onChange={setPhone}
+              required
+              error={submitted && !phone.trim() ? "Indiquez votre téléphone pour recevoir la confirmation." : undefined}
+            />
+            <Button onClick={confirm}>Confirmer la réservation</Button>
+          </div>
+        )}
+      </Screen>
+    </>
+  );
+}
+
+function Prototype() {
+  const [restaurant, setRestaurant] = useState<Restaurant>(restaurants[0]);
+  const [bookKey, setBookKey] = useState(0);
+  const choose = (r: Restaurant) => {
+    setRestaurant(r);
+    setBookKey((k) => k + 1);
+  };
+  return (
+    <div className="hungry-stage">
+      <div className="hungry-phone-wrap">
+        <p className="ds-text-label hungry-phone-label">Écran 1 — Choisir un restaurant</p>
+        <div className="hungry-phone">
+          <ChooseRestaurant onChoose={choose} />
+        </div>
+      </div>
+      <div className="hungry-phone-wrap">
+        <p className="ds-text-label hungry-phone-label">Écran 2 — Réserver une table</p>
+        <div className="hungry-phone">
+          <Book key={bookKey} restaurant={restaurant} onBack={() => window.scrollTo({ top: 0 })} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <Prototype />
+  </StrictMode>,
+);

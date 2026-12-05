@@ -6810,3 +6810,21 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `projects/restaurant-booking-ios/project.json`, `audits/2026-12-05-B190-3.md`, `STEPS.md`
+
+---
+
+## Step B190-4 — Restaurant booking iOS: Hungry mockup, logo and mascot
+
+**Date:** 2026-12-05
+
+**What was done**
+- Benchmark completed with two sites for the playful side, chosen by the Design System Lead: Duolingo (shape language of its mascot) and UX Planet (CafeX animation); Mobbin kept.
+- Decisions of the Design System Lead (chat): the app is called Hungry; warm playful style with the design system colors; the logo is idea 1 (plate and word) with the bitten plate of idea 4 and a kawaii face; the mascot is a plate with a face and cutlery in brand brown, in three states (neutral, happy, sorry), with relief from the design system shadow; the text of a button is centered in it; screens in French, fictional restaurants, iPhone frame (the design system mobile frame 375 × 812; iPhone 15 tokens not created).
+- Prototype `prototypes/hungry/` (tickets B190, set up with the `prototype-setup` skill on this project branch), built only with components from `@ds/components` (Button, Card, IconButton, Select, Tabs, Tag, TextInput, ZoomControls) and tokens: screen 1 (search, filters, restaurants as a list or on an illustrated SVG map of Paris with plate pins, zoom and pan, place names, a bottom sheet for the selected restaurant), screen 2 (day, time, people, name, phone, the "time slot no longer available" message with the sorry plate, the confirmation with the happy plate). The logo, the mascot and the map are drawn in the prototype with simple shapes (`Mascot.tsx`, `Map.tsx`), not design system components yet.
+- Missing components written in the ticket (`missingComponents`): Map, Date picker, Number-of-people stepper, Alert message, ChipGroup (B094).
+- Figma (file "All project", page "Use case", given by the Design System Lead): the benchmark (7 sites), the mascot in three states as components, the logo as the component `Hungry / logo`, logo ideas and variants, and the five screens (list, map, booking, unavailable time slot, confirmation) exported from the prototype. Not exported: the place names of the map (SVG text). The design system is not integrated in Figma (decided by the Design System Lead).
+- Ticket B190: iteration `validated`, status `done`.
+- Compliance audit: carry-over, 0 new finding, 19 open findings all covered by existing tickets.
+
+**Files**
+- `prototypes/hungry/` (`main.tsx`, `main.css`, `Mascot.tsx`, `Map.tsx`, `data.ts`, `index.html`, `spec.md`), `projects/restaurant-booking-ios/project.json`, `backlog/backlog.json`, `audits/2026-12-05-B190-4.md`, `STEPS.md`

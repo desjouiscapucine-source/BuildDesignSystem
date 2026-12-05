@@ -1,0 +1,44 @@
+// Fictional restaurants of the Hungry prototype (invented content, to be validated by the Design System Lead).
+export interface Restaurant {
+  id: string;
+  name: string;
+  cuisine: string;
+  district: string;
+  price: string;
+  description: string;
+  /** Position of the pin on the illustrated map (viewBox 340 × 360). */
+  x: number;
+  y: number;
+}
+
+export const restaurants: Restaurant[] = [
+  { id: "chez-marcel", name: "Chez Marcel", cuisine: "Française", district: "Marais", price: "€€€", description: "Une cuisine de bistrot généreuse, dans une salle chaleureuse.", x: 212, y: 185 },
+  { id: "trattoria-luna", name: "Trattoria Luna", cuisine: "Italienne", district: "Bastille", price: "€€", description: "Des pâtes fraîches et des pizzas au feu de bois, à partager.", x: 238, y: 238 },
+  { id: "sakura-izakaya", name: "Sakura Izakaya", cuisine: "Japonaise", district: "Opéra", price: "€€", description: "Des petits plats japonais à partager, pour une soirée entre collègues.", x: 128, y: 150 },
+  { id: "le-petit-zinc", name: "Le Petit Zinc", cuisine: "Française", district: "Montmartre", price: "€€", description: "Un bistrot de quartier avec une grande table pour les groupes.", x: 118, y: 56 },
+  { id: "casa-mezze", name: "Casa Mezze", cuisine: "Libanaise", district: "Canal Saint-Martin", price: "€€", description: "Des mezzés colorés et une terrasse près du canal.", x: 232, y: 98 },
+];
+
+export const districts = ["Marais", "Bastille", "Opéra", "Montmartre", "Canal Saint-Martin"];
+export const cuisines = ["Française", "Italienne", "Japonaise", "Libanaise"];
+
+export const days = [
+  { value: "2026-12-08", label: "Mardi 8 décembre" },
+  { value: "2026-12-09", label: "Mercredi 9 décembre" },
+  { value: "2026-12-10", label: "Jeudi 10 décembre" },
+  { value: "2026-12-11", label: "Vendredi 11 décembre" },
+];
+
+// 20:30 is the time slot that is "no longer available" in the prototype.
+export const times = [
+  { value: "19:30", label: "19h30" },
+  { value: "20:00", label: "20h00" },
+  { value: "20:30", label: "20h30" },
+  { value: "21:00", label: "21h00" },
+];
+export const unavailableTime = "20:30";
+
+export const guests = Array.from({ length: 10 }, (_, i) => ({
+  value: String(i + 1),
+  label: i === 0 ? "1 personne" : `${i + 1} personnes`,
+}));
