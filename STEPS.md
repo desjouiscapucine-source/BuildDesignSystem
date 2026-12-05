@@ -6780,3 +6780,19 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `projects/restaurant-booking-ios/project.json`, `backlog/backlog.json`, `audits/2026-12-05-B190-1.md`, `STEPS.md`
+
+---
+
+## Step B190-2 — Restaurant booking iOS: user flow and Figma export
+
+**Date:** 2026-12-05
+
+**What was done**
+- User flow (step 3 of the brief), written from what the Design System Lead said in the chat and validated by them: Screen 1 "choice of restaurants" (entry point: opens the app and lands there; browses; filters or searches; picks a restaurant) then, via the arrow "picks a restaurant", Screen 2 "booking" (sees the available time slots; gives the date, the time and the number of people (5); gives a name and a phone number; confirms; sees a message when the time slot is no longer available; sees the confirmation). Decisions of the Design System Lead: both filter and search on Screen 1; name and phone on Screen 2; time slots on Screen 2 only; the unavailable-slot message on Screen 2.
+- Service blueprint and user flow exported to Figma (file "All project", page "Use case", given by the Design System Lead): the blueprint as a table (steps as columns, lanes as rows, the three dividing lines, a dash for an empty cell), the flow as one card per screen with a labelled arrow; bound to the DS variables and text styles of the file. Validated by the Design System Lead.
+- Decided by the Design System Lead (chat): the style of the app is "warm playful"; it guides the benchmark and the design steps. Not written in any file yet.
+- The blueprint as a table on the site is ticket B191 (`governance/blueprint-table`, Gouvernance conversation).
+- Compliance audit: carry-over and render check, 0 new finding, 19 open findings all covered by existing tickets.
+
+**Files**
+- `projects/restaurant-booking-ios/project.json`, `audits/2026-12-05-B190-2.md`, `STEPS.md`

@@ -45,5 +45,32 @@
         "painPoints": "Needs to be sure the booking is confirmed."
       }
     ]
+  },
+  "userFlow": {
+    "steps": [
+      {
+        "title": "Screen 1: choice of restaurants",
+        "main": true,
+        "items": [
+          "Opens the app and lands here",
+          "Browses the restaurants",
+          "Filters or searches the restaurants",
+          "Picks a restaurant"
+        ],
+        "next": "picks a restaurant"
+      },
+      {
+        "title": "Screen 2: booking",
+        "main": true,
+        "items": [
+          "Sees the available time slots",
+          "Gives the date, the time and the number of people (5)",
+          "Gives a name and a phone number",
+          "Confirms the booking",
+          "Sees a message when the time slot is no longer available",
+          "Sees the confirmation"
+        ]
+      }
+    ]
   }
 }
