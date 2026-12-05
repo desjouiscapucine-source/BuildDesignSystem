@@ -2139,6 +2139,24 @@
       ],
       "priority": "high",
       "release": "R4"
+    },
+    {
+      "id": "B186",
+      "title": "Skill: user journey as a service blueprint",
+      "category": "Skills",
+      "status": "in-progress",
+      "origin": "decided",
+      "description": "A user-journey skill with a service blueprint template, to write the user journey of a new need coming into the design system.",
+      "why": "The Design System Lead asked on 2026-12-05 to build the user journey, as one step of the process by which a designer brings a new need, with a service blueprint. No skill covers it today: the ticket and prototype-setup skills only mention a user journey.",
+      "scope": "Included: a `user-journey` skill with a service blueprint template in Markdown (columns = the steps of the journey; lanes = physical evidence, user actions, front stage actions, back stage actions, support processes, plus emotions and pain points; the interaction, visibility and internal interaction lines), a row in the dispatch table of the orchestrator skill, and the same template as a blueprint in Figma through the Figma MCP. The user of the process is a designer. Not included: the rest of the new-need intake process. Decisions asked first: the steps of the intake process (fixed columns or free columns per need), where the Figma blueprint lives (file).",
+      "doneWhen": [
+        "The `user-journey` skill exists in .claude/skills/ with the service blueprint template in Markdown, approved by the Design System Lead.",
+        "The orchestrator skill has a dispatch row for it.",
+        "The same template exists as a blueprint in Figma, created through the Figma MCP.",
+        "The columns of the template (the steps of the intake process) are decided and written in the skill."
+      ],
+      "priority": "high",
+      "release": "R5"
     }
   ]
 }
