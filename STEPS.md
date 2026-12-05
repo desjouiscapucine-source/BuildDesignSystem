@@ -6764,3 +6764,18 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `docs/src/pages/ProjectPage.tsx`, `docs/src/projects.ts`, `docs/src/docs.css`, `.claude/skills/card/SKILL.md`, `.claude/skills/navigation/SKILL.md`, `backlog/backlog.json`, `audits/2026-12-05-B189-1.md`, `STEPS.md`
+
+## Step B191-1 — Service blueprint as a table on the project page
+
+**Date:** 2026-12-05
+
+**What was done**
+- Branch `governance/blueprint-table`, ticket B191 (Tooling, high) set to `in-progress`.
+- The Service blueprint section of the project page (`ProjectPage.tsx`) is now a simple table, no new design system component: steps as columns, lanes as rows in the order of the `user-journey` skill, the three dividing lines (interaction, visibility, internal interaction) as full-width labelled divider rows, an empty cell shown as a dash. On a narrow screen the table scrolls horizontally with the lane column fixed. Styled with design tokens only (`.blueprint` in `docs.css`).
+- Decided by the Design System Lead (chat): simple table, no new component; keep the existing tokens for the column widths (`size.backlog-column` for steps, `size.timeline-step-title` for the lane column); divider rows, header style and horizontal scroll with fixed lane column as proposed.
+- The `navigation` and `card` skills now say the blueprint is a table (the blueprint card exception of B189 is removed).
+- Checked in the browser with the blueprint of the restaurant booking project (copied temporarily, not committed); `npm run typecheck` passes.
+- Compliance audit: 3 new findings; #86 (dividing-line style hidden by CSS specificity) fixed in this step; #84 (scroll area not keyboard accessible) and #85 (table without accessible name) open, to be decided with the Design System Lead.
+
+**Files**
+- `docs/src/pages/ProjectPage.tsx`, `docs/src/docs.css`, `.claude/skills/navigation/SKILL.md`, `.claude/skills/card/SKILL.md`, `audits/2026-12-05-B191-1.md`, `STEPS.md`

@@ -3,15 +3,19 @@ import { Card, Link } from "@ds/components";
 import type { BlueprintStep, Persona, Project } from "../projects";
 import { Header } from "./SectionPages";
 
-// Lanes of a service blueprint, in the order of the `user-journey` skill.
-const BLUEPRINT_LANES: [keyof Omit<BlueprintStep, "title">, string][] = [
-  ["physicalEvidence", "Physical evidence"],
-  ["userActions", "User actions"],
-  ["frontStage", "Front stage actions"],
-  ["backStage", "Back stage actions"],
-  ["support", "Support processes"],
-  ["emotions", "Emotions"],
-  ["painPoints", "Pain points"],
+// Rows of a service blueprint, in the order of the `user-journey` skill: the lanes, and the three dividing lines between them.
+type BlueprintRow = { lane: keyof Omit<BlueprintStep, "title">; label: string } | { line: string };
+const BLUEPRINT_ROWS: BlueprintRow[] = [
+  { lane: "physicalEvidence", label: "Physical evidence" },
+  { lane: "userActions", label: "User actions" },
+  { line: "Line of interaction" },
+  { lane: "frontStage", label: "Front stage actions" },
+  { line: "Line of visibility" },
+  { lane: "backStage", label: "Back stage actions" },
+  { line: "Line of internal interaction" },
+  { lane: "support", label: "Support processes" },
+  { lane: "emotions", label: "Emotions" },
+  { lane: "painPoints", label: "Pain points" },
 ];
 
 // Parts of a persona, in the order of the `persona` skill.
@@ -48,20 +52,39 @@ export function ProjectPage({ project }: { project: Project }) {
           <>
             <h3>Service blueprint</h3>
             <p>User: {blueprint.user}</p>
-            {/* Service blueprint: one card per step, side by side like the journey map (exception to the card skill, B189). */}
-            <ol className="journey-map">
-              {blueprint.steps.map((step) => (
-                <li key={step.title}>
-                  <Card title={step.title} headingLevel={4}>
-                    {BLUEPRINT_LANES.filter(([key]) => step[key]).map(([key, label]) => (
-                      <p key={key}>
-                        <strong>{label}:</strong> {step[key]}
-                      </p>
+            {/* Service blueprint: a table, steps as columns and lanes as rows; scrolls horizontally on a narrow screen, lane column fixed (B191). */}
+            <div className="blueprint-scroll">
+              <table className="blueprint">
+                <thead>
+                  <tr>
+                    <th scope="col">Lane</th>
+                    {blueprint.steps.map((step) => (
+                      <th key={step.title} scope="col">
+                        {step.title}
+                      </th>
                     ))}
-                  </Card>
-                </li>
-              ))}
-            </ol>
+                  </tr>
+                </thead>
+                <tbody>
+                  {BLUEPRINT_ROWS.map((row) =>
+                    "line" in row ? (
+                      <tr key={row.line} className="blueprint-line">
+                        <th scope="row" colSpan={blueprint.steps.length + 1}>
+                          {row.line}
+                        </th>
+                      </tr>
+                    ) : (
+                      <tr key={row.lane}>
+                        <th scope="row">{row.label}</th>
+                        {blueprint.steps.map((step) => (
+                          <td key={step.title}>{step[row.lane] ?? "—"}</td>
+                        ))}
+                      </tr>
+                    ),
+                  )}
+                </tbody>
+              </table>
+            </div>
           </>
         )}
         {journey ? (

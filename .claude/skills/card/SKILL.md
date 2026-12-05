@@ -22,9 +22,9 @@ A page combining a **Timeline** and Cards also follows the `page-content` skill 
 
 Approved by the Design System Lead on 2026-11-11 (B130, audit findings #55 and #56).
 
-- **Journey map and service blueprint** (project pages, User journey section; blueprint added by B189): one card per phase or per step, **side by side** on the layout grid columns — 4 per row on desktop, 2 on tablet, 1 on mobile — instead of stacked; 16px (`--grid-gutter`) between them. Card titles are the phase name only (no number): the order is read in the grid.
+- **Journey map** (project pages, User journey section): one card per phase, **side by side** on the layout grid columns — 4 per row on desktop, 2 on tablet, 1 on mobile — instead of stacked; 16px (`--grid-gutter`) between them. Card titles are the phase name only (no number): the order is read in the grid.
 - **Label line**: a card may end with a label line (e.g. "Touchpoints: Landing page"): a bold label followed by a list of nouns, with no final period — an exception to "complete sentences".
-- **Persona and service blueprint cards** (project pages, B189): the whole content of the card may be label lines ("Goals: …", "Pain points: …"), one per part of the persona or lane of the blueprint, each a bold label followed by a short text.
+- **Persona cards** (project pages, B189): the whole content of the card may be label lines ("Goals: …", "Needs: …"), one per part of the persona, each a bold label followed by a short text.
 
 ## Grouping
 
