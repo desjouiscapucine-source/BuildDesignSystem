@@ -50,11 +50,11 @@ export function ProjectPage({ project }: { project: Project }) {
         <h2>User journey</h2>
         {blueprint && (
           <>
-            <h3>Service blueprint</h3>
+            <h3 id="service-blueprint-title">Service blueprint</h3>
             <p>User: {blueprint.user}</p>
             {/* Service blueprint: a table, steps as columns and lanes as rows; scrolls horizontally on a narrow screen, lane column fixed (B191). */}
-            <div className="blueprint-scroll">
-              <table className="blueprint">
+            <div className="blueprint-scroll" role="region" aria-labelledby="service-blueprint-title" tabIndex={0}>
+              <table className="blueprint" aria-labelledby="service-blueprint-title">
                 <thead>
                   <tr>
                     <th scope="col">Lane</th>

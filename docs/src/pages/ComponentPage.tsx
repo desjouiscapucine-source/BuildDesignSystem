@@ -46,7 +46,7 @@ export function ComponentPage({ component }: { component: ComponentDoc }) {
       component.changelog.length === 0 ? (
         <p className="empty">No version yet.</p>
       ) : (
-        <table className="tokens">
+        <table className="tokens" tabIndex={0} aria-label="Changelog of the component">
           <thead>
             <tr>
               <th>Version</th>

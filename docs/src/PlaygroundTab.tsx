@@ -181,7 +181,7 @@ function PlaygroundView({ component, playground }: { component: ComponentDoc; pl
       </div>
 
       <h3>Controls</h3>
-      <table className="tokens playground-controls">
+      <table className="tokens playground-controls" tabIndex={0} aria-label="Controls of the component">
         <thead>
           <tr>
             <th>Prop</th>
@@ -209,7 +209,7 @@ function PlaygroundView({ component, playground }: { component: ComponentDoc; pl
           <p className="playground-note">
             The tokens of the component's CSS. Try another one in the canvas: nothing is saved — to change the component, ask in the chat.
           </p>
-          <table className="tokens playground-controls">
+          <table className="tokens playground-controls" tabIndex={0} aria-label="Tokens of the component's CSS">
             <thead>
               <tr>
                 <th>Token in the code</th>

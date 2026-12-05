@@ -142,7 +142,7 @@ export function DesignPreview({ component }: { component: ComponentDoc }) {
       )}
 
       <h3>Tokens — {variant}</h3>
-      <table className="tokens">
+      <table className="tokens" tabIndex={0} aria-label={`Tokens — ${variant}`}>
         <thead>
           <tr>
             <th>Slot</th>
@@ -185,7 +185,7 @@ export function DesignPreview({ component }: { component: ComponentDoc }) {
       {design.contrast && design.contrast.length > 0 && (
         <>
           <h3>Contrast (WCAG 2.2 AA)</h3>
-          <table className="tokens">
+          <table className="tokens" tabIndex={0} aria-label="Contrast (WCAG 2.2 AA)">
             <thead>
               <tr>
                 <th>Pair</th>

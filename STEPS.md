@@ -6779,3 +6779,16 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `docs/src/pages/ProjectPage.tsx`, `docs/src/docs.css`, `.claude/skills/navigation/SKILL.md`, `.claude/skills/card/SKILL.md`, `audits/2026-12-05-B191-1.md`, `STEPS.md`
+
+## Step B191-2 — Keyboard access and names for scrolling tables
+
+**Date:** 2026-12-05
+
+**What was done**
+- Fixes of the audit findings #84 and #85 of Step B191-1, decided by the Design System Lead (chat): fix them in B191, and on `table.tokens` too.
+- The blueprint scroll area is a focusable region (`role="region"`, `tabIndex={0}`) named by the "Service blueprint" heading, and the table is labelled by it. Every `table.tokens` of the site (16, Playground control tables included) is focusable and has an `aria-label`. The focus ring is the global `:focus-visible` ring (`border.focus`).
+- Checked in the browser: Tab reaches the blueprint region, with the visible ring; `npm run typecheck` passes.
+- Compliance audit: #84 and #85 fixed; #87 (Markdown tables, generated: same issue) left open, to be decided with the Design System Lead.
+
+**Files**
+- `docs/src/pages/ProjectPage.tsx`, `docs/src/PlaygroundTab.tsx`, `docs/src/DesignPreview.tsx`, `docs/src/pages/{Branches,Changelog,Component,Foundation,Grid,Icons,Navigation,ReleasePlanning}Page.tsx`, `audits/2026-12-05-B191-2.md`, `backlog/backlog.json`, `STEPS.md`

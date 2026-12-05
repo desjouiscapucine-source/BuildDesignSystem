@@ -2218,7 +2218,7 @@
       "id": "B191",
       "title": "Documentation site: service blueprint as a table on the project page",
       "category": "Tooling",
-      "status": "in-progress",
+      "status": "done",
       "origin": "decided",
       "priority": "high",
       "description": "The project page of the site shows the service blueprint of a brief as a table: one column per step, one row per lane.",

@@ -53,7 +53,7 @@ function ReleaseCard({ release, tickets }: { release: Release; tickets: Planned[
         {planned.length === 0 ? (
           plan.length === 0 && <p className="empty">Nothing planned yet.</p>
         ) : (
-          <table className="tokens">
+          <table className="tokens" tabIndex={0} aria-label="Tickets planned in the release">
             <thead>
               <tr>
                 <th>Ticket</th>
