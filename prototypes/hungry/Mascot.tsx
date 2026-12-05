@@ -2,30 +2,37 @@
 // Colors come from CSS classes (design tokens only), see main.css.
 import { useId } from "react";
 
-/** The logo: a plate with a bite taken out of it, then the word "Hungry". */
-export function HungryLogo() {
+/** The mark of the logo: a plate with a bite taken out of it and a kawaii face. */
+export function PlateMark({ className }: { className?: string }) {
   const maskId = useId();
   return (
+    <svg className={className} viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <mask id={maskId}>
+          <rect x="-4" y="-4" width="72" height="72" fill="white" />
+          <circle cx="52" cy="10" r="13" fill="black" />
+        </mask>
+      </defs>
+      <g mask={`url(#${maskId})`}>
+        <circle className="hungry-plate-rim hungry-plate-rim--flat" cx="32" cy="32" r="30" />
+        <circle className="hungry-plate-inner" cx="32" cy="32" r="22" />
+      </g>
+      <g className="hungry-face">
+        <ellipse className="hungry-face-fill" cx="25.5" cy="31" rx="3" ry="4.2" />
+        <ellipse className="hungry-face-fill" cx="38.5" cy="31" rx="3" ry="4.2" />
+        <circle className="hungry-face-light" cx="26.3" cy="29.2" r="1.2" />
+        <circle className="hungry-face-light" cx="39.3" cy="29.2" r="1.2" />
+        <path d="M29 38 Q30.5 41.5 32 38 Q33.5 41.5 35 38" />
+      </g>
+    </svg>
+  );
+}
+
+/** The logo: the mark, then the word "Hungry". */
+export function HungryLogo() {
+  return (
     <span className="hungry-logo" role="img" aria-label="Hungry">
-      <svg className="hungry-logo-plate" viewBox="0 0 64 64" aria-hidden="true">
-        <defs>
-          <mask id={maskId}>
-            <rect x="-4" y="-4" width="72" height="72" fill="white" />
-            <circle cx="52" cy="10" r="13" fill="black" />
-          </mask>
-        </defs>
-        <g mask={`url(#${maskId})`}>
-          <circle className="hungry-plate-rim hungry-plate-rim--flat" cx="32" cy="32" r="30" />
-          <circle className="hungry-plate-inner" cx="32" cy="32" r="22" />
-        </g>
-        <g className="hungry-face">
-          <ellipse className="hungry-face-fill" cx="25.5" cy="31" rx="3" ry="4.2" />
-          <ellipse className="hungry-face-fill" cx="38.5" cy="31" rx="3" ry="4.2" />
-          <circle className="hungry-face-light" cx="26.3" cy="29.2" r="1.2" />
-          <circle className="hungry-face-light" cx="39.3" cy="29.2" r="1.2" />
-          <path d="M29 38 Q30.5 41.5 32 38 Q33.5 41.5 35 38" />
-        </g>
-      </svg>
+      <PlateMark className="hungry-logo-plate" />
       <span className="ds-text-heading-1 hungry-logo-word" aria-hidden="true">
         Hungry
       </span>

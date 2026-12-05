@@ -2238,6 +2238,10 @@
         {
           "feedback": "The prototype is now one clickable iPhone: restaurants (list or map) then booking, with the device frame (island, status bar, home indicator), a screen that scrolls inside the phone, search suggestions under the field (name, cuisine and district), and the restaurant found by the search already selected on the map. Validated as is.",
           "decision": "validated"
+        },
+        {
+          "feedback": "Time slots: all visible under Heure as Buttons (19h00 to 21h30 every 30 minutes, the chosen one primary with the small logo before its time, 19h30 and 21h00 full and disabled, 20h30 taken at the confirmation). Figma mockup updated: only the time slot changed in the Booking and Time slot unavailable screens. Validated as is.",
+          "decision": "validated"
         }
       ],
       "components": [

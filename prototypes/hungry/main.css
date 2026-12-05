@@ -146,3 +146,12 @@
 }
 .hungry-suggestion:hover { background: var(--color-background-subtle); }
 .hungry-suggestion-detail { color: var(--color-text-secondary); }
+
+/* Time slots: all visible under "Heure", three per row. */
+.hungry-slots { display: flex; flex-direction: column; gap: var(--space-4); }
+.hungry-slots-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
+.hungry-slots-grid .ds-button { width: 100%; }
+
+/* The mark of the logo in the chosen time slot. */
+.hungry-slot { display: inline-flex; align-items: center; gap: var(--space-8); }
+.hungry-slot-mark { width: var(--icon-size-20); height: var(--icon-size-20); flex: none; }

@@ -21,10 +21,10 @@ Two iPhone screens in one clickable journey on a single phone (frame 375 × 812 
 
 **Screen 2 — Réservation** (title "Réservation", subtitle: restaurant name and district)
 - `IconButton` back ("Revenir aux restaurants") and logo.
-- `Select` "Jour" (4 days, from Tuesday 8 December), `Select` "Heure" (19h30, 20h00, 20h30, 21h00), `Select` "Personnes" (5 by default).
+- `Select` "Jour" (4 days, from Tuesday 8 December), all the time slots visible under "Heure", as `Button`s three per row (19h00 to 21h30, every 30 minutes; the chosen slot is a primary Button with the small logo (the bitten plate) before its time, the others secondary; 19h30 and 21h00 are full: disabled), `Select` "Personnes" (5 by default).
 - `TextInput` "Nom" and "Téléphone" (required, error messages when empty).
 - `Button` "Confirmer la réservation".
-- Time slot no longer available (20h30 in the prototype): the sorry plate and a `Card` "Ce créneau n'est plus disponible"; choosing another time clears it.
+- Time slot no longer available (20h30 looks free and is taken at the confirmation, in the prototype): the sorry plate and a `Card` "Ce créneau n'est plus disponible"; choosing another time clears it.
 - Confirmation: the happy plate and a `Card` "Votre table est réservée !" with the recap and a secondary `Button`.
 
 ## Missing components

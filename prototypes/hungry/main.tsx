@@ -1,12 +1,12 @@
 // Hungry — two iPhone screens to book a restaurant table in under 5 minutes (B190).
 // Built only with components from "@ds/components", inside the shared Screen layout.
-import { StrictMode, useMemo, useRef, useState } from "react";
+import { StrictMode, useId, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../_shared/setup";
 import "./main.css";
 import { Button, Card, IconButton, Select, Tabs, Tag, TextInput } from "@ds/components";
 import { Screen } from "../_shared/Screen";
-import { HungryLogo, Plate } from "./Mascot";
+import { HungryLogo, Plate, PlateMark } from "./Mascot";
 import { ParisMap } from "./Map";
 import { cuisines, days, districts, guests, restaurants, times, unavailableTime, type Restaurant } from "./data";
 
@@ -170,6 +170,7 @@ function Book({ restaurant, onBack }: { restaurant: Restaurant; onBack: () => vo
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const slotsId = useId();
   const [status, setStatus] = useState<Status>("form");
 
   const confirm = () => {
@@ -215,15 +216,34 @@ function Book({ restaurant, onBack }: { restaurant: Restaurant; onBack: () => vo
               </>
             )}
             <Select label="Jour" value={day} onChange={setDay} options={days} />
-            <Select
-              label="Heure"
-              value={time}
-              onChange={(v) => {
-                setTime(v);
-                setStatus("form");
-              }}
-              options={times}
-            />
+            <div className="hungry-slots" role="group" aria-labelledby={slotsId}>
+              <span id={slotsId} className="ds-text-label">
+                Heure
+              </span>
+              <div className="hungry-slots-grid">
+                {times.map((t) => (
+                  <Button
+                    key={t.value}
+                    variant={time === t.value ? "primary" : "secondary"}
+                    aria-pressed={time === t.value}
+                    disabled={t.full}
+                    onClick={() => {
+                      setTime(t.value);
+                      setStatus("form");
+                    }}
+                  >
+                    {time === t.value ? (
+                      <span className="hungry-slot">
+                        <PlateMark className="hungry-slot-mark" />
+                        {t.label}
+                      </span>
+                    ) : (
+                      t.label
+                    )}
+                  </Button>
+                ))}
+              </div>
+            </div>
             <Select label="Personnes" value={people} onChange={setPeople} options={guests} />
             <TextInput
               label="Nom"

@@ -29,12 +29,15 @@ export const days = [
   { value: "2026-12-11", label: "Vendredi 11 décembre" },
 ];
 
-// 20:30 is the time slot that is "no longer available" in the prototype.
+// Time slots shown under "Heure": 19h00 to 21h30, every 30 minutes. 19:30 and 21:00 are full (greyed, not touchable);
+// 20:30 looks free and turns out to be taken at the confirmation (the "no longer available" message).
 export const times = [
-  { value: "19:30", label: "19h30" },
-  { value: "20:00", label: "20h00" },
-  { value: "20:30", label: "20h30" },
-  { value: "21:00", label: "21h00" },
+  { value: "19:00", label: "19h00", full: false },
+  { value: "19:30", label: "19h30", full: true },
+  { value: "20:00", label: "20h00", full: false },
+  { value: "20:30", label: "20h30", full: false },
+  { value: "21:00", label: "21h00", full: true },
+  { value: "21:30", label: "21h30", full: false },
 ];
 export const unavailableTime = "20:30";
 

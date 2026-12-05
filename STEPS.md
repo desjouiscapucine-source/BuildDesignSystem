@@ -6846,3 +6846,20 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `prototypes/hungry/` (`main.tsx`, `main.css`, `Map.tsx`, `spec.md`), `backlog/backlog.json`, `audits/2026-12-05-B190-5.md`, `STEPS.md`
+
+---
+
+## Step B190-6 — Restaurant booking iOS: time slots
+
+**Date:** 2026-12-05
+
+**What was done**
+- Time slots (asked by the Design System Lead, proposal accepted): all the slots are visible under "Heure", three per row, as `Button`s: 19h00 to 21h30 every 30 minutes; the chosen slot is a primary Button, the others secondary; 19h30 and 21h00 are full (disabled); 20h30 looks free and is taken at the confirmation (the "no longer available" message).
+- The small logo (the bitten plate, `PlateMark`, split from the logo) is shown before the time of the chosen slot (asked by the Design System Lead).
+- The slot picker stays in the prototype and is not a design system component (decided by the Design System Lead): it is not added to `missingComponents`.
+- Figma (file "All project", page "Use case"): only the time slot changed in the mockup, in the screens "Screen 2 — Booking" and "Screen 2 — Time slot unavailable". The five frames were recreated from the code of Step B190-4 (the Design System Lead asked to undo the six frames of the one-phone version, whose previous frames had been deleted), with the new slots. The one-phone prototype (device frame, search suggestions) is not in Figma.
+- Ticket B190: third iteration `validated`.
+- Compliance audit: carry-over, 0 new finding, 19 open findings all covered by existing tickets.
+
+**Files**
+- `prototypes/hungry/` (`data.ts`, `main.tsx`, `main.css`, `Mascot.tsx`, `spec.md`), `backlog/backlog.json`, `audits/2026-12-05-B190-6.md`, `STEPS.md`
