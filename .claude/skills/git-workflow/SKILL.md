@@ -23,17 +23,17 @@ governance/… ─┘   (approved work, waiting for its release)
 
 ## 1. Branches
 
-Every branch is tied to a **backlog ticket** (`backlog/backlog.json`). **Four branch types only** (B110, B131): `governance/…`, `component/…` — a prototype is worked on a `component/` branch —, `project/…` for a long piece of work on the documentation site or the tooling, and `fix/…` for a fix of the documentation site (`fix` skill).
+Every branch is tied to a **backlog ticket** (`backlog/backlog.json`). **Four branch types only** (B110, B131): `governance/…`, `component/…` — a prototype is worked on a `component/` branch —, `project/…` for a long piece of work on the documentation site or the tooling and for every project born from a brief (`brief` skill), and `fix/…` for a fix of the documentation site (`fix` skill).
 
 | Piece of work | Branch | Lifetime | Merged into `develop` |
 | ------------- | ------ | -------- | ------------------ |
 | Component (new or changed) | `component/<Name>` (PascalCase, e.g. `component/Modal`) | Short | After **each approved stage** (design, guidelines, code) |
 | Prototype (screens, iterations, fixes) | `component/<prototype-folder>` (the folder name, kebab-case, e.g. `component/work-description`) | Long | When the Design System Lead **validates** the prototype, or asks for it |
 | Governance: backlog, process, skills, `CLAUDE.md`, documentation site, tooling | `governance/<topic>` (kebab-case, e.g. `governance/backlog-process`) | Very short | As soon as the Design System Lead **approves** it |
-| Project: a long piece of work on the documentation site or the tooling, chosen by the Design System Lead (e.g. the UX playground, B130) | `project/<name>` (kebab-case, e.g. `project/ux-playground`) | Long | When the Design System Lead **validates** the project, or asks for it |
+| Project: a long piece of work on the documentation site or the tooling, chosen by the Design System Lead (e.g. the UX playground, B130); **every new project born from a brief** (`projects/<slug>/`, `brief` skill, B188) | `project/<name>` (kebab-case, e.g. `project/ux-playground`) | Long | When the Design System Lead **validates** the project, or asks for it |
 | Fix: a defect of the documentation site, no effect on components or tokens (`fix` skill) | `fix/<topic>` (kebab-case, e.g. `fix/playground-frame-width`) | Very short | As soon as the Design System Lead **validates** it |
 
-- A piece of work goes on a `project/` branch only when the Design System Lead asks for it; otherwise the documentation site and the tooling stay `governance/` work.
+- A piece of work on the documentation site or the tooling goes on a `project/` branch only when the Design System Lead asks for it; otherwise it stays `governance/` work. A project born from a brief **always** has its own `project/<slug>` branch (same slug as `projects/<slug>/`), its own ticket and its own `Projet <Name>` conversation (B188).
 - Governance is merged first: skills and `CLAUDE.md` guide every other session, so the new rules reach them sooner.
 - A task with no ticket (e.g. a quick request in the chat) → add a ticket first (`origin: decided`, since the Design System Lead asked for it), then create its branch.
 

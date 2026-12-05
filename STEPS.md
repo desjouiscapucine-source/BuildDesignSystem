@@ -6717,3 +6717,21 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `.claude/skills/web-benchmark/SKILL.md`, `.claude/skills/orchestrator/SKILL.md`, `benchmark/web-design-trends.md`, `backlog/backlog.json`, `audits/2026-12-05-B187-1.md`, `STEPS.md`
+
+---
+
+## Step B188-1 — Brief process: brief, persona and user-flow skills
+
+**Date:** 2026-12-05
+
+**What was done**
+- Branch `governance/brief-process`, ticket B188 reserved (Skills, high, R5), set to `done`.
+- Decided by the Design System Lead (chat): every brief goes through persona, user journey (service blueprint), user flow and web benchmark, then the design in the UX playground (B130); the Design System Lead validates each step before the next; the steps do not feed each other automatically; a brief is a text given in the chat.
+- Three new skills: `brief` (the process), `persona` (template: name, role, goals, frustrations, context of use, needs) and `user-flow` (template in the `userFlow` format of the site: `title`, `items`, `main`, `next`; Figma export later, the file given by the Design System Lead). The `user-journey` (B186) and `web-benchmark` (B187) skills are steps 2 and 4.
+- Outputs are kept in the repo, in `projects/<slug>/project.json`, and shown in the Projects section of the site; every project born from a brief has its own `project/<slug>` branch, ticket and `Projet <Name>` conversation (`CLAUDE.md` and `git-workflow` updated).
+- The `orchestrator` skill has a dispatch row for each new skill.
+- Compliance audit: 0 new finding (`docs/` unchanged), 19 open findings all covered by existing tickets.
+- To do next: a ticket for the site, to show the persona, the service blueprint and the benchmark on the project page (high, R5, agreed).
+
+**Files**
+- `.claude/skills/brief/SKILL.md`, `.claude/skills/persona/SKILL.md`, `.claude/skills/user-flow/SKILL.md`, `.claude/skills/orchestrator/SKILL.md`, `.claude/skills/git-workflow/SKILL.md`, `CLAUDE.md`, `backlog/backlog.json`, `audits/2026-12-05-B188-1.md`, `STEPS.md`

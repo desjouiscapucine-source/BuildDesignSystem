@@ -1,6 +1,6 @@
 ---
 name: orchestrator
-description: Parent of all the project skills — the entry point of every task in this design system. Reads the task and dispatches it to the child skills to load (component lifecycle and stages, Atomic Design structure, token naming, never-invent, layout, page header, page content, card, prototype setup, git workflow, navigation, changelog, backlog, release planning, fix, user journey, web benchmark). Use at the start of every task, before any other project skill, and again whenever the task changes.
+description: Parent of all the project skills — the entry point of every task in this design system. Reads the task and dispatches it to the child skills to load (component lifecycle and stages, Atomic Design structure, token naming, never-invent, layout, page header, page content, card, prototype setup, git workflow, navigation, changelog, backlog, release planning, fix, user journey, web benchmark, brief, persona, user flow). Use at the start of every task, before any other project skill, and again whenever the task changes.
 ---
 
 # Orchestrator — parent of all skills
@@ -44,6 +44,9 @@ Every task starts here. This skill **only dispatches**: it says which child skil
 | A step is approved (before its commit), release day, or an audit of the site is asked | `git-workflow` (runs the `ds-compliance-audit` agent) |
 | A designer brings a new need and its user journey (service blueprint) is written, reviewed or exported to Figma | `user-journey` + `never-invent` |
 | UI ideas, inspiration or a benchmark of other sites is asked; the benchmark file (`benchmark/web-design-trends.md`) changes | `web-benchmark` + `never-invent` |
+| A brief (a text describing a need to design) is given; the step a brief is at is asked | `brief` + `never-invent` |
+| A persona is written, reviewed or changed | `persona` + `never-invent` |
+| A user flow is written, reviewed or changed | `user-flow` + `never-invent` |
 | A defect of the documentation site is reported or a fix of the site is asked (no effect on components or tokens) | `fix` + `git-workflow` + `backlog` |
 | A documentation site compliance ticket is worked on | `git-workflow` (runs the `ds-compliance-fix` agent) + `never-invent` + the skills the ticket touches |
 
