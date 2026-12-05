@@ -2213,6 +2213,23 @@
       ],
       "priority": "high",
       "release": "R5"
+    },
+    {
+      "id": "B191",
+      "title": "Documentation site: service blueprint as a table on the project page",
+      "category": "Tooling",
+      "status": "in-progress",
+      "origin": "decided",
+      "priority": "high",
+      "description": "The project page of the site shows the service blueprint of a brief as a table: one column per step, one row per lane.",
+      "why": "The Design System Lead asked on 2026-12-05 (B190, restaurant booking project) to see the service blueprint as a table. The project page (B189) shows it as one card per step, side by side, which does not read like a blueprint.",
+      "scope": "Included: the Service blueprint section of docs/src/pages/ProjectPage.tsx rendered as a simple table styled with design tokens (no new component): steps as columns, lanes as rows in the order of the user-journey skill, the three dividing lines drawn as dividers, an empty cell shown as a dash; on a narrow screen, horizontal scroll with the lane column fixed; the navigation skill updated if needed. Not included: a Table component in the design system; the Figma export; changes to the persona, user flow and benchmark sections.",
+      "doneWhen": [
+        "The Service blueprint section shows a table with one column per step and one row per lane, in the order of the user-journey skill.",
+        "The three dividing lines are visible and an empty cell shows a dash.",
+        "On a narrow screen the table scrolls horizontally with the lane column fixed.",
+        "The table uses design tokens only."
+      ]
     }
   ]
 }
