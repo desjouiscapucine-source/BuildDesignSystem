@@ -6686,3 +6686,19 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `components/MenuItem/meta.json`, `components/MenuItem/spec.md`, `components/MenuItem/design/Preview.tsx`, `components/MenuItem/design/tokens.json`, `backlog/backlog.json`, `audits/2026-11-23-B184-1.md`, `audits/2026-11-23-B184-1-accessibility.md`, `audits/2026-11-23-B184-1-tokens.md`, `STEPS.md`
+
+---
+
+## Step B186-1 — User journey skill (service blueprint)
+
+**Date:** 2026-12-05
+
+**What was done**
+- Branch `governance/user-journey-skill`, ticket B186 reserved (Skills, high, R5).
+- New skill `user-journey`: the user journey of a new need brought by a designer, written as a **service blueprint**. Decided by the Design System Lead (chat): Markdown template first, exported to Figma as a diagram later (the Figma file is given at export time); free columns (one per step of the journey; the fixed steps of the intake process are not decided yet); lanes physical evidence, user actions, front stage actions, back stage actions, support processes, with the lines of interaction, visibility and internal interaction, plus emotions and pain points.
+- The `orchestrator` skill has a dispatch row for it (`user-journey` + `never-invent`).
+- Compliance audit: 0 new finding (`docs/` unchanged), 19 open findings all covered by existing tickets.
+- Left open in B186: the Figma blueprint, and the fixed steps of the intake process.
+
+**Files**
+- `.claude/skills/user-journey/SKILL.md`, `.claude/skills/orchestrator/SKILL.md`, `backlog/backlog.json`, `audits/2026-12-05-B186-1.md`, `STEPS.md`
