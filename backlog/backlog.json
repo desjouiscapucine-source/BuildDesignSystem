@@ -2175,6 +2175,25 @@
       ],
       "priority": "high",
       "release": "R5"
+    },
+    {
+      "id": "B188",
+      "title": "Skills: brief process (persona, user journey, user flow, benchmark, design)",
+      "category": "Skills",
+      "status": "in-progress",
+      "origin": "decided",
+      "description": "A brief process that chains persona, user journey (service blueprint), user flow and web benchmark, then the design in the UX playground, with three skills: brief, persona and user-flow.",
+      "why": "The Design System Lead asked on 2026-12-05 that every brief goes through the same steps before design. Today only the user journey (B186) and the web benchmark (B187) exist; there is no persona skill, no user flow skill and nothing that links the steps.",
+      "scope": "Included: a `brief` skill (the process, in order: persona, user journey, user flow, benchmark, then design; the Design System Lead validates each step before the next); a `persona` skill and a `user-flow` skill, each with a template; the reuse of the `user-journey` skill (B186) and the `web-benchmark` skill (B187); the design step is the UX playground (B130): frames, components, then Create the prototype or Add to the backlog; a row for each new skill in the dispatch table of the orchestrator skill. Not included: changes to the UX playground itself, to the user-journey and web-benchmark skills, to tokens or components. Decisions asked first: what a brief is and how it comes in; the template of the persona; the template of the user flow; what each step hands to the next; where the outputs of the steps are kept.",
+      "doneWhen": [
+        "The `brief` skill exists in .claude/skills/ with the steps in order and the validation of each step, approved by the Design System Lead.",
+        "The `persona` skill exists with its template, approved by the Design System Lead.",
+        "The `user-flow` skill exists with its template, approved by the Design System Lead.",
+        "The design step of the process points to the UX playground (B130).",
+        "The orchestrator skill has a dispatch row for each new skill."
+      ],
+      "priority": "high",
+      "release": "R5"
     }
   ]
 }
