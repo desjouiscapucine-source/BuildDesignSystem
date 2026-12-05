@@ -72,5 +72,35 @@
         ]
       }
     ]
+  },
+  "benchmark": {
+    "need": "Book a table on iPhone in under 5 minutes, in a warm playful style.",
+    "sites": [
+      {
+        "name": "TheFork",
+        "url": "https://www.thefork.fr",
+        "why": "The leading booking app in France: a full-screen dish photo and an action-first title (Discover and book)."
+      },
+      {
+        "name": "The Infatuation",
+        "url": "https://www.theinfatuation.com",
+        "why": "A playful, offbeat tone: heavy bold titles, saturated blue and convivial meal photos, with a fun loading animation according to search results."
+      },
+      {
+        "name": "OpenTable",
+        "url": "https://www.opentable.fr",
+        "why": "A redesign for the last-minute diner, with a smart default reservation time to book fast."
+      },
+      {
+        "name": "Resy",
+        "url": "https://resy.com",
+        "why": "A fixed bottom bar with party size, day and time slot, and quick shortcuts such as Book Tonight."
+      },
+      {
+        "name": "Mobbin",
+        "url": "https://mobbin.com",
+        "why": "A library of real app screens to compare booking journeys, linked to the trends 3.3 (multi-step forms with progress) and 4.3 (illustrated empty states) of the reference file."
+      }
+    ]
   }
 }

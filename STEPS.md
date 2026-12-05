@@ -6796,3 +6796,17 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `projects/restaurant-booking-ios/project.json`, `audits/2026-12-05-B190-2.md`, `STEPS.md`
+
+---
+
+## Step B190-3 — Restaurant booking iOS: web benchmark
+
+**Date:** 2026-12-05
+
+**What was done**
+- Web benchmark (step 4 of the brief) for the need "book a table on iPhone in under 5 minutes, in a warm playful style": the reference file `benchmark/web-design-trends.md` was read, then a web search; 5 sites picked by Claude and accepted by the Design System Lead: TheFork, The Infatuation, OpenTable, Resy (web search) and Mobbin (reference file, Sources). Screenshots were taken in the built-in browser and shown in the chat, not stored; cookie banners were left untouched.
+- The benchmark is written in `projects/restaurant-booking-ios/project.json` and exported to Figma (file "All project", page "Use case", below the user flow), one card per site with its link, reason and source, bound to the DS variables and text styles of the file. The reference file was not changed.
+- Compliance audit: carry-over, 0 new finding, 19 open findings all covered by existing tickets.
+
+**Files**
+- `projects/restaurant-booking-ios/project.json`, `audits/2026-12-05-B190-3.md`, `STEPS.md`
