@@ -6702,3 +6702,18 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `.claude/skills/user-journey/SKILL.md`, `.claude/skills/orchestrator/SKILL.md`, `backlog/backlog.json`, `audits/2026-12-05-B186-1.md`, `STEPS.md`
+
+---
+
+## Step B187-1 — Web benchmark skill
+
+**Date:** 2026-12-05
+
+**What was done**
+- Branch `governance/web-benchmark-skill`, ticket B187 reserved (Skills, high, R5), set to `done`.
+- New skill `web-benchmark`: answers a need with 5 reference sites. Decided by the Design System Lead (chat): the fixed list is the file written by the UX team, copied as is to `benchmark/web-design-trends.md` (9 categories of trends, sources table, changelog), completed by a web search for each need; each site comes with its link, one sentence on why it inspires and a screenshot shown in the chat (not stored in the repo); the file is updated only after the Design System Lead agrees in the chat, and *Design implication* and *Status* stay theirs.
+- The `orchestrator` skill has a dispatch row for it (`web-benchmark` + `never-invent`).
+- Compliance audit: 0 new finding (`docs/` unchanged), 19 open findings all covered by existing tickets (#81 by B180).
+
+**Files**
+- `.claude/skills/web-benchmark/SKILL.md`, `.claude/skills/orchestrator/SKILL.md`, `benchmark/web-design-trends.md`, `backlog/backlog.json`, `audits/2026-12-05-B187-1.md`, `STEPS.md`
