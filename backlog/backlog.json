@@ -2144,7 +2144,7 @@
       "id": "B186",
       "title": "Skill: user journey as a service blueprint",
       "category": "Skills",
-      "status": "in-progress",
+      "status": "done",
       "origin": "decided",
       "description": "A user-journey skill with a service blueprint template, to write the user journey of a new need coming into the design system.",
       "why": "The Design System Lead asked on 2026-12-05 to build the user journey, as one step of the process by which a designer brings a new need, with a service blueprint. No skill covers it today: the ticket and prototype-setup skills only mention a user journey.",

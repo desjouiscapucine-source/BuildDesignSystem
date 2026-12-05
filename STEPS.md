@@ -6735,3 +6735,15 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `.claude/skills/brief/SKILL.md`, `.claude/skills/persona/SKILL.md`, `.claude/skills/user-flow/SKILL.md`, `.claude/skills/orchestrator/SKILL.md`, `.claude/skills/git-workflow/SKILL.md`, `CLAUDE.md`, `backlog/backlog.json`, `audits/2026-12-05-B188-1.md`, `STEPS.md`
+
+---
+
+## Step B186-2 — User journey skill: ticket closed
+
+**Date:** 2026-12-05
+
+**What was done**
+- Decided by the Design System Lead (chat): B186 is closed. Only the templates were wanted for now: the `user-journey` skill (service blueprint template in Markdown) is done and merged in Step B186-1. The Figma blueprint and the fixed steps of the intake process are dropped from B186; the brief process (B188) covers the steps. Ticket set to `done`.
+
+**Files**
+- `backlog/backlog.json`, `STEPS.md`
