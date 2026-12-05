@@ -2157,6 +2157,24 @@
       ],
       "priority": "high",
       "release": "R5"
+    },
+    {
+      "id": "B187",
+      "title": "Skill: web benchmark for UI ideas",
+      "category": "Skills",
+      "status": "in-progress",
+      "origin": "decided",
+      "description": "A web-benchmark skill that gives a list of websites to inspire UI ideas, each with a link, why it inspires and a screenshot.",
+      "why": "The Design System Lead asked on 2026-12-05 for a skill to benchmark the web and get a list of sites that give UI ideas.",
+      "scope": "Included: a `web-benchmark` skill, a row in the dispatch table of the orchestrator skill; a fixed list of reference sites given by the Design System Lead, completed by a web search for each need; for each site, the link, why it inspires (one sentence) and a screenshot taken in the built-in browser. Not included: choosing sites without the Design System Lead; changes to tokens, components or prototypes. Decisions asked first: the reference sites and their categories; where the list lives (in the skill or in a file of the repo); how many sites per benchmark; where the screenshots are kept.",
+      "doneWhen": [
+        "The `web-benchmark` skill exists in .claude/skills/, approved by the Design System Lead.",
+        "The orchestrator skill has a dispatch row for it.",
+        "The fixed list of reference sites is written, with the sites given by the Design System Lead.",
+        "A benchmark run returns, for each site, a link, why it inspires and a screenshot."
+      ],
+      "priority": "high",
+      "release": "R5"
     }
   ]
 }
