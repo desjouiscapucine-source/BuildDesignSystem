@@ -713,6 +713,9 @@ body.playground-frame { padding: var(--space-24); }
   .journey-map { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
+/* Project page — benchmark: one card per site, stacked (card skill). */
+.project-cards { display: flex; flex-direction: column; gap: var(--space-16); margin: 0; padding: 0; list-style: none; }
+
 /* Project page — user flow diagram: steps in order, boxes, labelled arrows (ProjectPage); same boxes as the git workflow diagram. */
 .user-flow { display: flex; flex-direction: column; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }
 .user-flow h3 { margin: 0 0 var(--space-8); }

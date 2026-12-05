@@ -6747,3 +6747,20 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `backlog/backlog.json`, `STEPS.md`
+
+---
+
+## Step B189-1 — Project page: persona, service blueprint and benchmark
+
+**Date:** 2026-12-05
+
+**What was done**
+- Branch `governance/project-page-brief-outputs`, ticket B189 reserved (Tooling, high, R5), set to `done`.
+- The project page (`ProjectPage.tsx`) now shows, in the order of the brief process: **Persona** (one Card), **User journey** (the service blueprint, one Card per step, side by side 4 / 2 / 1 columns, then the journey map of older projects), **User flow**, **Benchmark** (one Card per site, stacked, with a Link to the site). A section not written yet shows "Not written yet.". The fields `persona`, `blueprint` and `benchmark` are typed in `projects.ts`.
+- Decided by the Design System Lead (chat): persona as a Card; blueprint as one Card per step; benchmark as one Card per site; the journey map of the UX playground project is kept as is.
+- Checked in the browser with dummy content (removed): desktop and mobile layouts, no horizontal scroll, `npm run typecheck` passes.
+- Compliance audit: 2 new findings, fixed in this step with the Design System Lead's decisions: the benchmark Link opens in the same tab (#82); the `card` skill extends the label-line exception to persona and blueprint cards (#83). 19 open findings, all covered by existing tickets.
+- The `navigation` skill describes the project page.
+
+**Files**
+- `docs/src/pages/ProjectPage.tsx`, `docs/src/projects.ts`, `docs/src/docs.css`, `.claude/skills/card/SKILL.md`, `.claude/skills/navigation/SKILL.md`, `backlog/backlog.json`, `audits/2026-12-05-B189-1.md`, `STEPS.md`

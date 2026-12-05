@@ -2199,7 +2199,7 @@
       "id": "B189",
       "title": "Documentation site: persona, service blueprint and benchmark on the project page",
       "category": "Tooling",
-      "status": "in-progress",
+      "status": "done",
       "origin": "decided",
       "description": "The project page of the site shows the persona, the service blueprint and the benchmark of a brief, next to its user flow.",
       "why": "The Design System Lead decided on 2026-12-05 (B188) that the outputs of a brief are kept in projects/<slug>/project.json and shown on the site. The project page only shows User journey and User flow today; the persona, the service blueprint (B186) and the benchmark (B187) have no section and no field.",
