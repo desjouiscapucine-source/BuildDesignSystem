@@ -2194,6 +2194,25 @@
       ],
       "priority": "high",
       "release": "R5"
+    },
+    {
+      "id": "B189",
+      "title": "Documentation site: persona, service blueprint and benchmark on the project page",
+      "category": "Tooling",
+      "status": "in-progress",
+      "origin": "decided",
+      "description": "The project page of the site shows the persona, the service blueprint and the benchmark of a brief, next to its user flow.",
+      "why": "The Design System Lead decided on 2026-12-05 (B188) that the outputs of a brief are kept in projects/<slug>/project.json and shown on the site. The project page only shows User journey and User flow today; the persona, the service blueprint (B186) and the benchmark (B187) have no section and no field.",
+      "scope": "Included: new fields in project.json (docs/src/projects.ts) and new sections on the project page (docs/src/pages/ProjectPage.tsx), in the order of the brief process: Persona, User journey (service blueprint), User flow, Benchmark; the `navigation` skill updated. Not included: the Figma export; the design step (UX playground, B130); existing projects (the UX playground project keeps its journey map). Decisions asked first: how each section looks (the persona as a Card?, the blueprint as a table with its lanes, the benchmark as 5 sites with link and reason); what happens to the journey map of the existing project; how it behaves on a narrow screen.",
+      "doneWhen": [
+        "project.json accepts a persona, a service blueprint and a benchmark, typed in docs/src/projects.ts.",
+        "The project page shows the Persona, User journey (service blueprint), User flow and Benchmark sections, in this order, with the design system components.",
+        "A part not written yet shows \"Not written yet.\"",
+        "The behavior on a narrow screen is decided and checked.",
+        "The `navigation` skill describes the project page."
+      ],
+      "priority": "high",
+      "release": "R5"
     }
   ]
 }
