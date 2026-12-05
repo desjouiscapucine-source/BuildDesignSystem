@@ -2213,6 +2213,21 @@
       ],
       "priority": "high",
       "release": "R5"
+    },
+    {
+      "id": "B190",
+      "title": "Project: restaurant booking on iPhone (2 screens, under 5 minutes)",
+      "category": "Prototypes",
+      "status": "in-progress",
+      "origin": "decided",
+      "priority": "high",
+      "description": "Two iPhone (iOS) screens that let Parisians book a table in a restaurant in under 5 minutes, with a choice of restaurants.",
+      "why": "The Design System Lead gave this brief on 2026-12-05: Parisian senior managers (30-40 years old, 3,500 EUR salary) want to book a restaurant fast and from a choice of restaurants.",
+      "scope": "Included: the brief steps in order (persona, user journey, user flow, benchmark), each validated by the Design System Lead, then the design of two iPhone screens in the UX playground (B130). Outputs kept in projects/restaurant-booking-ios/project.json. Not included: anything outside the two screens; decisions still to ask: which two screens, what the 5 minutes cover, whether search and filters are in scope, iOS adaptations of the components.",
+      "doneWhen": [
+        "The persona, the user journey, the user flow and the benchmark are validated and written in projects/restaurant-booking-ios/project.json.",
+        "The two iPhone screens are designed in the UX playground and validated by the Design System Lead."
+      ]
     }
   ]
 }
