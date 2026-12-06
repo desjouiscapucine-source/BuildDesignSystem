@@ -1,4 +1,4 @@
-// Hungry — two iPhone screens to book a restaurant table in under 5 minutes (B190).
+// Hungry — iPhone screens to book a restaurant table in under 5 minutes (B190): restaurants, restaurant detail, booking.
 // Built only with components from "@ds/components", inside the shared Screen layout.
 import { StrictMode, useId, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -160,14 +160,63 @@ function ChooseRestaurant({ onChoose }: { onChoose: (restaurant: Restaurant) => 
   );
 }
 
+
+/** Screen 2: the detail of a restaurant, with tonight's time slots and the booking button. */
+function Detail({ restaurant: r, onBack, onBook }: { restaurant: Restaurant; onBack: () => void; onBook: (time: string) => void }) {
+  return (
+    <>
+      <div className="hungry-top">
+        <IconButton variant="secondary" icon="arrow_back" label="Revenir aux restaurants" onClick={onBack} />
+        <HungryLogo />
+      </div>
+      <Screen title={r.name}>
+        <div className="hungry-hero" aria-hidden="true">
+          <PlateMark className="hungry-hero-mark" />
+        </div>
+        <div className="hungry-tags">
+          <Tag tone="brand">{r.cuisine}</Tag>
+          <Tag>{r.district}</Tag>
+          <Tag>{r.price}</Tag>
+        </div>
+        <p className="hungry-description">{r.description}</p>
+        <ul className="hungry-info">
+          <li>
+            <span className="ds-icon" aria-hidden="true">location_on</span>
+            <span className="ds-text-body">{r.address}</span>
+          </li>
+          <li>
+            <span className="ds-icon" aria-hidden="true">schedule</span>
+            <span className="ds-text-body">{r.hours}</span>
+          </li>
+        </ul>
+        <div className="hungry-slots" role="group" aria-labelledby="hungry-tonight">
+          <span id="hungry-tonight" className="ds-text-label">
+            Créneaux ce soir
+          </span>
+          <div className="hungry-slots-grid">
+            {times.map((t) => (
+              <Button key={t.value} variant="secondary" disabled={t.full} onClick={() => onBook(t.value)}>
+                {t.label}
+              </Button>
+            ))}
+          </div>
+        </div>
+        <div className="hungry-form">
+          <Button onClick={() => onBook("20:00")}>Réserver une table</Button>
+        </div>
+      </Screen>
+    </>
+  );
+}
 type Status = "form" | "unavailable" | "confirmed";
 
-/** Screen 2: book the table, with the unavailable time slot message and the confirmation. */
-function Book({ restaurant, onBack }: { restaurant: Restaurant; onBack: () => void }) {
+/** Screen 3: book the table, with the unavailable time slot message and the confirmation. */
+function Book({ restaurant, initialTime, onBack, onRestart }: { restaurant: Restaurant; initialTime: string; onBack: () => void; onRestart: () => void }) {
   const [day, setDay] = useState(days[0].value);
-  const [time, setTime] = useState("20:00");
+  const [time, setTime] = useState(initialTime);
   const [people, setPeople] = useState("5");
-  const [name, setName] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const slotsId = useId();
@@ -175,7 +224,7 @@ function Book({ restaurant, onBack }: { restaurant: Restaurant; onBack: () => vo
 
   const confirm = () => {
     setSubmitted(true);
-    if (!name.trim() || !phone.trim()) return;
+    if (!firstName.trim() || !lastName.trim() || !phone.trim()) return;
     setStatus(time === unavailableTime ? "unavailable" : "confirmed");
   };
   const dayLabel = days.find((d) => d.value === day)?.label ?? "";
@@ -184,7 +233,7 @@ function Book({ restaurant, onBack }: { restaurant: Restaurant; onBack: () => vo
   return (
     <>
       <div className="hungry-top">
-        <IconButton variant="secondary" icon="arrow_back" label="Revenir aux restaurants" onClick={onBack} />
+        <IconButton variant="secondary" icon="arrow_back" label="Revenir au restaurant" onClick={onBack} />
         <HungryLogo />
       </div>
       <Screen title="Réservation" subtitle={`${restaurant.name} · ${restaurant.district}`}>
@@ -198,7 +247,7 @@ function Book({ restaurant, onBack }: { restaurant: Restaurant; onBack: () => vo
                 {restaurant.name}, {dayLabel.toLowerCase()} à {timeLabel}, pour {people} personnes. Un SMS de confirmation
                 est envoyé au {phone}.
               </p>
-              <Button variant="secondary" onClick={onBack}>
+              <Button variant="secondary" onClick={onRestart}>
                 Réserver un autre restaurant
               </Button>
             </Card>
@@ -246,12 +295,20 @@ function Book({ restaurant, onBack }: { restaurant: Restaurant; onBack: () => vo
             </div>
             <Select label="Personnes" value={people} onChange={setPeople} options={guests} />
             <TextInput
+              label="Prénom"
+              icon="person"
+              value={firstName}
+              onChange={setFirstName}
+              required
+              error={submitted && !firstName.trim() ? "Indiquez votre prénom pour réserver." : undefined}
+            />
+            <TextInput
               label="Nom"
               icon="person"
-              value={name}
-              onChange={setName}
+              value={lastName}
+              onChange={setLastName}
               required
-              error={submitted && !name.trim() ? "Indiquez votre nom pour réserver." : undefined}
+              error={submitted && !lastName.trim() ? "Indiquez votre nom pour réserver." : undefined}
             />
             <TextInput
               label="Téléphone"
@@ -270,13 +327,14 @@ function Book({ restaurant, onBack }: { restaurant: Restaurant; onBack: () => vo
   );
 }
 
-type ScreenName = "list" | "book";
+type ScreenName = "list" | "detail" | "book";
 
-/** The journey on one phone: restaurants, then the booking, then back to the restaurants. */
+/** The journey on one phone: restaurants, the restaurant detail, the booking, then back to the restaurants. */
 function Prototype() {
   const [screen, setScreen] = useState<ScreenName>("list");
   const [restaurant, setRestaurant] = useState<Restaurant>(restaurants[0]);
   const [bookKey, setBookKey] = useState(0);
+  const [bookTime, setBookTime] = useState("20:00");
   const scroller = useRef<HTMLDivElement>(null);
 
   const goTo = (next: ScreenName) => {
@@ -285,11 +343,15 @@ function Prototype() {
   };
   const choose = (r: Restaurant) => {
     setRestaurant(r);
+    goTo("detail");
+  };
+  const book = (time: string) => {
+    setBookTime(time);
     setBookKey((k) => k + 1); // a new booking starts empty
     goTo("book");
   };
 
-  // Both screens stay mounted: the search and the filters of screen 1 are kept when the user comes back.
+  // All screens stay mounted: the search and the filters of screen 1 are kept when the user comes back.
   return (
     <div className="hungry-stage hungry-stage--single">
       <div className="hungry-device">
@@ -307,8 +369,11 @@ function Prototype() {
             <div hidden={screen !== "list"}>
               <ChooseRestaurant onChoose={choose} />
             </div>
+            <div hidden={screen !== "detail"}>
+              <Detail restaurant={restaurant} onBack={() => goTo("list")} onBook={book} />
+            </div>
             <div hidden={screen !== "book"}>
-              <Book key={bookKey} restaurant={restaurant} onBack={() => goTo("list")} />
+              <Book key={bookKey} restaurant={restaurant} initialTime={bookTime} onBack={() => goTo("detail")} onRestart={() => goTo("list")} />
             </div>
           </div>
           <div className="hungry-home" aria-hidden="true">

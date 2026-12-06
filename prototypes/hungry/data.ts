@@ -6,17 +6,20 @@ export interface Restaurant {
   district: string;
   price: string;
   description: string;
+  /** Practical information of the detail screen (invented, to be validated). */
+  address: string;
+  hours: string;
   /** Position of the pin on the illustrated map (viewBox 340 × 360). */
   x: number;
   y: number;
 }
 
 export const restaurants: Restaurant[] = [
-  { id: "chez-marcel", name: "Chez Marcel", cuisine: "Française", district: "Marais", price: "€€€", description: "Une cuisine de bistrot généreuse, dans une salle chaleureuse.", x: 212, y: 185 },
-  { id: "trattoria-luna", name: "Trattoria Luna", cuisine: "Italienne", district: "Bastille", price: "€€", description: "Des pâtes fraîches et des pizzas au feu de bois, à partager.", x: 238, y: 238 },
-  { id: "sakura-izakaya", name: "Sakura Izakaya", cuisine: "Japonaise", district: "Opéra", price: "€€", description: "Des petits plats japonais à partager, pour une soirée entre collègues.", x: 128, y: 150 },
-  { id: "le-petit-zinc", name: "Le Petit Zinc", cuisine: "Française", district: "Montmartre", price: "€€", description: "Un bistrot de quartier avec une grande table pour les groupes.", x: 118, y: 56 },
-  { id: "casa-mezze", name: "Casa Mezze", cuisine: "Libanaise", district: "Canal Saint-Martin", price: "€€", description: "Des mezzés colorés et une terrasse près du canal.", x: 232, y: 98 },
+  { id: "chez-marcel", name: "Chez Marcel", cuisine: "Française", district: "Marais", price: "€€€", description: "Une cuisine de bistrot généreuse, dans une salle chaleureuse.", address: "12 rue des Archives, 75004 Paris", hours: "12h00–14h30 · 19h00–22h30", x: 212, y: 185 },
+  { id: "trattoria-luna", name: "Trattoria Luna", cuisine: "Italienne", district: "Bastille", price: "€€", description: "Des pâtes fraîches et des pizzas au feu de bois, à partager.", address: "8 rue de la Roquette, 75011 Paris", hours: "12h00–14h30 · 19h00–23h00", x: 238, y: 238 },
+  { id: "sakura-izakaya", name: "Sakura Izakaya", cuisine: "Japonaise", district: "Opéra", price: "€€", description: "Des petits plats japonais à partager, pour une soirée entre collègues.", address: "5 rue Sainte-Anne, 75001 Paris", hours: "12h00–14h00 · 19h00–22h30", x: 128, y: 150 },
+  { id: "le-petit-zinc", name: "Le Petit Zinc", cuisine: "Française", district: "Montmartre", price: "€€", description: "Un bistrot de quartier avec une grande table pour les groupes.", address: "21 rue des Abbesses, 75018 Paris", hours: "12h00–15h00 · 19h00–22h30", x: 118, y: 56 },
+  { id: "casa-mezze", name: "Casa Mezze", cuisine: "Libanaise", district: "Canal Saint-Martin", price: "€€", description: "Des mezzés colorés et une terrasse près du canal.", address: "14 quai de Valmy, 75010 Paris", hours: "12h00–14h30 · 19h00–23h00", x: 232, y: 98 },
 ];
 
 export const districts = ["Marais", "Bastille", "Opéra", "Montmartre", "Canal Saint-Martin"];

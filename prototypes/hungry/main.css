@@ -155,3 +155,10 @@
 /* The mark of the logo in the chosen time slot. */
 .hungry-slot { display: inline-flex; align-items: center; gap: var(--space-8); }
 .hungry-slot-mark { width: var(--icon-size-20); height: var(--icon-size-20); flex: none; }
+
+/* Restaurant detail screen */
+.hungry-hero { display: flex; align-items: center; justify-content: center; padding: var(--space-32) var(--space-0); background: var(--color-background-brand-subtle); border-radius: var(--radius-16); }
+.hungry-hero-mark { height: var(--space-64); width: var(--space-64); }
+.hungry-description { margin: 0; color: var(--color-text-secondary); }
+.hungry-info { display: flex; flex-direction: column; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }
+.hungry-info li { display: flex; align-items: flex-start; gap: var(--space-8); color: var(--color-text-secondary); }

@@ -2285,7 +2285,7 @@
       "id": "B192",
       "title": "Hungry prototype: restaurant detail screen, first and last name",
       "category": "Prototypes",
-      "status": "in-progress",
+      "status": "done",
       "origin": "decided",
       "priority": "medium",
       "release": "R6",
@@ -2299,7 +2299,13 @@
         "spec.md describes the three screens.",
         "npm run check:prototypes and npm run build pass."
       ],
-      "prototype": "hungry"
+      "prototype": "hungry",
+      "iterations": [
+        {
+          "feedback": "Restaurant detail screen between the list and the booking, Prénom and Nom fields, updated from the Figma frames. Address and opening hours are invented. Validated as is.",
+          "decision": "validated"
+        }
+      ]
     }
   ]
 }

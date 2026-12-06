@@ -6922,3 +6922,22 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `releases/R5.md`, `audits/2026-12-06-R5.md`, `audits/2026-12-06-R5-tokens.md`, `backlog/backlog.json`, `docs/src/work-time.json`, `STEPS.md`
+
+---
+
+## Step B192-1 — Hungry prototype: restaurant detail screen, first and last name
+
+**Date:** 2026-12-06
+
+**What was done**
+- Branch `component/hungry`, ticket B192 reserved (Prototypes, medium, release R6) on the request of the Design System Lead, who asked to update the prototype after updating the Figma frames (no ticket first, then agreed to the ticket so the prototype can be published on the site).
+- New screen between the restaurants and the booking: the detail of a restaurant (hero with the logo mark, tags, description, address and opening hours, "Créneaux ce soir", "Réserver une table"). A time slot touched in the detail opens the booking with that time chosen; "Réserver une table" opens it with 20h00 chosen. Matches the Figma frame "Screen 1 — Restaurant detail".
+- Booking: "Prénom" and "Nom" fields (both required, with their error message) instead of "Nom"; the back button goes to the detail; "Réserver un autre restaurant" goes back to the list.
+- Address and opening hours of the five restaurants are invented (to be validated by the Design System Lead).
+- `prototypes/hungry/spec.md` updated (three screens). No new component, no token created or changed.
+- Checked in the browser: list, detail, booking (empty submit shows the three errors), confirmation with the phone number entered; `npm run typecheck` and `npm run check:prototypes` pass.
+- Validated by the Design System Lead in the chat (preview on localhost).
+- Compliance audit: carry-over, 0 new finding, 20 open findings all covered by existing tickets.
+
+**Files**
+- `prototypes/hungry/` (`main.tsx`, `main.css`, `data.ts`, `spec.md`), `backlog/backlog.json`, `audits/2026-12-06-B192-1.md`, `STEPS.md`
