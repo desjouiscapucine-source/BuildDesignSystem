@@ -20,9 +20,13 @@
 .hungry-phone .prototype-screen { padding: var(--space-24); }
 
 /* Logo and mascot: colors from tokens. */
-.hungry-logo { display: inline-flex; align-items: center; gap: var(--space-8); color: var(--color-text-brand); }
-.hungry-logo-plate { height: var(--space-40); width: var(--space-40); }
-.hungry-logo-word { margin: 0; color: var(--color-text-brand); line-height: 1; }
+.hungry-logo { height: var(--space-40); width: auto; flex: none; }
+.hungry-logo-word { fill: var(--color-text-brand); }
+.hungry-mark-rim { fill: var(--color-background-brand-subtle); stroke: var(--color-border-strong); stroke-width: var(--border-width-4); }
+.hungry-mark-inner { fill: var(--color-background-surface); stroke: var(--color-border-default); stroke-width: var(--border-width-2); }
+.hungry-mark-eye { fill: var(--color-icon-brand); }
+.hungry-mark-light { fill: var(--color-background-surface); }
+.hungry-mark-mouth { fill: none; stroke: var(--color-icon-brand); stroke-linecap: round; stroke-linejoin: round; }
 .hungry-brand rect { fill: var(--color-icon-brand); }
 .hungry-plate { width: 100%; max-width: var(--size-viewport-mobile); height: auto; }
 .hungry-plate-rim { fill: var(--color-background-brand-subtle); stroke: var(--color-border-strong); stroke-width: var(--border-width-2); filter: drop-shadow(var(--shadow-dropdown)); }
@@ -69,7 +73,6 @@
 .hungry-map-sheet { position: absolute; left: var(--space-8); right: var(--space-8); bottom: var(--space-8); box-shadow: var(--shadow-panel); border-radius: var(--radius-8); background: var(--color-background-surface); }
 .hungry-map-hint { margin: 0; padding: var(--space-8) var(--space-16); text-align: center; color: var(--color-text-secondary); }
 
-.hungry-plate-rim--flat { filter: none; }
 
 .hungry-stage--single { justify-content: center; }
 
