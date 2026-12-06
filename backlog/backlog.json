@@ -2280,6 +2280,26 @@
         "On a narrow screen the table scrolls horizontally with the lane column fixed.",
         "The table uses design tokens only."
       ]
+    },
+    {
+      "id": "B192",
+      "title": "Hungry prototype: restaurant detail screen, first and last name",
+      "category": "Prototypes",
+      "status": "in-progress",
+      "origin": "decided",
+      "priority": "medium",
+      "release": "R6",
+      "description": "The Hungry prototype gets a restaurant detail screen between the restaurants and the booking, and the booking asks for a first name and a last name.",
+      "why": "The Design System Lead asked on 2026-12-06, after the brief of the UX/UI exercise (screen 1: restaurant detail, screen 2: booking). The prototype of B190 goes from the list straight to the booking, and the Figma frames now have the detail screen and the two name fields.",
+      "scope": "Included: a detail screen for each restaurant (hero with the logo mark, tags, description, address and opening hours, tonight's time slots, \"Réserver une table\"), the booking reached from it (back button to the detail, time slot chosen from the detail), \"Prénom\" and \"Nom\" fields instead of \"Nom\", the update of prototypes/hungry/spec.md. Address and opening hours are invented and to be validated. Not included: new components in the design system, changes to tokens, the Figma file (updated outside the repository).",
+      "doneWhen": [
+        "Choosing a restaurant opens its detail screen; \"Réserver une table\" or a time slot opens the booking.",
+        "The booking asks for a first name, a last name and a phone number, each with its error message.",
+        "The confirmation shows the phone number entered.",
+        "spec.md describes the three screens.",
+        "npm run check:prototypes and npm run build pass."
+      ],
+      "prototype": "hungry"
     }
   ]
 }
