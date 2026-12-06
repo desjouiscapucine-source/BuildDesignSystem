@@ -6992,3 +6992,24 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `releases/R7.md`, `audits/2026-12-06-R7.md`, `audits/2026-12-06-R7-tokens.md`, `docs/src/work-time.json`, `STEPS.md`
+
+---
+
+## Step B194-1 — Hungry prototype: rating, reviews, metro, map link and fixed booking bars
+
+**Date:** 2026-12-06
+
+**What was done**
+- Branch `component/hungry`, ticket B194 reserved (Prototypes, medium, release R8) on the request of the Design System Lead, who improved the detail screen in Figma after a review of the UX criteria of the exercise and asked to update the prototype like the mockups.
+- Detail screen (Chez Marcel): a rating line in a brand-subtle pill (the one colored element kept, decided by the Design System Lead after a try of more color); the address as a link that opens Apple Maps in a new tab; the nearest metro (Hôtel de Ville) with the round badges of lines 1 and 11; an "Avis" section with two reviews; "Réserver une table" in a bar fixed at the bottom of the screen.
+- Booking screen: "Confirmer la réservation" in a fixed bar at the bottom (gone once the booking is confirmed).
+- The phone now fits the height of the browser window: only the screen scrolls, not the page.
+- Decided by the Design System Lead (chat): the official colors of the metro lines are data in `data.ts`, not design system tokens, and the design system is not touched (the proposal of two metro-line tokens was dropped); a try of more brand color on tags, sections and reviews was reverted, only the rating pill stays.
+- Rating, reviews, metro and the line colors are invented or from Claude's knowledge, to be validated; only Chez Marcel has them.
+- `prototypes/hungry/spec.md` updated. No new component, no token created or changed.
+- Checked in the browser: detail, address link, badge colors, sticky bars at every scroll position, booking with errors and confirmation, fit of the phone in a window of 640 px high; `npm run typecheck`, `npm run check:prototypes` and `npm run build` pass.
+- Validated by the Design System Lead in the chat (preview on localhost).
+- Compliance audit: carry-over, 0 new finding, 20 open findings all covered by existing tickets; the metro colors are reported as a decided exception that `check-prototypes` cannot see.
+
+**Files**
+- `prototypes/hungry/` (`main.tsx`, `main.css`, `data.ts`, `spec.md`), `backlog/backlog.json`, `audits/2026-12-06-B194-1.md`, `STEPS.md`

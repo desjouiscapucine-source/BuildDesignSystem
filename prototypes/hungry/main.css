@@ -207,3 +207,33 @@
 .dish-tart { fill: var(--color-background-warning); stroke: var(--color-text-link-hover); stroke-width: var(--border-width-2); }
 .dish-apple path { fill: var(--color-background-warning-subtle); stroke: var(--color-text-link-hover); stroke-width: var(--border-width-2); stroke-linejoin: round; }
 .dish-cream { fill: var(--color-background-surface); stroke: var(--color-border-strong); stroke-width: var(--border-width-2); stroke-linejoin: round; }
+
+/* Detail: rating, address link, metro lines, reviews and the booking bar fixed at the bottom */
+.hungry-rating { display: flex; align-items: center; gap: var(--space-8); margin: 0; color: var(--color-text-secondary); }
+.hungry-rating .ds-icon { color: var(--color-icon-brand); }
+.hungry-rating .ds-text-label { color: var(--color-text-primary); }
+.hungry-link { display: inline-flex; align-items: center; gap: var(--space-8); color: var(--color-text-brand); text-decoration: underline; }
+.hungry-link:hover { color: var(--color-text-link-hover); }
+.hungry-link:focus-visible { outline: var(--border-width-2) solid var(--color-border-focus); outline-offset: var(--border-width-2); }
+.hungry-link-icon { font-size: var(--icon-size-16); }
+.hungry-visually-hidden { position: absolute; width: var(--border-width-1); height: var(--border-width-1); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hungry-line { display: inline-flex; align-items: center; justify-content: center; width: var(--icon-size-20); height: var(--icon-size-20); border-radius: var(--radius-full); background: var(--line-color); color: var(--line-number-color); }
+.hungry-reviews { display: flex; flex-direction: column; gap: var(--space-8); }
+.hungry-reviews-title { margin: 0; }
+.hungry-reviews ul { display: flex; flex-direction: column; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }
+.hungry-review { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-8) var(--space-16); border: var(--border-width-1) solid var(--color-border-default); border-radius: var(--radius-16); }
+.hungry-review p { margin: 0; }
+.hungry-review-head { display: flex; justify-content: space-between; gap: var(--space-16); }
+.hungry-review-score { color: var(--color-text-secondary); }
+.hungry-bar { position: sticky; bottom: 0; z-index: var(--z-index-sticky); box-sizing: border-box; padding: var(--space-16) var(--space-24); border-top: var(--border-width-1) solid var(--color-border-default); background: var(--color-background-surface); }
+.hungry-bar .ds-button { width: 100%; }
+
+/* The prototype fits the window: the phone shrinks to the height of the browser and only the screen scrolls, not the page. */
+body:has(.hungry-stage--single) { margin: 0; overflow: hidden; }
+.hungry-stage--single { box-sizing: border-box; flex-wrap: nowrap; align-items: center; height: 100dvh; overflow: hidden; }
+.hungry-stage--single .hungry-device { display: flex; box-sizing: border-box; height: min(calc(var(--size-viewport-mobile-height) + var(--space-24)), 100%); }
+.hungry-stage--single .hungry-phone { height: 100%; min-height: 0; }
+
+/* The rating in a brand-subtle pill, with the brand text color (the pair of the brand Tag) */
+.hungry-rating { align-self: flex-start; padding: var(--space-4) var(--space-8); border-radius: var(--radius-8); background: var(--color-background-brand-subtle); color: var(--color-text-brand); }
+.hungry-rating .ds-text-label { color: var(--color-text-brand); }

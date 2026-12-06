@@ -2336,7 +2336,7 @@
       "id": "B194",
       "title": "Hungry prototype: rating, reviews, metro, map link and fixed booking bar",
       "category": "Prototypes",
-      "status": "in-progress",
+      "status": "done",
       "origin": "decided",
       "priority": "medium",
       "release": "R8",
@@ -2350,7 +2350,13 @@
         "spec.md describes the screen.",
         "npm run check:prototypes and npm run build pass."
       ],
-      "prototype": "hungry"
+      "prototype": "hungry",
+      "iterations": [
+        {
+          "feedback": "Detail screen with the rating (in a pill), the address link to the map, the metro with its line badges, the reviews and a fixed booking button; fixed Confirmer button in the booking; the phone fits the window. More color was tried and reverted. Validated as is.",
+          "decision": "validated"
+        }
+      ]
     }
   ]
 }

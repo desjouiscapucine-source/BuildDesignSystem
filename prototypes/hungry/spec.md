@@ -20,16 +20,21 @@ Two iPhone screens in one clickable journey on a single phone (frame 375 × 812 
 - Empty result: "Aucun restaurant ne correspond à votre recherche."
 
 **Screen 2 — Restaurant detail** (title: the restaurant name, e.g. "Chez Marcel")
-- `IconButton` back ("Revenir aux restaurants") and logo; yellow hero block with the logo mark; `Tag`s (cuisine in brand tone, district, price); description; address and opening hours with an icon each (location_on, schedule).
-- "La carte": a section in a rounded box that opens and closes (open by default), with the menu in three groups (Entrées, Plats, Desserts: dish on the left, price on the right) and, under the dishes, a carousel of three illustrated dishes with captions and pagination dots (steak frites, poisson du jour, tarte Tatin). Only Chez Marcel has a menu: the section is left out for the other restaurants.
-- Primary `Button` "Réserver une table": opens the booking (first day, 20h00 chosen).
-- Address, opening hours, menu, prices and illustrations are invented (to be validated). Matches the Figma frame "Screen 1 — Restaurant detail".
+- `IconButton` back ("Revenir aux restaurants") and logo; yellow hero block with the logo mark; `Tag`s (cuisine in brand tone, district, price).
+- Rating line under the tags (star icon, score, number of reviews); description.
+- Practical information, one line each with an icon: the **address**, a link (underlined, brand color, small arrow) that opens Apple Maps on that address in a new tab; the **opening hours**; the **nearest metro** with the badges of its lines (round badges in the official colors of Paris metro lines 1 and 11).
+- "La carte": a section in a rounded box that opens and closes (open by default), with the menu in three groups (Entrées, Plats, Desserts: dish on the left, price on the right) and, under the dishes, a carousel of three illustrated dishes with captions and pagination dots (steak frites, poisson du jour, tarte Tatin).
+- "Avis": two review boxes (first name on the left, score on the right, a sentence).
+- Primary `Button` "Réserver une table" in a bar **fixed at the bottom of the screen** (white bar with a line above): the content scrolls under it, and the button opens the booking (first day, 20h00 chosen).
+- Color: the rating is in a pill on the brand-subtle background with the brand text color (the pair of the brand `Tag`, 5.35:1); the rest of the screen stays neutral.
+- Only Chez Marcel has a rating, a metro, a menu, a carousel and reviews: these blocks are left out for the other restaurants.
+- Rating, reviews, address, opening hours, menu, prices and illustrations are invented (to be validated). The colors of the metro lines are data of the Paris metro (`data.ts`), not design system tokens (decided by the Design System Lead, 2026-12-06). Matches the Figma frame "Screen 1 — Restaurant detail".
 
 **Screen 3 — Réservation** (title "Réservation", subtitle: restaurant name and district)
 - `IconButton` back ("Revenir au restaurant", to the detail) and logo.
 - "Jour" date picker (a field with the chosen day and a calendar icon; touching it opens the calendar of the device; from Tuesday 8 to Friday 11 December), all the time slots visible under "Heure", as `Button`s three per row (19h00 to 21h30, every 30 minutes; the chosen slot is a primary Button with the small logo (the bitten plate) before its time, the others secondary; 19h30 and 21h00 are full: disabled), `Select` "Personnes" (5 by default).
 - `TextInput` "Prénom", "Nom" and "Téléphone" (required, error messages when empty).
-- `Button` "Confirmer la réservation".
+- `Button` "Confirmer la réservation", in a bar fixed at the bottom of the screen (like "Réserver une table" on the detail): the form scrolls under it; the bar is gone once the booking is confirmed.
 - Time slot no longer available (20h30 looks free and is taken at the confirmation, in the prototype): the sorry plate and a `Card` "Ce créneau n'est plus disponible"; choosing another time clears it.
 - Confirmation: the happy plate and a `Card` "Votre table est réservée !" with the recap and a secondary `Button`.
 

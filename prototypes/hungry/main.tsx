@@ -1,6 +1,6 @@
 // Hungry — iPhone screens to book a restaurant table in under 5 minutes (B190): restaurants, restaurant detail, booking.
 // Built only with components from "@ds/components", inside the shared Screen layout.
-import { StrictMode, useId, useMemo, useRef, useState } from "react";
+import { StrictMode, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { createRoot } from "react-dom/client";
 import "../_shared/setup";
 import "./main.css";
@@ -294,7 +294,7 @@ function Menu({ restaurant: r }: { restaurant: Restaurant }) {
   );
 }
 
-/** Screen 2: the detail of a restaurant, with its menu and the booking button. */
+/** Screen 2: the detail of a restaurant, with its menu and reviews; the booking button stays fixed at the bottom. */
 function Detail({ restaurant: r, onBack, onBook }: { restaurant: Restaurant; onBack: () => void; onBook: () => void }) {
   return (
     <>
@@ -311,22 +311,68 @@ function Detail({ restaurant: r, onBack, onBook }: { restaurant: Restaurant; onB
           <Tag>{r.district}</Tag>
           <Tag>{r.price}</Tag>
         </div>
+        {r.rating && (
+          <p className="hungry-rating">
+            <span className="ds-icon" aria-hidden="true">star</span>
+            <span className="ds-text-label">{r.rating.score}</span>
+            <span className="ds-text-body">· {r.rating.count} avis</span>
+          </p>
+        )}
         <p className="hungry-description">{r.description}</p>
         <ul className="hungry-info">
           <li>
             <span className="ds-icon" aria-hidden="true">location_on</span>
-            <span className="ds-text-body">{r.address}</span>
+            <a className="ds-text-body hungry-link" href={`https://maps.apple.com/?q=${encodeURIComponent(r.address)}`} target="_blank" rel="noopener noreferrer">
+              {r.address}
+              <span className="ds-icon hungry-link-icon" aria-hidden="true">arrow_outward</span>
+              <span className="hungry-visually-hidden"> (ouvre le plan)</span>
+            </a>
           </li>
           <li>
             <span className="ds-icon" aria-hidden="true">schedule</span>
             <span className="ds-text-body">{r.hours}</span>
           </li>
+          {r.metro && (
+            <li>
+              <span className="ds-icon" aria-hidden="true">subway</span>
+              <span className="ds-text-body">Métro {r.metro.station}</span>
+              {r.metro.lines.map((line) => (
+                <span
+                  key={line.number}
+                  className="ds-text-label-sm hungry-line"
+                  style={{ "--line-color": line.color, "--line-number-color": line.numberColor } as CSSProperties}
+                  role="img"
+                  aria-label={`ligne ${line.number}`}
+                >
+                  {line.number}
+                </span>
+              ))}
+            </li>
+          )}
         </ul>
         <Menu restaurant={r} />
-        <div className="hungry-form">
-          <Button onClick={onBook}>Réserver une table</Button>
-        </div>
+        {r.reviews && (
+          <section className="hungry-reviews" aria-labelledby={`reviews-${r.id}`}>
+            <h2 id={`reviews-${r.id}`} className="ds-text-label hungry-reviews-title">
+              Avis
+            </h2>
+            <ul>
+              {r.reviews.map((review) => (
+                <li key={review.name} className="hungry-review">
+                  <p className="hungry-review-head">
+                    <span className="ds-text-label">{review.name}</span>
+                    <span className="ds-text-body hungry-review-score">{review.score}</span>
+                  </p>
+                  <p className="ds-text-body">{review.text}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </Screen>
+      <div className="hungry-bar">
+        <Button onClick={onBook}>Réserver une table</Button>
+      </div>
     </>
   );
 }
@@ -420,10 +466,14 @@ function Book({ restaurant, initialDay, initialTime, onBack, onRestart }: { rest
               required
               error={submitted && !phone.trim() ? "Indiquez votre téléphone pour recevoir la confirmation." : undefined}
             />
-            <Button onClick={confirm}>Confirmer la réservation</Button>
           </div>
         )}
       </Screen>
+      {status !== "confirmed" && (
+        <div className="hungry-bar">
+          <Button onClick={confirm}>Confirmer la réservation</Button>
+        </div>
+      )}
     </>
   );
 }
