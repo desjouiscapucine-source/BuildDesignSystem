@@ -2331,6 +2331,26 @@
           "decision": "validated"
         }
       ]
+    },
+    {
+      "id": "B194",
+      "title": "Hungry prototype: rating, reviews, metro, map link and fixed booking bar",
+      "category": "Prototypes",
+      "status": "in-progress",
+      "origin": "decided",
+      "priority": "medium",
+      "release": "R8",
+      "description": "The Hungry prototype follows the updated Figma detail screen: a rating, the nearest metro with its line badges, an address that opens the map, reviews, and a booking button fixed at the bottom of the screen.",
+      "why": "The Design System Lead improved the detail screen in Figma on 2026-12-06 after a review of the UX criteria of the exercise (the booking button was too far down for a 5-minute journey; useful information for a Parisian was missing) and asked to update the prototype like the mockups.",
+      "scope": "Included: on the detail screen, the rating line, the nearest metro row with the badges of the lines (official colors of the Paris metro lines 1 and 11, kept as data in data.ts, decided by the Design System Lead: not design system tokens), the address as a link that opens Apple Maps, a Reviews section, and the \"Réserver une table\" button in a bar fixed at the bottom of the screen; spec.md updated. For Chez Marcel only (rating, metro, reviews). Rating, reviews and metro are invented. Not included: new tokens or components in the design system, the Figma file.",
+      "doneWhen": [
+        "The detail screen shows the rating, the metro row with the badges of lines 1 and 11, and the Reviews section.",
+        "The address opens Apple Maps on that address.",
+        "The booking button stays visible at the bottom of the screen while the content scrolls.",
+        "spec.md describes the screen.",
+        "npm run check:prototypes and npm run build pass."
+      ],
+      "prototype": "hungry"
     }
   ]
 }
