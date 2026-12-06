@@ -6906,3 +6906,19 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `STEPS.md`
+
+---
+
+## Step R5-1 — Release R5
+
+**Date:** 2026-12-06
+
+**What was done**
+- Release R5, validated by the Design System Lead, ahead of its planned date (2027-01-01), like R2, R3 and R4. `develop` merged into `main` (fast-forward) and tagged `R5`.
+- Ticket B190 (restaurant booking iOS): release set to `R5` and priority kept at `high` (answers of the Design System Lead).
+- Release note `releases/R5.md`; `npm run work-time` saved `docs/src/work-time.json` (frozen work time of the public site).
+- `ds-compliance-audit` on the release: 85 compliant, 20 non-compliant, 24 not in the design system, no new finding and no new ticket (`audits/2026-12-06-R5.md`).
+- `ds-token-audit` on the 30 components plus the MenuItem design: 0 failure, the R4 accepted exceptions unchanged (`audits/2026-12-06-R5-tokens.md`).
+
+**Files**
+- `releases/R5.md`, `audits/2026-12-06-R5.md`, `audits/2026-12-06-R5-tokens.md`, `backlog/backlog.json`, `docs/src/work-time.json`, `STEPS.md`

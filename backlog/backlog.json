@@ -2221,6 +2221,7 @@
       "status": "done",
       "origin": "decided",
       "priority": "high",
+      "release": "R5",
       "description": "Two iPhone (iOS) screens that let Parisians book a table in a restaurant in under 5 minutes, with a choice of restaurants.",
       "why": "The Design System Lead gave this brief on 2026-12-05: Parisian senior managers (30-40 years old, 3,500 EUR salary) want to book a restaurant fast and from a choice of restaurants.",
       "scope": "Included: the brief steps in order (persona, user journey, user flow, benchmark), each validated by the Design System Lead, then the design of two iPhone screens in Figma (file All project, page Use case). Outputs kept in projects/restaurant-booking-ios/project.json and in Figma. Decisions of the Design System Lead (2026-12-05): the app is called Hungry; warm playful style, with the design system colors; the logo is the word Hungry whose H bars are a fork and a knife, in the brand brown; the mascot is a plate with a face and cutlery, in three states (neutral, happy, sorry), used as an illustration in the screens (confirmation, time slot no longer available); the screens are designed in Figma. Not included: anything outside the two screens; decisions still to ask: the content of the screens (restaurants, copy), the compact logo for screen 1, the integration of the design system components in Figma.",
