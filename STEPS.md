@@ -6941,3 +6941,19 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `prototypes/hungry/` (`main.tsx`, `main.css`, `data.ts`, `spec.md`), `backlog/backlog.json`, `audits/2026-12-06-B192-1.md`, `STEPS.md`
+
+---
+
+## Step R6-1 — Release R6
+
+**Date:** 2026-12-06
+
+**What was done**
+- Off-calendar release (the second one of the day), asked by the Design System Lead so the updated Hungry prototype goes online at `/prototypes/hungry/`. Validated by the Design System Lead in the chat after the review.
+- `develop` merged into `main` (fast-forward) and tagged `R6`. It adds only Step B192-1 (B192, Hungry prototype: restaurant detail screen, first and last name). No component version changed.
+- Release note `releases/R6.md`; `npm run work-time` saved `docs/src/work-time.json`.
+- `ds-compliance-audit` on the release: 85 compliant, 20 non-compliant, 24 not in the design system, no new finding and no new ticket (`audits/2026-12-06-R6.md`).
+- `ds-token-audit` on the 31 components (30 code, MenuItem design): 0 failure, the R4 accepted exceptions unchanged (`audits/2026-12-06-R6-tokens.md`).
+
+**Files**
+- `releases/R6.md`, `audits/2026-12-06-R6.md`, `audits/2026-12-06-R6-tokens.md`, `docs/src/work-time.json`, `STEPS.md`
