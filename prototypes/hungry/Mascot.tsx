@@ -24,7 +24,7 @@ function MarkShapes() {
       <circle className="hungry-mark-light" cx="21.5744" cy="28.2499" r="1.1552" />
       <ellipse className="hungry-mark-eye" cx="43.52" cy="30.0802" rx="3.04" ry="4.16" />
       <circle className="hungry-mark-light" cx="44.6144" cy="28.2499" r="1.1552" />
-      <path className="hungry-mark-mouth" strokeWidth="1.5" d="M27.52 36.7202C28.416 41.2002 31.104 41.2002 32 36.7202C32.896 41.2002 35.584 41.2002 36.48 36.7202" />
+      <path className="hungry-mark-mouth" d="M27.52 36.7202C28.416 41.2002 31.104 41.2002 32 36.7202C32.896 41.2002 35.584 41.2002 36.48 36.7202" />
     </>
   );
 }

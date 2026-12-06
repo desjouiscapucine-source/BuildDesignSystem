@@ -7029,3 +7029,19 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `releases/R8.md`, `audits/2026-12-06-R8.md`, `audits/2026-12-06-R8-tokens.md`, `docs/src/work-time.json`, `STEPS.md`
+
+---
+
+## Step R9-1 — Release R9
+
+**Date:** 2026-12-06
+
+**What was done**
+- Release R9, off-calendar (the fifth of the day, planned 2027-02-26), asked by the Design System Lead so the new Hungry logo goes online at `/prototypes/hungry/`. Validated by the Design System Lead in the chat after the review.
+- `develop` merged into `main` (fast-forward) and tagged `R9`. It adds the new logo of the Hungry prototype (commit `a0bf6c1`, no ticket, as asked) and, in the release commit, the mouth stroke of the logo set to the token `border-width.2` (decided by the Design System Lead, instead of a raw 1.5). No component changed.
+- Release note `releases/R9.md`; `npm run work-time` saved `docs/src/work-time.json`.
+- `ds-compliance-audit` on the release: 85 compliant, 20 non-compliant, 24 not in the design system, no new finding and no new ticket (`audits/2026-12-06-R9.md`).
+- `ds-token-audit` on the 31 components: 0 failure, accepted exceptions unchanged, the metro-line colors reported as a decided exception (`audits/2026-12-06-R9-tokens.md`).
+
+**Files**
+- `prototypes/hungry/Mascot.tsx`, `prototypes/hungry/main.css`, `releases/R9.md`, `audits/2026-12-06-R9.md`, `audits/2026-12-06-R9-tokens.md`, `docs/src/work-time.json`, `STEPS.md`

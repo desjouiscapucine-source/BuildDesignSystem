@@ -26,7 +26,7 @@
 .hungry-mark-inner { fill: var(--color-background-surface); stroke: var(--color-border-default); stroke-width: var(--border-width-2); }
 .hungry-mark-eye { fill: var(--color-icon-brand); }
 .hungry-mark-light { fill: var(--color-background-surface); }
-.hungry-mark-mouth { fill: none; stroke: var(--color-icon-brand); stroke-linecap: round; stroke-linejoin: round; }
+.hungry-mark-mouth { fill: none; stroke: var(--color-icon-brand); stroke-width: var(--border-width-2); stroke-linecap: round; stroke-linejoin: round; }
 .hungry-brand rect { fill: var(--color-icon-brand); }
 .hungry-plate { width: 100%; max-width: var(--size-viewport-mobile); height: auto; }
 .hungry-plate-rim { fill: var(--color-background-brand-subtle); stroke: var(--color-border-strong); stroke-width: var(--border-width-2); filter: drop-shadow(var(--shadow-dropdown)); }
