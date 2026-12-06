@@ -2309,23 +2309,28 @@
     },
     {
       "id": "B193",
-      "title": "Hungry prototype: menu, carousel, date picker, day and time on the detail",
+      "title": "Hungry prototype: menu, carousel and date picker, like the Figma screens",
       "category": "Prototypes",
-      "status": "in-progress",
+      "status": "done",
       "origin": "decided",
       "priority": "medium",
       "release": "R7",
-      "description": "The Hungry prototype follows the updated Figma screens: the detail screen gets the menu section, a carousel of dishes, a date picker and the time slots, and the booking takes the day and the time chosen there.",
-      "why": "The Design System Lead updated the Figma screens of the UX/UI exercise on 2026-12-06 (menu, carousel, date picker, nothing chosen at first on the detail, booking with the chosen slot) and asked to update the prototype and to publish it.",
-      "scope": "Included: on the detail screen, \"La carte\" (a section that opens and closes, open at first: the menu in three groups and a carousel of three illustrated dishes with captions and dots, for Chez Marcel only), the \"Jour\" date picker (native date input in a field with a calendar icon), the time slots with nothing chosen at first, \"Réserver une table\" carrying the day and the time to the booking, the same date picker in the booking, spec.md updated. Address, hours, menu, prices and illustrations are invented. Not included: a Date picker or Disclosure component in the design system, menus for the other restaurants, the Figma file.",
+      "description": "The Hungry prototype follows the updated Figma screens: the detail screen gets the menu section and a carousel of dishes, and the booking gets a date picker.",
+      "why": "The Design System Lead updated the Figma screens of the UX/UI exercise on 2026-12-06 (menu, carousel, date picker, booking with the chosen slot) and asked to update the prototype like the mockups and to publish it.",
+      "scope": "Included: on the detail screen, \"La carte\" (a section that opens and closes, open at first: the menu in three groups and a carousel of three illustrated dishes with captions and dots, for Chez Marcel only) and \"Réserver une table\"; in the booking, the \"Jour\" date picker (native date input in a field with a calendar icon) and 20h00 chosen at first; spec.md updated. Address, hours, menu, prices and illustrations are invented. Not included: a Date picker or Disclosure component in the design system, menus for the other restaurants, the Figma file.",
       "doneWhen": [
         "The detail screen shows the menu section (open at first, it opens and closes) and the carousel of three dishes.",
-        "The day is chosen with a date picker and no time slot is chosen at first.",
-        "The booking opens with the day and the time chosen on the detail (20h00 when none).",
+        "The booking has a date picker and opens with 20h00 chosen.",
         "spec.md describes the screens.",
         "npm run check:prototypes and npm run build pass."
       ],
-      "prototype": "hungry"
+      "prototype": "hungry",
+      "iterations": [
+        {
+          "feedback": "Detail screen with the menu section and the carousel of three dishes, date picker in the booking with 20h00 chosen, updated from the Figma frames (no day and no time slots on the detail). Menu, prices and illustrations are invented. Validated as is.",
+          "decision": "validated"
+        }
+      ]
     }
   ]
 }

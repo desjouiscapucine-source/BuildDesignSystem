@@ -162,3 +162,48 @@
 .hungry-description { margin: 0; color: var(--color-text-secondary); }
 .hungry-info { display: flex; flex-direction: column; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }
 .hungry-info li { display: flex; align-items: flex-start; gap: var(--space-8); color: var(--color-text-secondary); }
+
+/* Day field (date picker): the chosen day and a calendar icon; the native date input covers the field. */
+.hungry-date { display: flex; flex-direction: column; gap: var(--space-4); }
+.hungry-date-field { position: relative; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); padding: var(--space-8) var(--space-16); border: var(--border-width-1) solid var(--color-border-strong); border-radius: var(--radius-8); background: var(--color-background-surface); color: var(--color-text-primary); }
+.hungry-date-field:hover { background: var(--color-background-subtle); }
+.hungry-date-field:has(.hungry-date-input:focus-visible) { outline: var(--border-width-2) solid var(--color-border-focus); outline-offset: var(--border-width-2); }
+.hungry-date-icon { color: var(--color-icon-secondary); }
+.hungry-date-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+
+/* Menu section: a rounded box that opens and closes */
+.hungry-menu { border: var(--border-width-1) solid var(--color-border-default); border-radius: var(--radius-16); overflow: hidden; }
+.hungry-menu-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; box-sizing: border-box; padding: var(--space-8) var(--space-16); border: 0; background: none; color: var(--color-text-primary); cursor: pointer; }
+.hungry-menu-toggle:hover { background: var(--color-background-subtle); }
+.hungry-menu-toggle:focus-visible { outline: var(--border-width-2) solid var(--color-border-focus); outline-offset: calc(var(--border-width-2) * -1); }
+.hungry-menu-toggle[aria-expanded="true"] { border-bottom: var(--border-width-1) solid var(--color-border-default); }
+.hungry-menu-body { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-16); }
+.hungry-menu-group ul { display: flex; flex-direction: column; gap: var(--space-8); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
+.hungry-menu-group li { display: flex; justify-content: space-between; gap: var(--space-16); }
+.hungry-menu-title { margin: 0; color: var(--color-text-secondary); }
+
+/* Carousel of dishes under the menu: slides snap, the next one peeks out */
+.hungry-carousel { display: flex; flex-direction: column; gap: var(--space-8); }
+.hungry-carousel-track { display: flex; gap: var(--space-16); margin: 0; padding: 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.hungry-carousel-track::-webkit-scrollbar { display: none; }
+.hungry-carousel-track:focus-visible { outline: var(--border-width-2) solid var(--color-border-focus); outline-offset: var(--border-width-2); }
+.hungry-carousel-slide { display: flex; flex: 0 0 80%; flex-direction: column; gap: var(--space-8); scroll-snap-align: start; }
+.hungry-carousel-dots { display: flex; justify-content: center; gap: var(--space-8); }
+.hungry-carousel-dot { width: var(--space-8); height: var(--space-8); border-radius: var(--radius-full); background: var(--color-border-default); }
+.hungry-carousel-dot--current { background: var(--color-background-brand); }
+
+/* Illustrations of the dishes (colors are roles of the design system) */
+.dish { display: block; width: 100%; height: auto; }
+.dish-bg { fill: var(--color-background-brand-subtle); }
+.dish-plate-rim { fill: var(--color-background-surface); stroke: var(--color-border-strong); stroke-width: var(--border-width-2); }
+.dish-plate-inner { fill: var(--color-background-surface); stroke: var(--color-border-default); stroke-width: var(--border-width-2); }
+.dish-steak { fill: var(--color-background-brand); stroke: var(--color-text-link-hover); stroke-width: var(--border-width-2); }
+.dish-grill, .dish-fish-line, .dish-lemon-line { fill: none; stroke: var(--color-text-link-hover); stroke-width: var(--border-width-2); stroke-linecap: round; }
+.dish-fry rect { fill: var(--color-background-brand-subtle); stroke: var(--color-icon-brand); stroke-width: var(--border-width-1); }
+.dish-fish { fill: var(--color-background-brand-subtle); stroke: var(--color-icon-brand); stroke-width: var(--border-width-2); stroke-linejoin: round; }
+.dish-eye { fill: var(--color-text-link-hover); }
+.dish-lemon { fill: var(--color-background-brand-subtle); stroke: var(--color-icon-brand); stroke-width: var(--border-width-2); }
+.dish-leaf { fill: var(--color-background-success); stroke: var(--color-text-link-hover); stroke-width: var(--border-width-1); stroke-linejoin: round; }
+.dish-tart { fill: var(--color-background-warning); stroke: var(--color-text-link-hover); stroke-width: var(--border-width-2); }
+.dish-apple path { fill: var(--color-background-warning-subtle); stroke: var(--color-text-link-hover); stroke-width: var(--border-width-2); stroke-linejoin: round; }
+.dish-cream { fill: var(--color-background-surface); stroke: var(--color-border-strong); stroke-width: var(--border-width-2); stroke-linejoin: round; }

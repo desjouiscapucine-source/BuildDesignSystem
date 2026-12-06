@@ -6957,3 +6957,22 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `releases/R6.md`, `audits/2026-12-06-R6.md`, `audits/2026-12-06-R6-tokens.md`, `docs/src/work-time.json`, `STEPS.md`
+
+---
+
+## Step B193-1 — Hungry prototype: menu, carousel and date picker, like the Figma screens
+
+**Date:** 2026-12-06
+
+**What was done**
+- Branch `component/hungry`, ticket B193 reserved (Prototypes, medium, release R7) on the request of the Design System Lead, who updated the Figma frames of the UX/UI exercise and asked to update the prototype like the mockups and to publish it.
+- Detail screen: "La carte", a section in a rounded box that opens and closes (open at first), with the menu in three groups (Entrées, Plats, Desserts) and, under the dishes, a carousel of three illustrated dishes with captions and pagination dots (steak frites, poisson du jour, tarte Tatin); then "Réserver une table". Only Chez Marcel has a menu and a carousel. The three illustrations (`Dishes.tsx`) were drawn by Claude as vectors with design system color roles; no paid image generation was used.
+- Booking: the "Jour" field is a date picker (native date input in a field with a calendar icon, from Tuesday 8 to Friday 11 December) and 20h00 is chosen when the booking opens, like the Figma frame "Screen 2 — Booking".
+- Decided by the Design System Lead (chat): the detail screen shows no day and no time slots (they were removed from the Figma frame); the menu is open at first; menu, prices, address, hours and illustrations are invented and remain to be validated.
+- `prototypes/hungry/spec.md` updated. No new component of the design system, no token created or changed (a Date picker and a Disclosure remain missing components).
+- Checked in the browser: list, detail with the menu opening and closing, booking with the date picker and 20h00 chosen; `npm run typecheck`, `npm run check:prototypes` and `npm run build` pass.
+- Validated by the Design System Lead in the chat (preview on localhost).
+- Compliance audit: carry-over, 0 new finding, 20 open findings all covered by existing tickets.
+
+**Files**
+- `prototypes/hungry/` (`main.tsx`, `main.css`, `data.ts`, `spec.md`, `Dishes.tsx`), `backlog/backlog.json`, `audits/2026-12-06-B193-1.md`, `STEPS.md`

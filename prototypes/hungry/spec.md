@@ -21,13 +21,13 @@ Two iPhone screens in one clickable journey on a single phone (frame 375 × 812 
 
 **Screen 2 — Restaurant detail** (title: the restaurant name, e.g. "Chez Marcel")
 - `IconButton` back ("Revenir aux restaurants") and logo; yellow hero block with the logo mark; `Tag`s (cuisine in brand tone, district, price); description; address and opening hours with an icon each (location_on, schedule).
-- "Créneaux ce soir": the six time slots as secondary `Button`s (19h30 and 21h00 full and disabled); touching a slot opens the booking with that time chosen.
-- Primary `Button` "Réserver une table": opens the booking (20h00 chosen).
-- Address and opening hours are invented (to be validated). Matches the Figma frame "Screen 1 — Restaurant detail".
+- "La carte": a section in a rounded box that opens and closes (open by default), with the menu in three groups (Entrées, Plats, Desserts: dish on the left, price on the right) and, under the dishes, a carousel of three illustrated dishes with captions and pagination dots (steak frites, poisson du jour, tarte Tatin). Only Chez Marcel has a menu: the section is left out for the other restaurants.
+- Primary `Button` "Réserver une table": opens the booking (first day, 20h00 chosen).
+- Address, opening hours, menu, prices and illustrations are invented (to be validated). Matches the Figma frame "Screen 1 — Restaurant detail".
 
 **Screen 3 — Réservation** (title "Réservation", subtitle: restaurant name and district)
 - `IconButton` back ("Revenir au restaurant", to the detail) and logo.
-- `Select` "Jour" (4 days, from Tuesday 8 December), all the time slots visible under "Heure", as `Button`s three per row (19h00 to 21h30, every 30 minutes; the chosen slot is a primary Button with the small logo (the bitten plate) before its time, the others secondary; 19h30 and 21h00 are full: disabled), `Select` "Personnes" (5 by default).
+- "Jour" date picker (a field with the chosen day and a calendar icon; touching it opens the calendar of the device; from Tuesday 8 to Friday 11 December), all the time slots visible under "Heure", as `Button`s three per row (19h00 to 21h30, every 30 minutes; the chosen slot is a primary Button with the small logo (the bitten plate) before its time, the others secondary; 19h30 and 21h00 are full: disabled), `Select` "Personnes" (5 by default).
 - `TextInput` "Prénom", "Nom" and "Téléphone" (required, error messages when empty).
 - `Button` "Confirmer la réservation".
 - Time slot no longer available (20h30 looks free and is taken at the confirmation, in the prototype): the sorry plate and a `Card` "Ce créneau n'est plus disponible"; choosing another time clears it.
@@ -39,7 +39,7 @@ Autocomplete (the suggestions under the search field are built in the prototype)
 
 ## Journey
 
-One phone: screen 1 (restaurants) → "Réserver" on a restaurant (in the list, or on the map) → screen 2 (restaurant detail) → "Réserver une table" or a time slot → screen 3 (booking, with the restaurant chosen) → confirmation → "Réserver un autre restaurant" → screen 1. The back arrow of screen 2 returns to screen 1, which keeps its search and filters.
+One phone: screen 1 (restaurants) → "Réserver" on a restaurant (in the list, or on the map) → screen 2 (restaurant detail) → "Réserver une table" → screen 3 (booking, with the restaurant chosen) → confirmation → "Réserver un autre restaurant" → screen 1. The back arrow of screen 2 returns to screen 1, which keeps its search and filters.
 
 ## Acceptance criteria
 

@@ -1,4 +1,9 @@
 // Fictional restaurants of the Hungry prototype (invented content, to be validated by the Design System Lead).
+export interface MenuGroup {
+  title: string;
+  dishes: { name: string; price: string }[];
+}
+
 export interface Restaurant {
   id: string;
   name: string;
@@ -9,13 +14,17 @@ export interface Restaurant {
   /** Practical information of the detail screen (invented, to be validated). */
   address: string;
   hours: string;
+  /** The menu, shown on the detail screen when there is one (invented, to be validated). */
+  menu?: MenuGroup[];
+  /** Dishes of the carousel under the menu: the illustration and its caption. */
+  highlights?: { dish: "steak-frites" | "poisson" | "tatin"; label: string }[];
   /** Position of the pin on the illustrated map (viewBox 340 × 360). */
   x: number;
   y: number;
 }
 
 export const restaurants: Restaurant[] = [
-  { id: "chez-marcel", name: "Chez Marcel", cuisine: "Française", district: "Marais", price: "€€€", description: "Une cuisine de bistrot généreuse, dans une salle chaleureuse.", address: "12 rue des Archives, 75004 Paris", hours: "12h00–14h30 · 19h00–22h30", x: 212, y: 185 },
+  { id: "chez-marcel", name: "Chez Marcel", cuisine: "Française", district: "Marais", price: "€€€", description: "Une cuisine de bistrot généreuse, dans une salle chaleureuse.", address: "12 rue des Archives, 75004 Paris", hours: "12h00–14h30 · 19h00–22h30", menu: [{ title: "Entrées", dishes: [{ name: "Œuf mayonnaise", price: "9 €" }, { name: "Soupe à l’oignon gratinée", price: "12 €" }] }, { title: "Plats", dishes: [{ name: "Steak frites, sauce au poivre", price: "28 €" }, { name: "Poulet rôti, purée maison", price: "26 €" }, { name: "Poisson du jour, légumes de saison", price: "29 €" }] }, { title: "Desserts", dishes: [{ name: "Mousse au chocolat", price: "10 €" }, { name: "Tarte Tatin, crème fraîche", price: "11 €" }] }], highlights: [{ dish: "steak-frites", label: "Steak frites" }, { dish: "poisson", label: "Poisson du jour" }, { dish: "tatin", label: "Tarte Tatin" }], x: 212, y: 185 },
   { id: "trattoria-luna", name: "Trattoria Luna", cuisine: "Italienne", district: "Bastille", price: "€€", description: "Des pâtes fraîches et des pizzas au feu de bois, à partager.", address: "8 rue de la Roquette, 75011 Paris", hours: "12h00–14h30 · 19h00–23h00", x: 238, y: 238 },
   { id: "sakura-izakaya", name: "Sakura Izakaya", cuisine: "Japonaise", district: "Opéra", price: "€€", description: "Des petits plats japonais à partager, pour une soirée entre collègues.", address: "5 rue Sainte-Anne, 75001 Paris", hours: "12h00–14h00 · 19h00–22h30", x: 128, y: 150 },
   { id: "le-petit-zinc", name: "Le Petit Zinc", cuisine: "Française", district: "Montmartre", price: "€€", description: "Un bistrot de quartier avec une grande table pour les groupes.", address: "21 rue des Abbesses, 75018 Paris", hours: "12h00–15h00 · 19h00–22h30", x: 118, y: 56 },

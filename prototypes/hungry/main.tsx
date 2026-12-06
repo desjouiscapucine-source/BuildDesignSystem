@@ -8,7 +8,19 @@ import { Button, Card, IconButton, Select, Tabs, Tag, TextInput } from "@ds/comp
 import { Screen } from "../_shared/Screen";
 import { HungryLogo, Plate, PlateMark } from "./Mascot";
 import { ParisMap } from "./Map";
+import { Dish } from "./Dishes";
 import { cuisines, days, districts, guests, restaurants, times, unavailableTime, type Restaurant } from "./data";
+
+const firstDay = days[0].value;
+const lastDay = days[days.length - 1].value;
+/** The time chosen when the booking opens. */
+const defaultTime = "20:00";
+
+/** "2026-12-08" → "Mardi 8 décembre". */
+function formatDay(value: string) {
+  const text = new Date(`${value}T12:00:00`).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
 
 const ALL = "all";
 
@@ -161,8 +173,129 @@ function ChooseRestaurant({ onChoose }: { onChoose: (restaurant: Restaurant) => 
 }
 
 
-/** Screen 2: the detail of a restaurant, with tonight's time slots and the booking button. */
-function Detail({ restaurant: r, onBack, onBook }: { restaurant: Restaurant; onBack: () => void; onBook: (time: string) => void }) {
+/** The day field: the chosen day and a calendar icon; touching it opens the calendar of the device. */
+function DatePicker({ label, value, onChange }: { label: string; value: string; onChange: (value: string) => void }) {
+  const id = useId();
+  return (
+    <div className="hungry-date">
+      <label htmlFor={id} className="ds-text-label">
+        {label}
+      </label>
+      <div className="hungry-date-field">
+        <span className="ds-text-body">{formatDay(value)}</span>
+        <span className="ds-icon hungry-date-icon" aria-hidden="true">
+          calendar_today
+        </span>
+        <input
+          id={id}
+          className="hungry-date-input"
+          type="date"
+          value={value}
+          min={firstDay}
+          max={lastDay}
+          onChange={(event) => event.target.value && onChange(event.target.value)}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** The time slots: all visible, the chosen one in primary with the mark of the logo. */
+function TimeSlots({ time, onChoose }: { time: string | null; onChoose: (time: string) => void }) {
+  const slotsId = useId();
+  return (
+    <div className="hungry-slots" role="group" aria-labelledby={slotsId}>
+      <span id={slotsId} className="ds-text-label">
+        Heure
+      </span>
+      <div className="hungry-slots-grid">
+        {times.map((t) => (
+          <Button
+            key={t.value}
+            variant={time === t.value ? "primary" : "secondary"}
+            aria-pressed={time === t.value}
+            disabled={t.full}
+            onClick={() => onChoose(t.value)}
+          >
+            {time === t.value ? (
+              <span className="hungry-slot">
+                <PlateMark className="hungry-slot-mark" />
+                {t.label}
+              </span>
+            ) : (
+              t.label
+            )}
+          </Button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** The menu of a restaurant: a section that opens and closes, with the dishes and a carousel of illustrations. */
+function Menu({ restaurant: r }: { restaurant: Restaurant }) {
+  const [open, setOpen] = useState(true);
+  const [slide, setSlide] = useState(0);
+  const bodyId = useId();
+  if (!r.menu) return null;
+  const highlights = r.highlights ?? [];
+  return (
+    <section className="hungry-menu">
+      <button type="button" className="hungry-menu-toggle ds-text-label" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen(!open)}>
+        La carte
+        <span className="ds-icon" aria-hidden="true">
+          {open ? "expand_less" : "expand_more"}
+        </span>
+      </button>
+      {open && (
+        <div id={bodyId} className="hungry-menu-body">
+          {r.menu.map((group) => (
+            <div key={group.title} className="hungry-menu-group">
+              <h2 className="ds-text-body-sm hungry-menu-title">{group.title}</h2>
+              <ul>
+                {group.dishes.map((dish) => (
+                  <li key={dish.name} className="ds-text-body">
+                    <span>{dish.name}</span>
+                    <span>{dish.price}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          {highlights.length > 0 && (
+            <div className="hungry-carousel">
+              <ul
+                className="hungry-carousel-track"
+                tabIndex={0}
+                aria-label="Plats à découvrir"
+                onScroll={(event) => {
+                  const track = event.currentTarget;
+                  const first = track.firstElementChild as HTMLElement | null;
+                  if (first) setSlide(Math.min(highlights.length - 1, Math.round(track.scrollLeft / first.offsetWidth)));
+                }}
+              >
+                {highlights.map((h) => (
+                  <li key={h.dish} className="hungry-carousel-slide">
+                    <Dish dish={h.dish} />
+                    <span className="ds-text-body">{h.label}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="hungry-carousel-dots" aria-hidden="true">
+                {highlights.map((h, i) => (
+                  <span key={h.dish} className={i === slide ? "hungry-carousel-dot hungry-carousel-dot--current" : "hungry-carousel-dot"} />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+/** Screen 2: the detail of a restaurant, with its menu and the booking button. */
+function Detail({ restaurant: r, onBack, onBook }: { restaurant: Restaurant; onBack: () => void; onBook: () => void }) {
   return (
     <>
       <div className="hungry-top">
@@ -189,37 +322,26 @@ function Detail({ restaurant: r, onBack, onBook }: { restaurant: Restaurant; onB
             <span className="ds-text-body">{r.hours}</span>
           </li>
         </ul>
-        <div className="hungry-slots" role="group" aria-labelledby="hungry-tonight">
-          <span id="hungry-tonight" className="ds-text-label">
-            Créneaux ce soir
-          </span>
-          <div className="hungry-slots-grid">
-            {times.map((t) => (
-              <Button key={t.value} variant="secondary" disabled={t.full} onClick={() => onBook(t.value)}>
-                {t.label}
-              </Button>
-            ))}
-          </div>
-        </div>
+        <Menu restaurant={r} />
         <div className="hungry-form">
-          <Button onClick={() => onBook("20:00")}>Réserver une table</Button>
+          <Button onClick={onBook}>Réserver une table</Button>
         </div>
       </Screen>
     </>
   );
 }
+
 type Status = "form" | "unavailable" | "confirmed";
 
 /** Screen 3: book the table, with the unavailable time slot message and the confirmation. */
-function Book({ restaurant, initialTime, onBack, onRestart }: { restaurant: Restaurant; initialTime: string; onBack: () => void; onRestart: () => void }) {
-  const [day, setDay] = useState(days[0].value);
+function Book({ restaurant, initialDay, initialTime, onBack, onRestart }: { restaurant: Restaurant; initialDay: string; initialTime: string; onBack: () => void; onRestart: () => void }) {
+  const [day, setDay] = useState(initialDay);
   const [time, setTime] = useState(initialTime);
   const [people, setPeople] = useState("5");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [phone, setPhone] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const slotsId = useId();
   const [status, setStatus] = useState<Status>("form");
 
   const confirm = () => {
@@ -227,7 +349,7 @@ function Book({ restaurant, initialTime, onBack, onRestart }: { restaurant: Rest
     if (!firstName.trim() || !lastName.trim() || !phone.trim()) return;
     setStatus(time === unavailableTime ? "unavailable" : "confirmed");
   };
-  const dayLabel = days.find((d) => d.value === day)?.label ?? "";
+  const dayLabel = formatDay(day);
   const timeLabel = times.find((t) => t.value === time)?.label ?? "";
 
   return (
@@ -264,35 +386,14 @@ function Book({ restaurant, initialTime, onBack, onRestart }: { restaurant: Rest
                 </Card>
               </>
             )}
-            <Select label="Jour" value={day} onChange={setDay} options={days} />
-            <div className="hungry-slots" role="group" aria-labelledby={slotsId}>
-              <span id={slotsId} className="ds-text-label">
-                Heure
-              </span>
-              <div className="hungry-slots-grid">
-                {times.map((t) => (
-                  <Button
-                    key={t.value}
-                    variant={time === t.value ? "primary" : "secondary"}
-                    aria-pressed={time === t.value}
-                    disabled={t.full}
-                    onClick={() => {
-                      setTime(t.value);
-                      setStatus("form");
-                    }}
-                  >
-                    {time === t.value ? (
-                      <span className="hungry-slot">
-                        <PlateMark className="hungry-slot-mark" />
-                        {t.label}
-                      </span>
-                    ) : (
-                      t.label
-                    )}
-                  </Button>
-                ))}
-              </div>
-            </div>
+            <DatePicker label="Jour" value={day} onChange={setDay} />
+            <TimeSlots
+              time={time}
+              onChoose={(t) => {
+                setTime(t);
+                setStatus("form");
+              }}
+            />
             <Select label="Personnes" value={people} onChange={setPeople} options={guests} />
             <TextInput
               label="Prénom"
@@ -334,7 +435,6 @@ function Prototype() {
   const [screen, setScreen] = useState<ScreenName>("list");
   const [restaurant, setRestaurant] = useState<Restaurant>(restaurants[0]);
   const [bookKey, setBookKey] = useState(0);
-  const [bookTime, setBookTime] = useState("20:00");
   const scroller = useRef<HTMLDivElement>(null);
 
   const goTo = (next: ScreenName) => {
@@ -345,8 +445,7 @@ function Prototype() {
     setRestaurant(r);
     goTo("detail");
   };
-  const book = (time: string) => {
-    setBookTime(time);
+  const book = () => {
     setBookKey((k) => k + 1); // a new booking starts empty
     goTo("book");
   };
@@ -370,10 +469,10 @@ function Prototype() {
               <ChooseRestaurant onChoose={choose} />
             </div>
             <div hidden={screen !== "detail"}>
-              <Detail restaurant={restaurant} onBack={() => goTo("list")} onBook={book} />
+              <Detail key={restaurant.id} restaurant={restaurant} onBack={() => goTo("list")} onBook={book} />
             </div>
             <div hidden={screen !== "book"}>
-              <Book key={bookKey} restaurant={restaurant} initialTime={bookTime} onBack={() => goTo("detail")} onRestart={() => goTo("list")} />
+              <Book key={bookKey} restaurant={restaurant} initialDay={firstDay} initialTime={defaultTime} onBack={() => goTo("detail")} onRestart={() => goTo("list")} />
             </div>
           </div>
           <div className="hungry-home" aria-hidden="true">
