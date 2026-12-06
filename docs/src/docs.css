@@ -713,6 +713,44 @@ body.playground-frame { padding: var(--space-24); }
   .journey-map { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
+/* Project page — service blueprint table (B191): lanes as rows, steps as columns; the lane column stays fixed while the table scrolls. */
+.blueprint-scroll { overflow-x: auto; }
+.blueprint {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-family: var(--typography-body-family);
+  font-size: var(--typography-body-size);
+  line-height: var(--typography-body-line-height);
+  font-weight: var(--typography-body-weight);
+}
+.blueprint th, .blueprint td {
+  min-width: var(--size-backlog-column);
+  padding: var(--space-8) var(--space-16);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: var(--border-width-1) solid var(--color-border-subtle);
+}
+.blueprint thead th { background: var(--color-background-surface); font-weight: var(--font-weight-semibold); }
+.blueprint tbody th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: var(--z-index-sticky);
+  min-width: var(--size-timeline-step-title);
+  background: var(--color-background-surface);
+  font-weight: var(--font-weight-semibold);
+}
+.blueprint thead th:first-child { position: sticky; left: 0; z-index: var(--z-index-sticky); min-width: var(--size-timeline-step-title); }
+.blueprint tbody .blueprint-line th[scope="row"] {
+  padding: var(--space-4) var(--space-16);
+  background: var(--color-background-subtle);
+  color: var(--color-text-secondary);
+  font-style: italic;
+  font-weight: var(--font-weight-regular);
+  border-top: var(--border-width-2) solid var(--color-border-strong);
+  border-bottom: var(--border-width-2) solid var(--color-border-strong);
+}
+
 /* Project page — benchmark: one card per site, stacked (card skill). */
 .project-cards { display: flex; flex-direction: column; gap: var(--space-16); margin: 0; padding: 0; list-style: none; }
 

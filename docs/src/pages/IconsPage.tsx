@@ -31,7 +31,7 @@ export function IconsPage() {
       </p>
 
       <h2>Sizes</h2>
-      <table className="tokens">
+      <table className="tokens" tabIndex={0} aria-label="Icon sizes">
         <thead>
           <tr>
             <th>Preview</th>

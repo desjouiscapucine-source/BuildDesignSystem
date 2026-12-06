@@ -13,7 +13,7 @@ function Preview({ token }: { token: Token }) {
 
 function TokenTable({ list }: { list: Token[] }) {
   return (
-    <table className="tokens">
+    <table className="tokens" tabIndex={0} aria-label="Tokens">
       <thead>
         <tr>
           <th>Preview</th>
@@ -101,7 +101,7 @@ function Contrast() {
             No color pairs to check yet. Pairs are listed in <code>tokens/contrast-pairs.json</code>.
           </p>
         ) : (
-          <table className="tokens">
+          <table className="tokens" tabIndex={0} aria-label="Color pairs checked against WCAG 2.2 AA">
             <thead>
               <tr>
                 <th>Sample</th>

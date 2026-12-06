@@ -134,7 +134,7 @@ export function NavigationPage() {
       </p>
 
       <h2>Levels</h2>
-      <table className="tokens">
+      <table className="tokens" tabIndex={0} aria-label="Navigation levels">
         <thead>
           <tr>
             <th>Level</th>
@@ -157,7 +157,7 @@ export function NavigationPage() {
       </ul>
 
       <h2>Navigation principles</h2>
-      <table className="tokens">
+      <table className="tokens" tabIndex={0} aria-label="Navigation principles">
         <thead>
           <tr>
             <th>Principle</th>

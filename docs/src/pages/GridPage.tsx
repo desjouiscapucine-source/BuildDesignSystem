@@ -18,7 +18,7 @@ export function GridPage() {
       </p>
 
       <h2>Columns by screen</h2>
-      <table className="tokens">
+      <table className="tokens" tabIndex={0} aria-label="Columns by screen">
         <thead>
           <tr>
             <th>Screen</th>
@@ -72,7 +72,7 @@ export function GridPage() {
       </div>
 
       <h2>Tokens</h2>
-      <table className="tokens">
+      <table className="tokens" tabIndex={0} aria-label="Grid tokens">
         <thead>
           <tr>
             <th>Token</th>

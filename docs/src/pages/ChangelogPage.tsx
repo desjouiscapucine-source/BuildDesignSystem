@@ -18,7 +18,7 @@ export function ChangelogPage() {
       {entries.length === 0 ? (
         <p className="empty">No version yet.</p>
       ) : (
-        <table className="tokens">
+        <table className="tokens" tabIndex={0} aria-label="Changelog of every component">
           <thead>
             <tr>
               <th>Date</th>

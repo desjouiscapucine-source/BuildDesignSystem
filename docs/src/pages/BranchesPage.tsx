@@ -54,7 +54,7 @@ export function BranchesPage() {
       {data && (
         <>
           <h2>Branches ({branches.length})</h2>
-          <table className="tokens">
+          <table className="tokens" tabIndex={0} aria-label="Branches">
             <thead>
               <tr>
                 <th>Branch</th>
@@ -100,7 +100,7 @@ export function BranchesPage() {
           {data.nextRelease.length === 0 ? (
             <p className="empty">Nothing yet: develop and main are the same.</p>
           ) : (
-            <table className="tokens">
+            <table className="tokens" tabIndex={0} aria-label="What develop adds to main">
               <thead>
                 <tr>
                   <th>Commit</th>
