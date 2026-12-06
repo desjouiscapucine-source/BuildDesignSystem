@@ -6891,3 +6891,18 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `prototypes/hungry/` (`data.ts`, `main.tsx`, `main.css`, `Mascot.tsx`, `spec.md`), `backlog/backlog.json`, `audits/2026-12-05-B190-6.md`, `STEPS.md`
+
+---
+
+## Step B190-8 — Restaurant booking iOS: validated and merged into develop
+
+**Date:** 2026-12-06
+
+**What was done**
+- The Design System Lead validated the project B190 (persona Camille, service blueprint, user flow, benchmark, Hungry logo and mascot, clickable iPhone prototype `hungry`) and asked to merge it into `develop` (chat); it reaches `main` with the next release.
+- The work, found on a detached HEAD in another folder and not pushed, was put back on a branch and updated from `develop` (conflicts in `STEPS.md` and `backlog/backlog.json` solved by keeping both sides: B190 and B191).
+- No compliance audit: no code changed in this step, the previous steps were audited.
+- Open points left to the Design System Lead: priority (ticket is `high`, "medium" was said in chat) and release (none set, "next release" = R5 was said in chat).
+
+**Files**
+- `STEPS.md`
