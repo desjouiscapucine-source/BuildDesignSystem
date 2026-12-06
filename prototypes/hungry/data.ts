@@ -1,4 +1,6 @@
 // Fictional restaurants of the Hungry prototype (invented content, to be validated by the Design System Lead).
+import chezMarcelPhoto from "./images/chez-marcel.jpg";
+
 export interface MenuGroup {
   title: string;
   dishes: { name: string; price: string }[];
@@ -37,13 +39,15 @@ export interface Restaurant {
   reviews?: Review[];
   /** Dishes of the carousel under the menu: the illustration and its caption. */
   highlights?: { dish: "steak-frites" | "poisson" | "tatin"; label: string }[];
+  /** Photo of the dining room, shown at the top of the detail screen (from the Figma mockup); without it, the yellow block with the logo mark. */
+  photo?: string;
   /** Position of the pin on the illustrated map (viewBox 340 × 360). */
   x: number;
   y: number;
 }
 
 export const restaurants: Restaurant[] = [
-  { id: "chez-marcel", name: "Chez Marcel", cuisine: "Française", district: "Marais", price: "€€€", description: "Une cuisine de bistrot généreuse, dans une salle chaleureuse.", address: "12 rue des Archives, 75004 Paris", hours: "12h00–14h30 · 19h00–22h30", menu: [{ title: "Entrées", dishes: [{ name: "Œuf mayonnaise", price: "9 €" }, { name: "Soupe à l’oignon gratinée", price: "12 €" }] }, { title: "Plats", dishes: [{ name: "Steak frites, sauce au poivre", price: "28 €" }, { name: "Poulet rôti, purée maison", price: "26 €" }, { name: "Poisson du jour, légumes de saison", price: "29 €" }] }, { title: "Desserts", dishes: [{ name: "Mousse au chocolat", price: "10 €" }, { name: "Tarte Tatin, crème fraîche", price: "11 €" }] }], highlights: [{ dish: "steak-frites", label: "Steak frites" }, { dish: "poisson", label: "Poisson du jour" }, { dish: "tatin", label: "Tarte Tatin" }], rating: { score: "4,6", count: 128 }, metro: { station: "Hôtel de Ville", lines: [{ number: "1", color: "#FFCE00", numberColor: "#000000" }, { number: "11", color: "#704B1C", numberColor: "#FFFFFF" }] }, reviews: [{ name: "Julie", score: "5/5", text: "Ambiance chaleureuse et un steak frites excellent." }, { name: "Marc", score: "4/5", text: "Service rapide, parfait pour un dîner d’équipe." }], x: 212, y: 185 },
+  { id: "chez-marcel", name: "Chez Marcel", cuisine: "Française", district: "Marais", price: "€€€", description: "Une cuisine de bistrot généreuse, dans une salle chaleureuse.", address: "12 rue des Archives, 75004 Paris", hours: "12h00–14h30 · 19h00–22h30", menu: [{ title: "Entrées", dishes: [{ name: "Œuf mayonnaise", price: "9 €" }, { name: "Soupe à l’oignon gratinée", price: "12 €" }] }, { title: "Plats", dishes: [{ name: "Steak frites, sauce au poivre", price: "28 €" }, { name: "Poulet rôti, purée maison", price: "26 €" }, { name: "Poisson du jour, légumes de saison", price: "29 €" }] }, { title: "Desserts", dishes: [{ name: "Mousse au chocolat", price: "10 €" }, { name: "Tarte Tatin, crème fraîche", price: "11 €" }] }], highlights: [{ dish: "steak-frites", label: "Steak frites" }, { dish: "poisson", label: "Poisson du jour" }, { dish: "tatin", label: "Tarte Tatin" }], rating: { score: "4,6", count: 128 }, metro: { station: "Hôtel de Ville", lines: [{ number: "1", color: "#FFCE00", numberColor: "#000000" }, { number: "11", color: "#704B1C", numberColor: "#FFFFFF" }] }, reviews: [{ name: "Julie", score: "5/5", text: "Ambiance chaleureuse et un steak frites excellent." }, { name: "Marc", score: "4/5", text: "Service rapide, parfait pour un dîner d’équipe." }], photo: chezMarcelPhoto, x: 212, y: 185 },
   { id: "trattoria-luna", name: "Trattoria Luna", cuisine: "Italienne", district: "Bastille", price: "€€", description: "Des pâtes fraîches et des pizzas au feu de bois, à partager.", address: "8 rue de la Roquette, 75011 Paris", hours: "12h00–14h30 · 19h00–23h00", x: 238, y: 238 },
   { id: "sakura-izakaya", name: "Sakura Izakaya", cuisine: "Japonaise", district: "Opéra", price: "€€", description: "Des petits plats japonais à partager, pour une soirée entre collègues.", address: "5 rue Sainte-Anne, 75001 Paris", hours: "12h00–14h00 · 19h00–22h30", x: 128, y: 150 },
   { id: "le-petit-zinc", name: "Le Petit Zinc", cuisine: "Française", district: "Montmartre", price: "€€", description: "Un bistrot de quartier avec une grande table pour les groupes.", address: "21 rue des Abbesses, 75018 Paris", hours: "12h00–15h00 · 19h00–22h30", x: 118, y: 56 },

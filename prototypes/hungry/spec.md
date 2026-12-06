@@ -20,7 +20,7 @@ Two iPhone screens in one clickable journey on a single phone (frame 375 × 812 
 - Empty result: "Aucun restaurant ne correspond à votre recherche."
 
 **Screen 2 — Restaurant detail** (title: the restaurant name, e.g. "Chez Marcel")
-- `IconButton` back ("Revenir aux restaurants") and logo; yellow hero block with the logo mark; `Tag`s (cuisine in brand tone, district, price).
+- `IconButton` back ("Revenir aux restaurants") and logo; at the top, above the title, a **photo of the dining room** (rounded, 7:5; from the Figma mockup, Chez Marcel only) — the other restaurants keep a yellow block with the logo mark in its place; `Tag`s (cuisine in brand tone, district, price).
 - Rating line under the tags (star icon, score, number of reviews); description.
 - Practical information, one line each with an icon: the **address**, a link (underlined, brand color, small arrow) that opens Apple Maps on that address in a new tab; the **opening hours**; the **nearest metro** with the badges of its lines (round badges in the official colors of Paris metro lines 1 and 11).
 - "La carte": a section in a rounded box that opens and closes (open by default), with the menu in three groups (Entrées, Plats, Desserts: dish on the left, price on the right) and, under the dishes, a carousel of three illustrated dishes with captions and pagination dots (steak frites, poisson du jour, tarte Tatin).

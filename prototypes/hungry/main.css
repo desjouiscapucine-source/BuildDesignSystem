@@ -160,7 +160,10 @@
 .hungry-slot-mark { width: var(--icon-size-20); height: var(--icon-size-20); flex: none; }
 
 /* Restaurant detail screen */
+/* The picture comes before the title, like the Figma frame (the screen is a flex column). */
+.hungry-hero, .hungry-photo { order: -1; }
 .hungry-hero { display: flex; align-items: center; justify-content: center; padding: var(--space-32) var(--space-0); background: var(--color-background-brand-subtle); border-radius: var(--radius-16); }
+.hungry-photo { display: block; width: 100%; aspect-ratio: 7 / 5; object-fit: cover; border-radius: var(--radius-16); }
 .hungry-hero-mark { height: var(--space-64); width: var(--space-64); }
 .hungry-description { margin: 0; color: var(--color-text-secondary); }
 .hungry-info { display: flex; flex-direction: column; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }

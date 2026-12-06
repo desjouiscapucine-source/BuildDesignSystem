@@ -303,9 +303,13 @@ function Detail({ restaurant: r, onBack, onBook }: { restaurant: Restaurant; onB
         <HungryLogo />
       </div>
       <Screen title={r.name}>
-        <div className="hungry-hero" aria-hidden="true">
-          <PlateMark className="hungry-hero-mark" />
-        </div>
+        {r.photo ? (
+          <img className="hungry-photo" src={r.photo} alt={`Salle du restaurant ${r.name}`} />
+        ) : (
+          <div className="hungry-hero" aria-hidden="true">
+            <PlateMark className="hungry-hero-mark" />
+          </div>
+        )}
         <div className="hungry-tags">
           <Tag tone="brand">{r.cuisine}</Tag>
           <Tag>{r.district}</Tag>
