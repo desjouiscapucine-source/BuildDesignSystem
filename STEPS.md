@@ -7045,3 +7045,18 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `prototypes/hungry/Mascot.tsx`, `prototypes/hungry/main.css`, `releases/R9.md`, `audits/2026-12-06-R9.md`, `audits/2026-12-06-R9-tokens.md`, `docs/src/work-time.json`, `STEPS.md`
+
+---
+
+## Step R10-1 — Release R10
+
+**Date:** 2026-12-06
+
+**What was done**
+- Release R10, off-calendar (the sixth of the day, planned 2027-03-12), asked by the Design System Lead so the dining room photo of the Hungry prototype goes online at `/prototypes/hungry/`. Validated by the Design System Lead in the chat.
+- `develop` merged into `main` (fast-forward) and tagged `R10`. It adds the photo of the Chez Marcel detail screen, above the title (commit `220a88d`, no ticket, as asked); no component changed.
+- Release note `releases/R10.md`; `npm run work-time` saved `docs/src/work-time.json`.
+- Audits: see `audits/2026-12-06-R10.md` and `audits/2026-12-06-R10-tokens.md`.
+
+**Files**
+- `releases/R10.md`, `audits/2026-12-06-R10.md`, `audits/2026-12-06-R10-tokens.md`, `docs/src/work-time.json`, `STEPS.md`
