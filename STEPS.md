@@ -7013,3 +7013,19 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `prototypes/hungry/` (`main.tsx`, `main.css`, `data.ts`, `spec.md`), `backlog/backlog.json`, `audits/2026-12-06-B194-1.md`, `STEPS.md`
+
+---
+
+## Step R8-1 — Release R8
+
+**Date:** 2026-12-06
+
+**What was done**
+- Release R8, off-calendar (the fourth of the day, planned 2027-02-12), asked by the Design System Lead so the updated Hungry prototype goes online at `/prototypes/hungry/`. Validated by the Design System Lead in the chat after the review.
+- `develop` merged into `main` (fast-forward) and tagged `R8`. It adds Step B194-1 only (ticket B194, Hungry prototype: rating, reviews, metro, map link and fixed booking bars); no component changed.
+- Release note `releases/R8.md`; `npm run work-time` saved `docs/src/work-time.json`.
+- `ds-compliance-audit` on the release: 85 compliant, 20 non-compliant, 24 not in the design system, no new finding and no new ticket (`audits/2026-12-06-R8.md`).
+- `ds-token-audit` on the 31 components: 0 failure, the R4 accepted exceptions unchanged; the metro-line colors of the Hungry prototype (hex strings in `data.ts`) reported as a decided exception (2026-12-06). The Design System Lead chose not to create a radius token for the home bar (`audits/2026-12-06-R8-tokens.md`).
+
+**Files**
+- `releases/R8.md`, `audits/2026-12-06-R8.md`, `audits/2026-12-06-R8-tokens.md`, `docs/src/work-time.json`, `STEPS.md`
