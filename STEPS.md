@@ -7097,3 +7097,20 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `components/MenuItem/MenuItem.tsx`, `components/MenuItem/MenuItem.css`, `components/MenuItem/examples.tsx`, `components/MenuItem/playground.tsx`, `components/MenuItem/meta.json`, `components/index.ts`, `backlog/backlog.json`, `audits/2026-12-07-B184-3.md`, `audits/2026-12-07-B184-3-accessibility.md`, `audits/2026-12-07-B184-3-tokens.md`, `STEPS.md`
+
+---
+
+## Step B167-1 — Menu: design approved
+
+**Date:** 2026-12-07
+
+**What was done**
+- Design stage of the Menu (molecule: a trigger IconButton `secondary` and a panel with a grid of MenuItem tiles, B184), with the Design System Lead: a panel with no scroll, 3 columns, 9 tiles at most; background `background-surface`, shadow `shadow-dropdown`, radius `radius-8`, padding `space-8`, gap `space-4`, `z-index-dropdown`; optional title in the `label` style, 30 characters max, aligned with the tiles; properties `align` (`right` default / `left`) and `title`; states closed and open (`aria-expanded`); a click outside, Escape or the activation of a tile closes the panel and the focus goes back to the trigger.
+- **New token** (value and name decided by the Design System Lead): `size.menu` = 336px (`--size-menu`), the panel width (3 tiles of 104px, 2 gaps of 4px, 2 paddings of 8px), in `tokens/semantic.json` and the `token-naming` skill. `npm run tokens`: 70/70 contrast pairs pass.
+- Design preview: the open panel with the complete MenuItem tiles.
+- Accessibility check: 5 pass, 0 fail, 4 not applicable. Token audit: 20 values, 0 fail. To detail in the guidelines and the code: keys (arrows, Tab, Escape), focus on opening, ARIA roles; the tile focus outline (same color as the tile) must not be clipped by the panel.
+- Compliance audit: nothing new (`docs/` unchanged), 20 open findings covered by existing tickets.
+- Design approved by the Design System Lead; `meta.json` status and ticket stage set to `guidelines`.
+
+**Files**
+- `components/Menu/meta.json`, `components/Menu/spec.md`, `components/Menu/design/Preview.tsx`, `components/Menu/design/tokens.json`, `tokens/semantic.json`, `.claude/skills/token-naming/SKILL.md`, `backlog/backlog.json`, `audits/2026-12-07-B167-1.md`, `audits/2026-12-07-B167-1-accessibility.md`, `audits/2026-12-07-B167-1-tokens.md`, `STEPS.md`

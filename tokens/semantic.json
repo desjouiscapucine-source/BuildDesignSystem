@@ -614,6 +614,10 @@
       "$value": "800px",
       "$description": "Maximum width of a large Dialog"
     },
+    "menu": {
+      "$value": "336px",
+      "$description": "Width of the Menu panel: 3 tiles of 104px, 2 gaps of 4px and 2 paddings of 8px"
+    },
     "panel": {
       "$value": "400px",
       "$description": "Default width of the Panel of the UX playground"

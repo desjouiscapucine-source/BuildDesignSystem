@@ -1,0 +1,8 @@
+{
+  "name": "Menu",
+  "description": "A panel with a grid of tiles opened by a button.",
+  "level": "molecule",
+  "status": "guidelines",
+  "version": "0.0",
+  "changelog": []
+}
