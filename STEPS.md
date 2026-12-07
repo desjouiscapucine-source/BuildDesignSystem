@@ -7063,6 +7063,67 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 ---
 
+## Step B184-2 — MenuItem: guidelines approved
+
+**Date:** 2026-12-07
+
+**What was done**
+- Guidelines stage of MenuItem, from the approved spec, section by section with the Design System Lead:
+  - When to use: inside a Menu only. When not to use: a lone action → Button / IconButton; navigating between pages → NavigationItem; choosing a value → Select / SelectOption.
+  - Best practices: tiles grouped by 3, 9 tiles at most per Menu, one icon per tile (never the same twice), hide rather than disable.
+  - Three do / don't pairs shown visually in the chat and approved (short label, one icon per tile, tiles inside a Menu grid).
+  - Content: sentence case, no punctuation, 20 characters max. Behavior: a click, Enter or Space runs the action and closes the Menu; long label cut with an ellipsis, full name in `title`; a disabled tile does nothing but stays announced.
+  - Accessibility: Enter and Space activate; arrows, focus order, Tab / Shift+Tab and Escape are handled by the Menu; accessible name = label, icon `aria-hidden`, `aria-disabled`; focused tile never hidden by the panel.
+  - Related: Menu (not in the design system yet, B167).
+- Accessibility check: the first run found 2 failures (keyboard exit and focus order; focus never hidden), fixed with the wording chosen by the Design System Lead (by reference to the Menu); the re-check passes with 0 failure. To confirm at the Menu stage: no keyboard trap, the panel never hides the focused tile.
+- Compliance audit: nothing new (`docs/` unchanged), 20 open findings all covered by existing tickets.
+- Guidelines approved by the Design System Lead; `meta.json` status and ticket stage set to `code`.
+
+**Files**
+- `components/MenuItem/guidelines.md`, `components/MenuItem/meta.json`, `backlog/backlog.json`, `audits/2026-12-07-B184-2.md`, `audits/2026-12-07-B184-2-accessibility.md`, `STEPS.md`
+
+---
+
+## Step B184-3 — MenuItem: code approved, component complete
+
+**Date:** 2026-12-07
+
+**What was done**
+- Code stage of MenuItem, from the approved spec and guidelines: `MenuItem.tsx` (native `<button>`; props `icon` required, `children` the label, `disabled`; `aria-disabled` so a disabled tile stays focusable and announced and does nothing; `title` carries the full label), `MenuItem.css` (semantic tokens only: brand background, white label and icon, `body-sm`, `icon-size-32`, padding `space-16` / `space-8`, radius `radius-8`, state layers, focus outline outside the tile, single-line ellipsis), examples (default, disabled, in a 3-column Menu grid, long label), Playground, export from `components/index.ts`.
+- Measured in the browser: 90px high tile, 12px label, 32px icon, white on `#795b55`, 16px / 8px padding, ellipsis on a long label, disabled tile focusable with a click doing nothing, no console error; `tsc` and `npm run build` pass.
+- Accessibility check of the stage: 8 pass, 0 fail, 2 not applicable. Token audit: 26 values, 0 fail. To confirm with the Menu (B167): arrow keys, focus order, Escape, the focus outline not clipped by the panel, the grid at 320px and 200% zoom.
+- Compliance audit: nothing new (`docs/` unchanged), 20 open findings all covered by existing tickets.
+- Code approved by the Design System Lead: `meta.json` status `complete`, version 1.0, changelog entry; ticket B184 `done`. The branch `component/Menu` stays open: it continues with the Menu (B167).
+
+**Files**
+- `components/MenuItem/MenuItem.tsx`, `components/MenuItem/MenuItem.css`, `components/MenuItem/examples.tsx`, `components/MenuItem/playground.tsx`, `components/MenuItem/meta.json`, `components/index.ts`, `backlog/backlog.json`, `audits/2026-12-07-B184-3.md`, `audits/2026-12-07-B184-3-accessibility.md`, `audits/2026-12-07-B184-3-tokens.md`, `STEPS.md`
+
+---
+
+## Step B196-1 — Header: optional logo and modern look, design approved
+
+**Date:** 2026-12-07
+
+**Decisions (made by the Design System Lead)**
+- Look of the bar: **A**, white (`--color-background-page`, same as the page) with a thin bottom line (`--color-border-default`); no new token. Looks B (light gray, no line) and C (yellow, today) were shown and not chosen.
+- Shapes of the search field and the buttons: unchanged, radius 8 (`radius.16` and a pill shape were shown; a pill would need a new `radius.pill` token and a change to TextInput and IconButton, not decided here).
+- The logo is optional (`brand: { logo?, name, href }`): the brand is the name alone, or the logo before the name.
+- Without a logo: the name stays visible on every screen size and the search is hidden below tablet (768px). With a logo: unchanged (name hidden below tablet, search visible).
+- The search hidden on a phone has no other way in for now: accepted, to be decided later (SideNavigation B197 or Menu B167).
+- Actions: icon buttons only (the text "Log in" button of the landing page mockup is not used).
+
+**What was done**
+- `components/Header/spec.md`: anatomy, variants (logo or not), content, props, sizes, responsive rules with and without a logo, states, accessibility and the Design tokens table (background `--color-background-page`); Open questions updated (search on a phone, width at 320px to check at the code stage).
+- Design preview: background token changed to `color.background.page`; variants `without-logo` and `with-logo` (same tokens).
+- Accessibility check: 5 pass, 0 fail. Token audit: 41 values, 0 fail. Compliance audit: `docs/` untouched, counts carried over (85 / 20 / 24), nothing new.
+- `meta.json` stays `complete` 1.0 until the code of B196 is approved (as for B098); the ticket `stage` is set to `guidelines`. Version 1.1 and its changelog entry are written with the code stage.
+- Reminder for the code stage: the site stops passing a transparent pixel and removes its CSS override of the Header logo (`docs/src/AppShell.tsx`, `docs/src/docs.css`).
+
+**Files**
+- `components/Header/spec.md`, `components/Header/design/Preview.tsx`, `components/Header/design/tokens.json`, `backlog/backlog.json`, `audits/2026-12-07-B196-1.md`, `audits/2026-12-07-B196-1-tokens.md`, `audits/2026-12-07-B196-1-accessibility.md`, `STEPS.md`
+
+---
+
 ## Step B197-1 — SideNavigation: design stage (pill indicator)
 
 **Date:** 2026-12-07

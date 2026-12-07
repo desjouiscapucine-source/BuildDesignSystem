@@ -1863,7 +1863,7 @@
       "id": "B184",
       "title": "MenuItem",
       "category": "Components",
-      "status": "in-progress",
+      "status": "done",
       "origin": "decided",
       "description": "One tile of the Menu: an icon above a one-line label.",
       "why": "Menu (B167) is made of repeated tiles; the design system builds each building block first (component skill). Decided by the Design System Lead on 2026-11-23: Menu and MenuItem, a grid of icon tiles like the Google apps menu.",
@@ -1873,7 +1873,7 @@
         "The accessibility and token audits pass.",
         "MenuItem is exported from @ds/components, ready to be used by Menu (B167)."
       ],
-      "stage": "guidelines",
+      "stage": "complete",
       "priority": "high",
       "release": "R4"
     },
@@ -2357,6 +2357,26 @@
           "decision": "validated"
         }
       ]
+    },
+    {
+      "id": "B196",
+      "title": "Header: optional logo and modern look",
+      "category": "Components",
+      "status": "in-progress",
+      "origin": "decided",
+      "priority": "high",
+      "release": "R11",
+      "description": "The Header component can be used without a logo image (the brand is then the site name in text) and takes the light, modern look chosen for the documentation site redesign.",
+      "why": "The site redesign (B195, 2026-12-07) drops the logo image: the Header still asks for one, so the site passes a transparent pixel hidden in docs.css. The Design System Lead also wants the Header to follow the Material-inspired direction validated on the landing page mockup.",
+      "scope": "Included: the logo becomes optional (the name alone, on every screen size); the look of the Header (background, colors, shape of its elements) is decided with the Design System Lead in the design stage, from the validated mockup; spec, guidelines, code, version and changelog updated; the site stops using the transparent pixel and its CSS override. Not included: new palettes; any token created without approval (each is its own decision).",
+      "doneWhen": [
+        "The Header works with or without a logo, and the spec and guidelines say so.",
+        "The look of the Header is approved by the Design System Lead at each stage.",
+        "The documentation site passes no transparent pixel and has no CSS override for the Header logo.",
+        "The accessibility and token audits pass, the version and changelog are updated.",
+        "npm run typecheck and npm run build pass."
+      ],
+      "stage": "guidelines"
     },
     {
       "id": "B197",
