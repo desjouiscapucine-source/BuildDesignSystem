@@ -7097,3 +7097,27 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `components/MenuItem/MenuItem.tsx`, `components/MenuItem/MenuItem.css`, `components/MenuItem/examples.tsx`, `components/MenuItem/playground.tsx`, `components/MenuItem/meta.json`, `components/index.ts`, `backlog/backlog.json`, `audits/2026-12-07-B184-3.md`, `audits/2026-12-07-B184-3-accessibility.md`, `audits/2026-12-07-B184-3-tokens.md`, `STEPS.md`
+
+---
+
+## Step B196-1 — Header: optional logo and modern look, design approved
+
+**Date:** 2026-12-07
+
+**Decisions (made by the Design System Lead)**
+- Look of the bar: **A**, white (`--color-background-page`, same as the page) with a thin bottom line (`--color-border-default`); no new token. Looks B (light gray, no line) and C (yellow, today) were shown and not chosen.
+- Shapes of the search field and the buttons: unchanged, radius 8 (`radius.16` and a pill shape were shown; a pill would need a new `radius.pill` token and a change to TextInput and IconButton, not decided here).
+- The logo is optional (`brand: { logo?, name, href }`): the brand is the name alone, or the logo before the name.
+- Without a logo: the name stays visible on every screen size and the search is hidden below tablet (768px). With a logo: unchanged (name hidden below tablet, search visible).
+- The search hidden on a phone has no other way in for now: accepted, to be decided later (SideNavigation B197 or Menu B167).
+- Actions: icon buttons only (the text "Log in" button of the landing page mockup is not used).
+
+**What was done**
+- `components/Header/spec.md`: anatomy, variants (logo or not), content, props, sizes, responsive rules with and without a logo, states, accessibility and the Design tokens table (background `--color-background-page`); Open questions updated (search on a phone, width at 320px to check at the code stage).
+- Design preview: background token changed to `color.background.page`; variants `without-logo` and `with-logo` (same tokens).
+- Accessibility check: 5 pass, 0 fail. Token audit: 41 values, 0 fail. Compliance audit: `docs/` untouched, counts carried over (85 / 20 / 24), nothing new.
+- `meta.json` stays `complete` 1.0 until the code of B196 is approved (as for B098); the ticket `stage` is set to `guidelines`. Version 1.1 and its changelog entry are written with the code stage.
+- Reminder for the code stage: the site stops passing a transparent pixel and removes its CSS override of the Header logo (`docs/src/AppShell.tsx`, `docs/src/docs.css`).
+
+**Files**
+- `components/Header/spec.md`, `components/Header/design/Preview.tsx`, `components/Header/design/tokens.json`, `backlog/backlog.json`, `audits/2026-12-07-B196-1.md`, `audits/2026-12-07-B196-1-tokens.md`, `audits/2026-12-07-B196-1-accessibility.md`, `STEPS.md`

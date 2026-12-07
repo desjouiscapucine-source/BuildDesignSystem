@@ -2375,7 +2375,8 @@
         "The documentation site passes no transparent pixel and has no CSS override for the Header logo.",
         "The accessibility and token audits pass, the version and changelog are updated.",
         "npm run typecheck and npm run build pass."
-      ]
+      ],
+      "stage": "guidelines"
     }
   ]
 }
