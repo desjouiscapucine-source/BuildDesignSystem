@@ -24,6 +24,8 @@ export { Chip } from "./Chip/Chip";
 export type { ChipProps } from "./Chip/Chip";
 export { Dialog } from "./Dialog/Dialog";
 export type { DialogProps, DialogSize } from "./Dialog/Dialog";
+export { MenuItem } from "./MenuItem/MenuItem";
+export type { MenuItemProps } from "./MenuItem/MenuItem";
 export { SelectOption } from "./SelectOption/SelectOption";
 export type { SelectOptionProps } from "./SelectOption/SelectOption";
 export { Tag } from "./Tag/Tag";
