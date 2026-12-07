@@ -7081,3 +7081,19 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `components/MenuItem/guidelines.md`, `components/MenuItem/meta.json`, `backlog/backlog.json`, `audits/2026-12-07-B184-2.md`, `audits/2026-12-07-B184-2-accessibility.md`, `STEPS.md`
+
+---
+
+## Step B184-3 — MenuItem: code approved, component complete
+
+**Date:** 2026-12-07
+
+**What was done**
+- Code stage of MenuItem, from the approved spec and guidelines: `MenuItem.tsx` (native `<button>`; props `icon` required, `children` the label, `disabled`; `aria-disabled` so a disabled tile stays focusable and announced and does nothing; `title` carries the full label), `MenuItem.css` (semantic tokens only: brand background, white label and icon, `body-sm`, `icon-size-32`, padding `space-16` / `space-8`, radius `radius-8`, state layers, focus outline outside the tile, single-line ellipsis), examples (default, disabled, in a 3-column Menu grid, long label), Playground, export from `components/index.ts`.
+- Measured in the browser: 90px high tile, 12px label, 32px icon, white on `#795b55`, 16px / 8px padding, ellipsis on a long label, disabled tile focusable with a click doing nothing, no console error; `tsc` and `npm run build` pass.
+- Accessibility check of the stage: 8 pass, 0 fail, 2 not applicable. Token audit: 26 values, 0 fail. To confirm with the Menu (B167): arrow keys, focus order, Escape, the focus outline not clipped by the panel, the grid at 320px and 200% zoom.
+- Compliance audit: nothing new (`docs/` unchanged), 20 open findings all covered by existing tickets.
+- Code approved by the Design System Lead: `meta.json` status `complete`, version 1.0, changelog entry; ticket B184 `done`. The branch `component/Menu` stays open: it continues with the Menu (B167).
+
+**Files**
+- `components/MenuItem/MenuItem.tsx`, `components/MenuItem/MenuItem.css`, `components/MenuItem/examples.tsx`, `components/MenuItem/playground.tsx`, `components/MenuItem/meta.json`, `components/index.ts`, `backlog/backlog.json`, `audits/2026-12-07-B184-3.md`, `audits/2026-12-07-B184-3-accessibility.md`, `audits/2026-12-07-B184-3-tokens.md`, `STEPS.md`

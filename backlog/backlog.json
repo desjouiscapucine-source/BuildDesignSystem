@@ -1863,7 +1863,7 @@
       "id": "B184",
       "title": "MenuItem",
       "category": "Components",
-      "status": "in-progress",
+      "status": "done",
       "origin": "decided",
       "description": "One tile of the Menu: an icon above a one-line label.",
       "why": "Menu (B167) is made of repeated tiles; the design system builds each building block first (component skill). Decided by the Design System Lead on 2026-11-23: Menu and MenuItem, a grid of icon tiles like the Google apps menu.",
@@ -1873,7 +1873,7 @@
         "The accessibility and token audits pass.",
         "MenuItem is exported from @ds/components, ready to be used by Menu (B167)."
       ],
-      "stage": "code",
+      "stage": "complete",
       "priority": "high",
       "release": "R4"
     },
