@@ -2,9 +2,14 @@
   "name": "NavigationItem",
   "description": "A link in a navigation, with an icon and a label.",
   "level": "molecule",
-  "status": "code",
-  "version": "1.1",
+  "status": "complete",
+  "version": "1.2",
   "changelog": [
+    {
+      "version": "1.2",
+      "date": "2026-12-07",
+      "changes": "New light look: white background, gray items, selected item as a pill with a light brand tint (new radius.pill and background.selected / on-selected tokens); designed for a white or light background instead of the brand color."
+    },
     {
       "version": "1.1",
       "date": "2026-10-28",
