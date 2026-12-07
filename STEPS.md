@@ -7169,3 +7169,25 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `components/Menu/meta.json`, `components/Menu/spec.md`, `components/Menu/design/Preview.tsx`, `components/Menu/design/tokens.json`, `tokens/semantic.json`, `.claude/skills/token-naming/SKILL.md`, `backlog/backlog.json`, `audits/2026-12-07-B167-1.md`, `audits/2026-12-07-B167-1-accessibility.md`, `audits/2026-12-07-B167-1-tokens.md`, `STEPS.md`
+
+---
+
+## Step B167-2 — Menu: guidelines approved
+
+**Date:** 2026-12-07
+
+**What was done**
+- Guidelines stage of the Menu, from the approved spec, section by section with the Design System Lead:
+  - When to use: to group several actions or spaces behind a single button. When not to use: a single action → Button / IconButton; navigating between pages → SideNavigation; choosing a value → Select; more than 9 actions (no scroll in the panel).
+  - Best practices: 2 to 9 tiles, the most used first; one Menu open at a time; a title only when the panel needs context; the trigger at the same place on every page; the panel aligned with its trigger (`align`).
+  - Three do / don't pairs shown visually in the chat and approved (9 tiles at most, panel aligned with its trigger, a verb as the trigger name).
+  - Content: title of 30 characters max, sentence case, no punctuation; trigger name starting with a verb; tile labels as in MenuItem.
+  - Behavior: a click, Enter or Space on the trigger opens the panel and the focus goes to the first tile; arrows move between tiles without loop; Tab closes the panel and moves on; Escape, a click outside or the activation of a tile closes it and the focus goes back to the trigger.
+  - Accessibility: trigger with `aria-expanded` and `aria-controls`; panel as a group named by its title (or by the trigger name); tiles as buttons. The panel role was proposed by Claude and approved with the stage.
+  - Related: MenuItem, IconButton, Select.
+- Accessibility check: 5 pass, 0 fail, 1 not applicable. To check at the code stage: the keyboard pass, focus on open and close, 320px width (the panel is 336px) and 200% zoom.
+- Compliance audit: nothing new (`docs/` unchanged), 20 open findings covered by existing tickets.
+- Guidelines approved by the Design System Lead; `meta.json` status and ticket stage set to `code`.
+
+**Files**
+- `components/Menu/guidelines.md`, `components/Menu/meta.json`, `backlog/backlog.json`, `audits/2026-12-07-B167-2.md`, `audits/2026-12-07-B167-2-accessibility.md`, `STEPS.md`

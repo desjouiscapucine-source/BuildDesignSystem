@@ -1855,7 +1855,7 @@
         "The accessibility and token audits pass.",
         "Menu is exported from @ds/components, ready for the \"…\" button of CommentMessage (B160)."
       ],
-      "stage": "guidelines",
+      "stage": "code",
       "priority": "high",
       "release": "R4"
     },
