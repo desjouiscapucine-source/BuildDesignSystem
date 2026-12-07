@@ -1,5 +1,5 @@
 // NavigationItem design preview (stage 1) — NOT the final component code.
-// Shown on the brand surface it lives on; every value is a --preview-<slot> variable.
+// Shown on the white surface it lives on; every value is a --preview-<slot> variable.
 // Variants "parent*" add the arrow on the right (expand_more, turned upside down when open);
 // "child*" and the children of "parent-open" are indented by --preview-indent per level and have no leading icon.
 import type { PreviewProps } from "../../../docs/src/types";
@@ -24,7 +24,6 @@ function Mock({ state, text, variant, icon = "dashboard", arrow, indented, level
         fontSize: "var(--preview-label-size)",
         fontWeight: "var(--preview-label-weight)",
         lineHeight: "var(--preview-label-line-height)",
-        opacity: state === "disabled" ? "var(--opacity-disabled)" : undefined,
         outlineColor: state === "focus" ? "var(--preview-focus)" : undefined,
       }}
       data-variant={variant}
@@ -65,6 +64,7 @@ export function Preview(props: PreviewProps) {
         background: "var(--preview-surface)",
         padding: "var(--space-8)",
         borderRadius: "var(--radius-8)",
+        border: "var(--border-width-1) solid var(--color-border-subtle)",
         width: "100%",
         display: "flex",
         flexDirection: "column",

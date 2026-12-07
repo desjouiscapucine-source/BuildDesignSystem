@@ -14,7 +14,7 @@ Main navigation of an application, displayed on the side of the page.
 | SideNavigation | The only type. Always expanded on desktop; below desktop, opened and closed with a burger button. |
 
 ## Anatomy
-1. Container (required) — the brand-colored navigation area
+1. Container (required) — the white navigation area
 2. Navigation items (required) — a list of **NavigationItem** components (icon + label)
 
 No section titles, no logo, no extra zones.
@@ -57,17 +57,17 @@ One size only.
 ## Design tokens
 | Part | Property | Variant / state | Token |
 | ---- | -------- | --------------- | ----- |
-| Container | Background | all | `--color-background-brand` |
+| Container | Background | all | `--color-background-page` |
 | Container | Width | all | `--size-side-navigation` |
 | Container | Padding | all | `--space-16` |
 | Items | Gap | all | `--space-8` |
-| Container | Separation from the page | desktop | none (the brand background is enough) |
+| Container | Separation from the page | desktop | none (white like the page, no line: B197) |
 | Container | Shadow | below desktop, open | `--shadow-panel` |
 | Container | Slide in / out | below desktop | `--duration-200` · `--easing-ease-out` |
 | Container | Stacking order | below desktop | `--z-index-navigation` |
 
 ### Contrast (WCAG 2.2 AA)
-- Items: see the NavigationItem spec (white on brand 6.10:1; selected brand on cream 5.35:1; focus ring white 6.10:1).
+- Items: see the NavigationItem spec (gray on white 5.49:1; selected dark brown on light brand tint 12.44:1; focus ring 6.10:1).
 
 ## Open questions
 - None.

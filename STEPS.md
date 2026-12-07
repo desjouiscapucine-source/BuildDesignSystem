@@ -7060,3 +7060,19 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `releases/R10.md`, `audits/2026-12-06-R10.md`, `audits/2026-12-06-R10-tokens.md`, `docs/src/work-time.json`, `STEPS.md`
+
+---
+
+## Step B197-1 — SideNavigation: design stage (pill indicator)
+
+**Date:** 2026-12-07
+
+**What was done**
+- Design stage of ticket B197 (SideNavigation and NavigationItem, both complete at version 1.1), from the Material-inspired direction of the site redesign (B195). Decisions made by the Design System Lead in the chat, after visual options: selected item as a pill with `primary-50` background and `primary-900` text and icon; new `radius.pill` (999px); white panel with no separation line; a closed parent with a selected child keeps the same pill; default items in `text.secondary` / `icon.secondary`; focus outline `border.focus`; disabled with the disabled color roles instead of `opacity.disabled`.
+- New semantic tokens, names approved by the Design System Lead: `color.background.selected` (primary-50), `color.text.on-selected` and `color.icon.on-selected` (primary-900), `radius.pill` (999px). Contrast pairs added: on-selected text and icon on `background.selected`, and `border.focus` on `background.selected`. `npm run tokens`: 73/73 pairs pass.
+- Specs and design previews of both components updated; the `token-naming` skill lists the new tokens. `meta.json` status and ticket stage set to `guidelines`; version and changelog entry come with the code stage.
+- Pressed state of the default item: 3.97:1 with the state layer, accepted as before (momentary state), as an exception already decided for the Button and NavigationItem 1.0.
+- `ds-accessibility-audit`: one failure (focus ring on the pill missing from the contrast pairs), fixed before the approval. `ds-token-audit`: 0 failure (`audits/2026-12-07-B197-1-tokens.md`).
+
+**Files**
+- `tokens/semantic.json`, `tokens/contrast-pairs.json`, `.claude/skills/token-naming/SKILL.md`, `components/SideNavigation/{spec.md,meta.json,design/}`, `components/NavigationItem/{spec.md,meta.json,design/}`, `backlog/backlog.json`, `audits/2026-12-07-B197-1-tokens.md`, `audits/2026-12-07-B197-1.md`, `STEPS.md`

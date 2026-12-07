@@ -2375,7 +2375,8 @@
         "The accessibility and token audits pass, the version and changelog are updated.",
         "The documentation site shows the new SideNavigation.",
         "npm run typecheck and npm run build pass."
-      ]
+      ],
+      "stage": "guidelines"
     }
   ]
 }

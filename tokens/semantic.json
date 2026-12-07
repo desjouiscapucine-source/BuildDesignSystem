@@ -34,6 +34,10 @@
       "brand": {
         "$value": "{color.primary.600}"
       },
+      "on-selected": {
+        "$value": "{color.primary.900}",
+        "$description": "Text on background.selected (the selected item of a navigation)"
+      },
       "success": {
         "$value": "{color.success.700}"
       },
@@ -65,6 +69,10 @@
       },
       "brand": {
         "$value": "{color.primary.600}"
+      },
+      "on-selected": {
+        "$value": "{color.primary.900}",
+        "$description": "Icon on background.selected (the selected item of a navigation)"
       },
       "success": {
         "$value": "{color.success.600}"
@@ -100,6 +108,10 @@
       },
       "brand-subtle": {
         "$value": "{color.secondary.600}"
+      },
+      "selected": {
+        "$value": "{color.primary.50}",
+        "$description": "Selected item (pill of the side navigation)"
       },
       "success-subtle": {
         "$value": "{color.success.50}"
@@ -496,6 +508,10 @@
     },
     "$type": "dimension",
     "$description": "Border radius, on the 4/8px grid.",
+    "pill": {
+      "$value": "999px",
+      "$description": "Fully rounded ends (pill) on a rectangle, whatever its height"
+    },
     "full": {
       "$value": "50%",
       "$description": "Circle on a square element; gives an ellipse (not a pill) on a rectangle"

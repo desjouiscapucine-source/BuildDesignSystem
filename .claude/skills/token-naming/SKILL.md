@@ -61,9 +61,9 @@ Pattern: **`color.<property>.<role>`** → `--color-<property>-<role>` (structur
 
 | Property | Roles |
 | -------- | ----- |
-| `text` | `primary`, `secondary`, `disabled`, `inverse`, `link`, `link-hover`, `link-pressed`, `link-visited`, `brand`, `success`, `warning`, `error`, `info` |
+| `text` | `primary`, `secondary`, `disabled`, `inverse`, `link`, `link-hover`, `link-pressed`, `link-visited`, `brand`, `on-selected`, `success`, `warning`, `error`, `info` |
 | `icon` | Same roles as `text`, except `link-hover`, `link-pressed` and `link-visited` |
-| `background` | `page`, `surface`, `subtle`, `inverse`, `disabled`, `overlay`, `brand`, `brand-subtle`, `success-subtle`, `warning-subtle`, `error-subtle`, `info-subtle`, `success`, `warning`, `error`, `info` |
+| `background` | `page`, `surface`, `subtle`, `inverse`, `disabled`, `overlay`, `brand`, `brand-subtle`, `success-subtle`, `warning-subtle`, `error-subtle`, `info-subtle`, `success`, `warning`, `error`, `info`, `selected` |
 | `border` | `default`, `subtle`, `strong`, `focus`, `focus-inverse`, `success`, `warning`, `error`, `info` |
 
 **States:** there are **no per-role state tokens** (no `.hover`): interactive states use **state layers** (see below).
@@ -158,6 +158,7 @@ Semantic tier: **`space.<px>`** → `--space-<px>`, named by the value in pixels
 Semantic tier: **`radius.<px>`** → `--radius-<px>`, named by the value in pixels. Values in **px**.
 
 - On the grid: `radius.0`, `radius.4`, `radius.8`, `radius.16`
+- **`radius.pill`** = `999px` — fully rounded ends on a rectangle, whatever its height (selected item of the side navigation; decided by the Design System Lead, B197).
 - **`radius.full`** = `50%` — a circle on a square element (avatars, round icon buttons). On a rectangle it gives an ellipse, not a pill.
 
 ## Border width tokens
