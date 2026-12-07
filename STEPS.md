@@ -7137,3 +7137,18 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `tokens/semantic.json`, `tokens/contrast-pairs.json`, `.claude/skills/token-naming/SKILL.md`, `components/SideNavigation/{spec.md,meta.json,design/}`, `components/NavigationItem/{spec.md,meta.json,design/}`, `backlog/backlog.json`, `audits/2026-12-07-B197-1-tokens.md`, `audits/2026-12-07-B197-1.md`, `STEPS.md`
+
+---
+
+## Step B197-2 — SideNavigation: guidelines stage (pill indicator)
+
+**Date:** 2026-12-07
+
+**What was done**
+- Guidelines stage of ticket B197 for SideNavigation and NavigationItem, approved by the Design System Lead in the chat. Decisions made by the Design System Lead: NavigationItem "when not to use" inverted (not on a dark or colored background; designed for a white or light background); two new do / don't pairs in SideNavigation (one pill on the page displayed / pills on several items; white or light background / dark or colored background), shown visually; the disabled sentence updated (disabled colors, no pill, no state layer).
+- Updated from the approved spec: white panel with no separation line, pill on the selected item, focus ring in `border.focus`.
+- `ds-accessibility-audit`: 5 gaps in the text, fixed before the approval (no keyboard trap and how to leave the open panel, focus never hidden, Tab order of the children of an open parent, announcement of a closed parent with a selected child, target size in SideNavigation). The Design System Lead had no preference on the keyboard exit below desktop and on the announcement of the parent: the current behavior is documented unchanged (burger button and Tab to leave, Escape without effect; closed parent announced like any closed parent, its selected look being visual only).
+- `meta.json` status and ticket stage set to `code`.
+
+**Files**
+- `components/SideNavigation/{guidelines.md,meta.json}`, `components/NavigationItem/{guidelines.md,meta.json}`, `backlog/backlog.json`, `audits/2026-12-07-B197-2.md`, `STEPS.md`
