@@ -1845,7 +1845,7 @@
       "id": "B167",
       "title": "Menu",
       "category": "Components",
-      "status": "in-progress",
+      "status": "done",
       "origin": "proposal",
       "description": "A grid of tiles opened by a button, like the Google apps menu.",
       "why": "Found while designing CommentMessage (B160), approved by the Design System Lead on 2026-11-22: the \"…\" button of a message opens its actions. Decided on 2026-11-23: the menu is a grid of icon tiles (like the Google apps menu), not a list, and it replaces the list of actions.",
@@ -1855,7 +1855,7 @@
         "The accessibility and token audits pass.",
         "Menu is exported from @ds/components, ready for the \"…\" button of CommentMessage (B160)."
       ],
-      "stage": "code",
+      "stage": "complete",
       "priority": "high",
       "release": "R4"
     },

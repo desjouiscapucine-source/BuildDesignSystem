@@ -48,6 +48,7 @@ One size only.
 | Corner radius | `--radius-8` |
 
 - The panel opens under the trigger. With `align="right"` (default) its right edge lines up with the right edge of the trigger; with `align="left"`, its left edge with the left edge of the trigger.
+- Below tablet (`--breakpoint-tablet`, 768px), the panel never leaves the screen: its width is at most the screen width minus 2 × `--space-8`, and it slides along its trigger so that a `--space-8` margin stays on each side.
 - No scroll: the panel always shows its tiles in full (9 tiles at most).
 - Stacking: `--z-index-dropdown`, in front of the page.
 
