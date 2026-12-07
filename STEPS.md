@@ -7078,3 +7078,18 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `index.html`, `home.ts`, `home-clouds.ts` (deleted), `docs/src/docs.css`, `docs/src/AppShell.tsx`, `docs/src/structure.ts`, `docs/src/pages/NavigationPage.tsx`, `.claude/skills/navigation/SKILL.md`, `backlog/backlog.json`, `audits/2026-12-07-B195-1.md`, `STEPS.md`
+
+---
+
+## Step B195-2 — Site redesign: unused token removed, rounded canvases
+
+**Date:** 2026-12-07
+
+**What was done**
+- The token `size.home-avatar` (128px), unused since the avatar left the landing page, was removed from `tokens/semantic.json`, decided by the Design System Lead. `npm run tokens` passes (306 tokens, 70/70 contrast pairs); the size count in `CLAUDE.md` goes from 30 to 29.
+- The example canvas, the Design preview canvas and the icon grid take `radius-16`, like the cards. The link cards of every page already follow the landing page style (same CSS).
+- Left for later, each needing the Design System Lead's decision: the Header (B196) and SideNavigation (B197), and the look of the Button, Tabs, Card and Chip components.
+- `ds-compliance-audit`: 87 compliant, 21 non-compliant, 24 not in the design system, nothing new (`audits/2026-12-07-B195-2.md`).
+
+**Files**
+- `tokens/semantic.json`, `docs/src/docs.css`, `CLAUDE.md`, `audits/2026-12-07-B195-2.md`, `STEPS.md`

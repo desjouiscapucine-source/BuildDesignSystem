@@ -646,10 +646,6 @@
       "$value": "720px",
       "$description": "Maximum width of the landing page content"
     },
-    "home-avatar": {
-      "$value": "128px",
-      "$description": "Avatar of the landing page"
-    },
     "backlog-column": {
       "$value": "220px",
       "$description": "Minimum width of a Backlog column"
