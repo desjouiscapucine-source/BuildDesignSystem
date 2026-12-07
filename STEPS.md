@@ -7209,6 +7209,23 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 ---
 
+## Step B196-2 — Header: optional logo and modern look, guidelines approved
+
+**Date:** 2026-12-07
+
+**Decisions (made by the Design System Lead)**
+- Guidelines changes approved as proposed: without a logo the name alone is the brand (no logo passed, never an empty or transparent image); a logo that already holds the name is not repeated beside it (new do / don't pair, shown visually in the chat); the brand name stays on one line and is never cut; behavior below tablet with and without a logo; the brand link is 32px high with a logo and 24px without (measured in the browser), at least 24×24px in both cases.
+
+**What was done**
+- `components/Header/guidelines.md`: best practices, do's and don'ts, content, behavior, accessibility (logo decorative, the Header's own contrast pairs, focus around the logo when present, target size) and Open questions (search on a phone without a logo, width at 320px).
+- Accessibility check: 4 pass, 2 minor failures (logo decorative, contrast pairs named), both fixed before approval by copying the spec. No token audit at this stage. Compliance audit: `docs/` untouched, counts carried over (85 / 20 / 24), nothing new.
+- Ticket B196 `stage` set to `code`; `meta.json` stays `complete` 1.0 until the code is approved.
+
+**Files**
+- `components/Header/guidelines.md`, `backlog/backlog.json`, `audits/2026-12-07-B196-2.md`, `audits/2026-12-07-B196-2-accessibility.md`, `STEPS.md`
+
+---
+
 ## Step B167-3 — Menu: code approved, component complete
 
 **Date:** 2026-12-07

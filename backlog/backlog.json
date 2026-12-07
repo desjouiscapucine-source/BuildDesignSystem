@@ -2376,7 +2376,7 @@
         "The accessibility and token audits pass, the version and changelog are updated.",
         "npm run typecheck and npm run build pass."
       ],
-      "stage": "guidelines"
+      "stage": "code"
     },
     {
       "id": "B197",
