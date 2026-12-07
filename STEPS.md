@@ -7172,6 +7172,21 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 ---
 
+## Step B197-3 — SideNavigation: code stage and release of version 1.2 (pill indicator)
+
+**Date:** 2026-12-07
+
+**What was done**
+- Code stage of ticket B197, approved by the Design System Lead in the chat, which completes the ticket. `NavigationItem.css`: pill shape (`radius.pill`), gray items (`text.secondary` / `icon.secondary`), selected item and closed parent with a selected child in `background.selected` with `text.on-selected` / `icon.on-selected`, focus outline `border.focus`, disabled with the disabled color roles (no opacity). `SideNavigation.css`: `background.page`. Examples and playground shown on the white page background. Props and structure unchanged.
+- Version `1.2` for both components (decided by the Design System Lead: a look change that keeps the usage working, not a breaking change), with a changelog entry; `meta.json` status back to `complete`; ticket B197 `done`.
+- Checked in the browser: computed colors and 999px radius, 2px `border.focus` outline not clipped, parent keyboard toggle, panel opening below desktop with `shadow-panel`; the documentation site navigation takes the new look. `npm run typecheck`, `npm run build` and `npm run tokens` (73/73 pairs) pass.
+- `ds-accessibility-audit`: 0 failure; to check by hand: 200% text zoom, 320px, full Tab pass. `ds-token-audit`: 0 failure (`audits/2026-12-07-B197-3-tokens.md`). A disabled link has no `href` (so it is not announced as a link): kept, as written in the guidelines.
+
+**Files**
+- `components/NavigationItem/{NavigationItem.css,examples.tsx,playground.tsx,meta.json}`, `components/SideNavigation/{SideNavigation.css,meta.json}`, `backlog/backlog.json`, `audits/2026-12-07-B197-3.md`, `audits/2026-12-07-B197-3-tokens.md`, `STEPS.md`
+
+---
+
 ## Step B167-2 — Menu: guidelines approved
 
 **Date:** 2026-12-07
