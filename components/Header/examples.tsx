@@ -6,7 +6,8 @@ import { IconButton } from "../IconButton/IconButton";
 import { TextInput } from "../TextInput/TextInput";
 import { Header } from "./Header";
 
-const brand = { logo, name: "BuildDesignSystem", href: "#/" };
+const brand = { name: "BuildDesignSystem", href: "#/" };
+const brandWithLogo = { logo, name: "BuildDesignSystem", href: "#/" };
 // The Header is fixed at the top of its container: here the container is the Header itself, so it does not follow the page.
 const frame: CSSProperties = { position: "relative", width: "100%" };
 
@@ -26,7 +27,7 @@ const actions = (
 export const examples: Example[] = [
   {
     title: "All parts",
-    description: "Brand, search, information and actions. Below desktop the burger shows and the information is hidden.",
+    description: "Name alone as the brand, search, information and actions. Below desktop the burger shows and the information is hidden; below tablet the search is hidden too.",
     render: () => (
       <Bar>
         {(open, toggle) => (
@@ -36,6 +37,23 @@ export const examples: Example[] = [
             onMenuClick={toggle}
             search={<TextInput type="search" placeholder="Search pages" />}
             info={info}
+            actions={actions}
+          />
+        )}
+      </Bar>
+    ),
+  },
+  {
+    title: "With a logo",
+    description: "The logo is optional. With a logo, the name is hidden below tablet and the search keeps showing.",
+    render: () => (
+      <Bar>
+        {(open, toggle) => (
+          <Header
+            brand={brandWithLogo}
+            menuOpen={open}
+            onMenuClick={toggle}
+            search={<TextInput type="search" placeholder="Search pages" />}
             actions={actions}
           />
         )}

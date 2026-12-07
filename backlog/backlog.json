@@ -808,6 +808,14 @@
       "description": "Use the Breadcrumb component (B083) on the documentation site, as its guidelines say: every page from Level 2 to Level 4, first block above the title; update the navigation skill and the Navigation structure page (the breadcrumb is now a component)."
     },
     {
+      "id": "B092",
+      "title": "Backlog page: changes saved to main",
+      "category": "Tooling",
+      "status": "done",
+      "origin": "decided",
+      "description": "A change made by the Design System Lead on the Backlog page (approve, reject, status, stage) is saved where the page is served and also committed and pushed to main from the root folder, so it never stays on a work branch only."
+    },
+    {
       "id": "B093",
       "title": "Tabs",
       "category": "Components",
@@ -836,14 +844,6 @@
       "doneWhen": [
         "The documentation site uses ChipGroup (Backlog category filter, Design preview variant switch, Playground screen sizes)."
       ]
-    },
-    {
-      "id": "B092",
-      "title": "Backlog page: changes saved to main",
-      "category": "Tooling",
-      "status": "done",
-      "origin": "decided",
-      "description": "A change made by the Design System Lead on the Backlog page (approve, reject, status, stage) is saved where the page is served and also committed and pushed to main from the root folder, so it never stays on a work branch only."
     },
     {
       "id": "B095",
@@ -1041,6 +1041,23 @@
       "release": "R1"
     },
     {
+      "id": "B115",
+      "title": "TicketCard",
+      "category": "Components",
+      "status": "done",
+      "origin": "decided",
+      "description": "A design system component for the card of a backlog ticket.",
+      "why": "The ticket card is coded for the documentation site only: as a component, it can be reused (Backlog, Release planning, prototypes) with the tokens and the rules of the design system.",
+      "scope": "The three stages of the component (design, guidelines, code), then the Backlog page uses it in place of its own card.",
+      "doneWhen": [
+        "TicketCard is complete: design, guidelines and code approved.",
+        "The Backlog page shows its tickets with TicketCard."
+      ],
+      "stage": "code",
+      "priority": "medium",
+      "release": "R1"
+    },
+    {
       "id": "B116",
       "title": "Skill: ticket",
       "category": "Skills",
@@ -1064,23 +1081,6 @@
       "status": "done",
       "origin": "decided",
       "description": "One option of the Select list. Building block of the Select (B021), built first.",
-      "stage": "code",
-      "priority": "medium",
-      "release": "R1"
-    },
-    {
-      "id": "B115",
-      "title": "TicketCard",
-      "category": "Components",
-      "status": "done",
-      "origin": "decided",
-      "description": "A design system component for the card of a backlog ticket.",
-      "why": "The ticket card is coded for the documentation site only: as a component, it can be reused (Backlog, Release planning, prototypes) with the tokens and the rules of the design system.",
-      "scope": "The three stages of the component (design, guidelines, code), then the Backlog page uses it in place of its own card.",
-      "doneWhen": [
-        "TicketCard is complete: design, guidelines and code approved.",
-        "The Backlog page shows its tickets with TicketCard."
-      ],
       "stage": "code",
       "priority": "medium",
       "release": "R1"
@@ -1389,6 +1389,22 @@
       "release": "R2"
     },
     {
+      "id": "B138",
+      "title": "Portfolio page: CV of the Design System Lead",
+      "category": "Tooling",
+      "status": "done",
+      "origin": "decided",
+      "description": "The Portfolio page of the documentation site shows the experience of the Design System Lead with a Timeline and Cards.",
+      "why": "Decided by the Design System Lead: the CV content goes on the Portfolio page (empty today, \"Nothing yet.\"), not in the WorkDescription prototype (B031).",
+      "scope": "docs/src/pages/SectionPages.tsx (PortfolioPage), laid out with the page-content and card skills. Content drafted with the Design System Lead on 2026-11-14 (Composant WorkDescription conversation), in English, design experience only, no contact details: header \"Capucine Desjouis\" / \"Product Designer · Design Systems · AI-assisted design\"; skills as Tags (to review); 4 steps: Product Designer — Tokywoky (2021 → May 2023), UX/UI Designer — Volunteer projects (Jul → Sep 2022), Product Designer · Design System PO — BNP Paribas (Sep 2023 → ongoing, Tag \"Ongoing\" info in its card), Lead Design System — mc2i (2024, in parallel); cards with images where mockups exist (Tokywoky: mockups recreated in Figma, B138-3), a bulleted list of tasks each. Still to decide: step order (most recent first? exception or rule change of page-content and TimelineStep guidelines), the AI part, the skills, the images. Month-year dates and \"Present\": B137.",
+      "doneWhen": [
+        "The Portfolio page shows one card per timeline step with the content approved by the Design System Lead.",
+        "The page follows the page-content and card checklists, or an approved exception."
+      ],
+      "priority": "high",
+      "release": "R2"
+    },
+    {
       "id": "B139",
       "title": "How to use skills: skills grouped by theme",
       "category": "Tooling",
@@ -1424,6 +1440,26 @@
       ],
       "priority": "medium",
       "release": "R3"
+    },
+    {
+      "id": "B141",
+      "title": "Tag: brand tone",
+      "category": "Components",
+      "status": "done",
+      "origin": "proposal",
+      "description": "A brand tone for the Tag, to highlight content without the meaning of a feedback state (e.g. the skills of the Portfolio page).",
+      "why": "On a background.subtle surface, neutral Tags have the same background as the surface and do not stand out (Portfolio skills panel, B138). Proposed by Claude, approved by the Design System Lead on 2026-11-14.",
+      "scope": "components/Tag: spec (new tone), guidelines (when to use brand vs neutral), code (Tag.tsx, Tag.css, examples, playground). Tag is complete: new version and changelog entry (changelog skill). Design to approve first (never-invent); lead to explore: background background.brand-subtle, label text.brand, icon icon.brand (contrast pairs checked). Worked in a Composant Tag conversation, on component/Tag. Guidelines also change the rule \"at most 3 tags side by side\" (finding 56 of audits/2026-11-14-B138-1.md: the Portfolio skills groups show up to 10 tags): decided by the Design System Lead on 2026-11-14 to change the guidelines rather than make an exception; the new rule is asked in the Composant Tag conversation. Once the brand tone exists, this ticket also chooses with the Design System Lead which tags of the documentation site use it, e.g. the levels L0-L4 of the Navigation structure page (B118 closed with neutral tags; decided by the Design System Lead on 2026-11-14).",
+      "doneWhen": [
+        "The Tag brand tone is approved at each stage (design, guidelines, code).",
+        "The Tag guidelines say how many tags may be shown side by side (e.g. a list of skills), as decided by the Design System Lead; the next compliance audit no longer lists finding 56 of audits/2026-11-14-B138-1.md.",
+        "New version with its changelog entry; the accessibility and token audits pass.",
+        "The Portfolio page (B138) uses it for its skills.",
+        "The tags of the documentation site that use the brand tone, chosen by the Design System Lead, use it."
+      ],
+      "stage": "code",
+      "priority": "high",
+      "release": "R2"
     },
     {
       "id": "B142",
@@ -1512,42 +1548,6 @@
         "Comment is exported from @ds/components, ready for the UX playground (B130)."
       ],
       "stage": "complete",
-      "priority": "high",
-      "release": "R2"
-    },
-    {
-      "id": "B138",
-      "title": "Portfolio page: CV of the Design System Lead",
-      "category": "Tooling",
-      "status": "done",
-      "origin": "decided",
-      "description": "The Portfolio page of the documentation site shows the experience of the Design System Lead with a Timeline and Cards.",
-      "why": "Decided by the Design System Lead: the CV content goes on the Portfolio page (empty today, \"Nothing yet.\"), not in the WorkDescription prototype (B031).",
-      "scope": "docs/src/pages/SectionPages.tsx (PortfolioPage), laid out with the page-content and card skills. Content drafted with the Design System Lead on 2026-11-14 (Composant WorkDescription conversation), in English, design experience only, no contact details: header \"Capucine Desjouis\" / \"Product Designer · Design Systems · AI-assisted design\"; skills as Tags (to review); 4 steps: Product Designer — Tokywoky (2021 → May 2023), UX/UI Designer — Volunteer projects (Jul → Sep 2022), Product Designer · Design System PO — BNP Paribas (Sep 2023 → ongoing, Tag \"Ongoing\" info in its card), Lead Design System — mc2i (2024, in parallel); cards with images where mockups exist (Tokywoky: mockups recreated in Figma, B138-3), a bulleted list of tasks each. Still to decide: step order (most recent first? exception or rule change of page-content and TimelineStep guidelines), the AI part, the skills, the images. Month-year dates and \"Present\": B137.",
-      "doneWhen": [
-        "The Portfolio page shows one card per timeline step with the content approved by the Design System Lead.",
-        "The page follows the page-content and card checklists, or an approved exception."
-      ],
-      "priority": "high",
-      "release": "R2"
-    },
-    {
-      "id": "B141",
-      "title": "Tag: brand tone",
-      "category": "Components",
-      "status": "done",
-      "origin": "proposal",
-      "description": "A brand tone for the Tag, to highlight content without the meaning of a feedback state (e.g. the skills of the Portfolio page).",
-      "why": "On a background.subtle surface, neutral Tags have the same background as the surface and do not stand out (Portfolio skills panel, B138). Proposed by Claude, approved by the Design System Lead on 2026-11-14.",
-      "scope": "components/Tag: spec (new tone), guidelines (when to use brand vs neutral), code (Tag.tsx, Tag.css, examples, playground). Tag is complete: new version and changelog entry (changelog skill). Design to approve first (never-invent); lead to explore: background background.brand-subtle, label text.brand, icon icon.brand (contrast pairs checked). Worked in a Composant Tag conversation, on component/Tag. Guidelines also change the rule \"at most 3 tags side by side\" (finding 56 of audits/2026-11-14-B138-1.md: the Portfolio skills groups show up to 10 tags): decided by the Design System Lead on 2026-11-14 to change the guidelines rather than make an exception; the new rule is asked in the Composant Tag conversation. Once the brand tone exists, this ticket also chooses with the Design System Lead which tags of the documentation site use it, e.g. the levels L0-L4 of the Navigation structure page (B118 closed with neutral tags; decided by the Design System Lead on 2026-11-14).",
-      "doneWhen": [
-        "The Tag brand tone is approved at each stage (design, guidelines, code).",
-        "The Tag guidelines say how many tags may be shown side by side (e.g. a list of skills), as decided by the Design System Lead; the next compliance audit no longer lists finding 56 of audits/2026-11-14-B138-1.md.",
-        "New version with its changelog entry; the accessibility and token audits pass.",
-        "The Portfolio page (B138) uses it for its skills.",
-        "The tags of the documentation site that use the brand tone, chosen by the Design System Lead, use it."
-      ],
-      "stage": "code",
       "priority": "high",
       "release": "R2"
     },
@@ -1737,6 +1737,42 @@
       "release": "R4"
     },
     {
+      "id": "B159",
+      "title": "Avatar",
+      "category": "Components",
+      "status": "done",
+      "origin": "proposal",
+      "description": "A round avatar showing a person's initials.",
+      "why": "Building block found while designing Comment (B146), approved by the Design System Lead on 2026-11-19: the comment marker and each comment message show the author's initials in an avatar.",
+      "scope": "Design, guidelines and code of the Avatar component (atom), each stage approved by the Design System Lead (component skill). Anatomy, variants, sizes, states and tokens are decided in the design stage, in a Composant Avatar conversation on component/Avatar (never-invent).",
+      "doneWhen": [
+        "The Avatar design, guidelines and code are approved; meta.json status complete, version 1.0.",
+        "The accessibility and token audits pass.",
+        "Avatar is exported from @ds/components, ready for CommentMessage (B160) and Comment (B146)."
+      ],
+      "stage": "complete",
+      "priority": "high",
+      "release": "R2"
+    },
+    {
+      "id": "B160",
+      "title": "CommentMessage",
+      "category": "Components",
+      "status": "done",
+      "origin": "proposal",
+      "description": "One message of a comment thread: author avatar and name, date and text.",
+      "why": "Building block of Comment (B146), approved by the Design System Lead on 2026-11-19: a comment holds a thread of messages (the first one and its replies), so the repeated message is its own component, built before Comment.",
+      "scope": "Design, guidelines and code of the CommentMessage component (molecule), each stage approved by the Design System Lead (component skill). Anatomy, variants, sizes, states and tokens are decided in the design stage, in a Composant CommentMessage conversation on component/CommentMessage (never-invent).",
+      "doneWhen": [
+        "The CommentMessage design, guidelines and code are approved; meta.json status complete, version 1.0.",
+        "The accessibility and token audits pass.",
+        "CommentMessage is exported from @ds/components, ready for Comment (B146)."
+      ],
+      "stage": "complete",
+      "priority": "high",
+      "release": "R2"
+    },
+    {
       "id": "B161",
       "title": "ZoomControls",
       "category": "Components",
@@ -1806,78 +1842,6 @@
       "release": "R2"
     },
     {
-      "id": "B159",
-      "title": "Avatar",
-      "category": "Components",
-      "status": "done",
-      "origin": "proposal",
-      "description": "A round avatar showing a person's initials.",
-      "why": "Building block found while designing Comment (B146), approved by the Design System Lead on 2026-11-19: the comment marker and each comment message show the author's initials in an avatar.",
-      "scope": "Design, guidelines and code of the Avatar component (atom), each stage approved by the Design System Lead (component skill). Anatomy, variants, sizes, states and tokens are decided in the design stage, in a Composant Avatar conversation on component/Avatar (never-invent).",
-      "doneWhen": [
-        "The Avatar design, guidelines and code are approved; meta.json status complete, version 1.0.",
-        "The accessibility and token audits pass.",
-        "Avatar is exported from @ds/components, ready for CommentMessage (B160) and Comment (B146)."
-      ],
-      "stage": "complete",
-      "priority": "high",
-      "release": "R2"
-    },
-    {
-      "id": "B160",
-      "title": "CommentMessage",
-      "category": "Components",
-      "status": "done",
-      "origin": "proposal",
-      "description": "One message of a comment thread: author avatar and name, date and text.",
-      "why": "Building block of Comment (B146), approved by the Design System Lead on 2026-11-19: a comment holds a thread of messages (the first one and its replies), so the repeated message is its own component, built before Comment.",
-      "scope": "Design, guidelines and code of the CommentMessage component (molecule), each stage approved by the Design System Lead (component skill). Anatomy, variants, sizes, states and tokens are decided in the design stage, in a Composant CommentMessage conversation on component/CommentMessage (never-invent).",
-      "doneWhen": [
-        "The CommentMessage design, guidelines and code are approved; meta.json status complete, version 1.0.",
-        "The accessibility and token audits pass.",
-        "CommentMessage is exported from @ds/components, ready for Comment (B146)."
-      ],
-      "stage": "complete",
-      "priority": "high",
-      "release": "R2"
-    },
-    {
-      "id": "B167",
-      "title": "Menu",
-      "category": "Components",
-      "status": "in-progress",
-      "origin": "proposal",
-      "description": "A grid of tiles opened by a button, like the Google apps menu.",
-      "why": "Found while designing CommentMessage (B160), approved by the Design System Lead on 2026-11-22: the \"…\" button of a message opens its actions. Decided on 2026-11-23: the menu is a grid of icon tiles (like the Google apps menu), not a list, and it replaces the list of actions.",
-      "scope": "Design, guidelines and code of the Menu component, each stage approved by the Design System Lead (component skill). Menu (molecule) is a panel with a shadow holding a 3-column grid of MenuItem tiles (B184). Anatomy, variants, sizes, states and tokens are decided in the design stage, on component/Menu (never-invent). Related: Dropdown list (B057).",
-      "doneWhen": [
-        "The Menu design, guidelines and code are approved; meta.json status complete, version 1.0.",
-        "The accessibility and token audits pass.",
-        "Menu is exported from @ds/components, ready for the \"…\" button of CommentMessage (B160)."
-      ],
-      "stage": "design",
-      "priority": "high",
-      "release": "R4"
-    },
-    {
-      "id": "B184",
-      "title": "MenuItem",
-      "category": "Components",
-      "status": "in-progress",
-      "origin": "decided",
-      "description": "One tile of the Menu: an icon above a one-line label.",
-      "why": "Menu (B167) is made of repeated tiles; the design system builds each building block first (component skill). Decided by the Design System Lead on 2026-11-23: Menu and MenuItem, a grid of icon tiles like the Google apps menu.",
-      "scope": "Design, guidelines and code of the MenuItem component (atom), each stage approved by the Design System Lead. Anatomy, states and tokens are decided in the design stage on component/Menu (never-invent). Included: icon above a centered one-line label, disabled state. Not included: list item, danger tone, shortcut text, divider, context menu.",
-      "doneWhen": [
-        "The MenuItem design, guidelines and code are approved; meta.json status complete, version 1.0.",
-        "The accessibility and token audits pass.",
-        "MenuItem is exported from @ds/components, ready to be used by Menu (B167)."
-      ],
-      "stage": "guidelines",
-      "priority": "high",
-      "release": "R4"
-    },
-    {
       "id": "B165",
       "title": "Documentation site: use the TextInput in the site search",
       "category": "Tooling",
@@ -1908,6 +1872,24 @@
         "No label above these fields; the label or placeholder is inside the field.",
         "Findings 72, 73 and 74 are gone from the next compliance audit."
       ],
+      "priority": "high",
+      "release": "R4"
+    },
+    {
+      "id": "B167",
+      "title": "Menu",
+      "category": "Components",
+      "status": "done",
+      "origin": "proposal",
+      "description": "A grid of tiles opened by a button, like the Google apps menu.",
+      "why": "Found while designing CommentMessage (B160), approved by the Design System Lead on 2026-11-22: the \"…\" button of a message opens its actions. Decided on 2026-11-23: the menu is a grid of icon tiles (like the Google apps menu), not a list, and it replaces the list of actions.",
+      "scope": "Design, guidelines and code of the Menu component, each stage approved by the Design System Lead (component skill). Menu (molecule) is a panel with a shadow holding a 3-column grid of MenuItem tiles (B184). Anatomy, variants, sizes, states and tokens are decided in the design stage, on component/Menu (never-invent). Related: Dropdown list (B057).",
+      "doneWhen": [
+        "The Menu design, guidelines and code are approved; meta.json status complete, version 1.0.",
+        "The accessibility and token audits pass.",
+        "Menu is exported from @ds/components, ready for the \"…\" button of CommentMessage (B160)."
+      ],
+      "stage": "complete",
       "priority": "high",
       "release": "R4"
     },
@@ -2120,6 +2102,24 @@
         "The page sets scroll-padding-top to --size-header, so the fixed Header does not hide the focus.",
         "The compliance audit no longer reports the hand-built header (N1)."
       ],
+      "priority": "high",
+      "release": "R4"
+    },
+    {
+      "id": "B184",
+      "title": "MenuItem",
+      "category": "Components",
+      "status": "done",
+      "origin": "decided",
+      "description": "One tile of the Menu: an icon above a one-line label.",
+      "why": "Menu (B167) is made of repeated tiles; the design system builds each building block first (component skill). Decided by the Design System Lead on 2026-11-23: Menu and MenuItem, a grid of icon tiles like the Google apps menu.",
+      "scope": "Design, guidelines and code of the MenuItem component (atom), each stage approved by the Design System Lead. Anatomy, states and tokens are decided in the design stage on component/Menu (never-invent). Included: icon above a centered one-line label, disabled state. Not included: list item, danger tone, shortcut text, divider, context menu.",
+      "doneWhen": [
+        "The MenuItem design, guidelines and code are approved; meta.json status complete, version 1.0.",
+        "The accessibility and token audits pass.",
+        "MenuItem is exported from @ds/components, ready to be used by Menu (B167)."
+      ],
+      "stage": "complete",
       "priority": "high",
       "release": "R4"
     },
@@ -2362,7 +2362,7 @@
       "id": "B195",
       "title": "Documentation site: modern redesign inspired by Material Design",
       "category": "Tooling",
-      "status": "in-progress",
+      "status": "done",
       "origin": "decided",
       "priority": "high",
       "release": "R11",
@@ -2381,7 +2381,7 @@
       "id": "B196",
       "title": "Header: optional logo and modern look",
       "category": "Components",
-      "status": "todo",
+      "status": "done",
       "origin": "decided",
       "priority": "high",
       "release": "R11",
@@ -2394,13 +2394,14 @@
         "The documentation site passes no transparent pixel and has no CSS override for the Header logo.",
         "The accessibility and token audits pass, the version and changelog are updated.",
         "npm run typecheck and npm run build pass."
-      ]
+      ],
+      "stage": "code"
     },
     {
       "id": "B197",
       "title": "SideNavigation: modern look with a pill indicator",
       "category": "Components",
-      "status": "todo",
+      "status": "done",
       "origin": "decided",
       "priority": "high",
       "release": "R11",
@@ -2413,7 +2414,8 @@
         "The accessibility and token audits pass, the version and changelog are updated.",
         "The documentation site shows the new SideNavigation.",
         "npm run typecheck and npm run build pass."
-      ]
+      ],
+      "stage": "code"
     }
   ]
 }

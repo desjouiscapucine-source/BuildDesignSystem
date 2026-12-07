@@ -1,5 +1,5 @@
 /* NavigationItem — semantic design tokens only. See spec.md.
-   Sits on the brand background. Classes: .ds-navigation-item, modifiers --link / --parent / --child-selected
+   Sits on the white (page) background; the selected item is a pill. Classes: .ds-navigation-item, modifiers --link / --parent / --child-selected
    · parts .ds-navigation-item-icon, -label, -arrow, -group, -children, -child */
 .ds-navigation-item {
   position: relative;
@@ -9,8 +9,8 @@
   gap: var(--space-8);
   width: 100%;
   padding: var(--space-8);
-  border-radius: var(--radius-8);
-  color: var(--color-text-inverse);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-secondary);
   text-decoration: none;
   font-family: var(--typography-body-family);
   font-size: var(--typography-body-size);
@@ -43,7 +43,7 @@
 .ds-navigation-item:active::after { opacity: var(--state-layer-pressed); }
 
 .ds-navigation-item:focus-visible {
-  outline: var(--border-width-2) solid var(--color-border-focus-inverse);
+  outline: var(--border-width-2) solid var(--color-border-focus);
   outline-offset: var(--border-width-2);
 }
 
@@ -54,7 +54,7 @@
   align-items: center;
   height: calc(var(--typography-body-size) * var(--typography-body-line-height));
   font-size: var(--icon-size-20);
-  color: var(--color-icon-inverse);
+  color: var(--color-icon-secondary);
 }
 .ds-navigation-item-label {
   flex: 1;
@@ -68,7 +68,7 @@
   align-items: center;
   height: calc(var(--typography-body-size) * var(--typography-body-line-height));
   font-size: var(--icon-size-20);
-  color: var(--color-icon-inverse);
+  color: var(--color-icon-secondary);
   transition: transform var(--duration-200) var(--easing-ease-in-out);
 }
 .ds-navigation-item--parent[aria-expanded="true"] .ds-navigation-item-arrow { transform: rotate(180deg); }
@@ -89,8 +89,8 @@
 /* Selected (page displayed), or closed parent with a selected child */
 .ds-navigation-item[aria-current="page"],
 .ds-navigation-item--child-selected {
-  background: var(--color-background-brand-subtle);
-  color: var(--color-text-brand);
+  background: var(--color-background-selected);
+  color: var(--color-text-on-selected);
   font-family: var(--typography-label-family);
   font-size: var(--typography-label-size);
   font-weight: var(--typography-label-weight);
@@ -98,11 +98,12 @@
 }
 .ds-navigation-item[aria-current="page"] .ds-navigation-item-icon,
 .ds-navigation-item--child-selected .ds-navigation-item-icon,
-.ds-navigation-item--child-selected .ds-navigation-item-arrow { color: var(--color-icon-brand); }
+.ds-navigation-item--child-selected .ds-navigation-item-arrow { color: var(--color-icon-on-selected); }
 
-/* Disabled: dimmed, no state layer */
+/* Disabled: disabled color roles, no state layer */
 .ds-navigation-item[aria-disabled="true"] {
-  opacity: var(--opacity-disabled);
+  color: var(--color-text-disabled);
   cursor: not-allowed;
 }
+.ds-navigation-item[aria-disabled="true"] .ds-navigation-item-icon { color: var(--color-icon-disabled); }
 .ds-navigation-item[aria-disabled="true"]::after { display: none; }

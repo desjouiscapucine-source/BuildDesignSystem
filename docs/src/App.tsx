@@ -9,7 +9,6 @@ import { GridPage } from "./pages/GridPage";
 import { SkillsPage } from "./pages/SkillsPage";
 import { AgentsPage } from "./pages/AgentsPage";
 import { GitWorkflowPage } from "./pages/GitWorkflowPage";
-import { BranchesPage } from "./pages/BranchesPage";
 import { ChangelogPage } from "./pages/ChangelogPage";
 import { ReleasePlanningPage } from "./pages/ReleasePlanningPage";
 import { PrototypePage } from "./pages/PrototypePage";
@@ -32,7 +31,7 @@ import { categorySlug } from "./structure";
 // Hash routes, by navigation level (navigation skill):
 // Level 1  #/ (Design system, opens on Overview)  ·  #/portfolio
 // Level 2  #/governance  ·  #/foundations  ·  #/components  ·  #/prototypes  ·  #/projects  ·  #/ux-playground
-// Level 3  #/backlog  ·  #/backlog/<id> (ticket in a modal over the Backlog)  ·  #/skills  ·  #/skills/<name>  ·  #/agents  ·  #/git-workflow  ·  #/branches  ·  #/changelog  ·  #/navigation  ·  #/releases  ·  #/foundations/<slug>  ·  #/components/<category>  ·  #/prototypes/<name>  ·  #/projects/<name>
+// Level 3  #/backlog  ·  #/backlog/<id> (ticket in a modal over the Backlog)  ·  #/skills  ·  #/skills/<name>  ·  #/agents  ·  #/git-workflow  ·  #/changelog  ·  #/navigation  ·  #/releases  ·  #/foundations/<slug>  ·  #/components/<category>  ·  #/prototypes/<name>  ·  #/projects/<name>
 // Level 4  #/components/<slug>
 function useHashRoute() {
   const read = () => {
@@ -83,7 +82,6 @@ export function App() {
   else if (route === "/agents") page = <AgentsPage />;
   else if (route.startsWith("/skills/")) page = <SkillsPage key={route} open={route.slice("/skills/".length)} />;
   else if (route === "/git-workflow") page = <GitWorkflowPage />;
-  else if (route === "/branches") page = <BranchesPage />;
   else if (route === "/changelog") page = <ChangelogPage />;
   else if (route === "/releases") page = <ReleasePlanningPage />;
   else if (foundation?.slug === "icons") page = <IconsPage />;

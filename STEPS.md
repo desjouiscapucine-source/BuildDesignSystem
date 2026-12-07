@@ -7063,6 +7063,210 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 ---
 
+## Step B184-2 — MenuItem: guidelines approved
+
+**Date:** 2026-12-07
+
+**What was done**
+- Guidelines stage of MenuItem, from the approved spec, section by section with the Design System Lead:
+  - When to use: inside a Menu only. When not to use: a lone action → Button / IconButton; navigating between pages → NavigationItem; choosing a value → Select / SelectOption.
+  - Best practices: tiles grouped by 3, 9 tiles at most per Menu, one icon per tile (never the same twice), hide rather than disable.
+  - Three do / don't pairs shown visually in the chat and approved (short label, one icon per tile, tiles inside a Menu grid).
+  - Content: sentence case, no punctuation, 20 characters max. Behavior: a click, Enter or Space runs the action and closes the Menu; long label cut with an ellipsis, full name in `title`; a disabled tile does nothing but stays announced.
+  - Accessibility: Enter and Space activate; arrows, focus order, Tab / Shift+Tab and Escape are handled by the Menu; accessible name = label, icon `aria-hidden`, `aria-disabled`; focused tile never hidden by the panel.
+  - Related: Menu (not in the design system yet, B167).
+- Accessibility check: the first run found 2 failures (keyboard exit and focus order; focus never hidden), fixed with the wording chosen by the Design System Lead (by reference to the Menu); the re-check passes with 0 failure. To confirm at the Menu stage: no keyboard trap, the panel never hides the focused tile.
+- Compliance audit: nothing new (`docs/` unchanged), 20 open findings all covered by existing tickets.
+- Guidelines approved by the Design System Lead; `meta.json` status and ticket stage set to `code`.
+
+**Files**
+- `components/MenuItem/guidelines.md`, `components/MenuItem/meta.json`, `backlog/backlog.json`, `audits/2026-12-07-B184-2.md`, `audits/2026-12-07-B184-2-accessibility.md`, `STEPS.md`
+
+---
+
+## Step B184-3 — MenuItem: code approved, component complete
+
+**Date:** 2026-12-07
+
+**What was done**
+- Code stage of MenuItem, from the approved spec and guidelines: `MenuItem.tsx` (native `<button>`; props `icon` required, `children` the label, `disabled`; `aria-disabled` so a disabled tile stays focusable and announced and does nothing; `title` carries the full label), `MenuItem.css` (semantic tokens only: brand background, white label and icon, `body-sm`, `icon-size-32`, padding `space-16` / `space-8`, radius `radius-8`, state layers, focus outline outside the tile, single-line ellipsis), examples (default, disabled, in a 3-column Menu grid, long label), Playground, export from `components/index.ts`.
+- Measured in the browser: 90px high tile, 12px label, 32px icon, white on `#795b55`, 16px / 8px padding, ellipsis on a long label, disabled tile focusable with a click doing nothing, no console error; `tsc` and `npm run build` pass.
+- Accessibility check of the stage: 8 pass, 0 fail, 2 not applicable. Token audit: 26 values, 0 fail. To confirm with the Menu (B167): arrow keys, focus order, Escape, the focus outline not clipped by the panel, the grid at 320px and 200% zoom.
+- Compliance audit: nothing new (`docs/` unchanged), 20 open findings all covered by existing tickets.
+- Code approved by the Design System Lead: `meta.json` status `complete`, version 1.0, changelog entry; ticket B184 `done`. The branch `component/Menu` stays open: it continues with the Menu (B167).
+
+**Files**
+- `components/MenuItem/MenuItem.tsx`, `components/MenuItem/MenuItem.css`, `components/MenuItem/examples.tsx`, `components/MenuItem/playground.tsx`, `components/MenuItem/meta.json`, `components/index.ts`, `backlog/backlog.json`, `audits/2026-12-07-B184-3.md`, `audits/2026-12-07-B184-3-accessibility.md`, `audits/2026-12-07-B184-3-tokens.md`, `STEPS.md`
+
+---
+
+## Step B196-1 — Header: optional logo and modern look, design approved
+
+**Date:** 2026-12-07
+
+**Decisions (made by the Design System Lead)**
+- Look of the bar: **A**, white (`--color-background-page`, same as the page) with a thin bottom line (`--color-border-default`); no new token. Looks B (light gray, no line) and C (yellow, today) were shown and not chosen.
+- Shapes of the search field and the buttons: unchanged, radius 8 (`radius.16` and a pill shape were shown; a pill would need a new `radius.pill` token and a change to TextInput and IconButton, not decided here).
+- The logo is optional (`brand: { logo?, name, href }`): the brand is the name alone, or the logo before the name.
+- Without a logo: the name stays visible on every screen size and the search is hidden below tablet (768px). With a logo: unchanged (name hidden below tablet, search visible).
+- The search hidden on a phone has no other way in for now: accepted, to be decided later (SideNavigation B197 or Menu B167).
+- Actions: icon buttons only (the text "Log in" button of the landing page mockup is not used).
+
+**What was done**
+- `components/Header/spec.md`: anatomy, variants (logo or not), content, props, sizes, responsive rules with and without a logo, states, accessibility and the Design tokens table (background `--color-background-page`); Open questions updated (search on a phone, width at 320px to check at the code stage).
+- Design preview: background token changed to `color.background.page`; variants `without-logo` and `with-logo` (same tokens).
+- Accessibility check: 5 pass, 0 fail. Token audit: 41 values, 0 fail. Compliance audit: `docs/` untouched, counts carried over (85 / 20 / 24), nothing new.
+- `meta.json` stays `complete` 1.0 until the code of B196 is approved (as for B098); the ticket `stage` is set to `guidelines`. Version 1.1 and its changelog entry are written with the code stage.
+- Reminder for the code stage: the site stops passing a transparent pixel and removes its CSS override of the Header logo (`docs/src/AppShell.tsx`, `docs/src/docs.css`).
+
+**Files**
+- `components/Header/spec.md`, `components/Header/design/Preview.tsx`, `components/Header/design/tokens.json`, `backlog/backlog.json`, `audits/2026-12-07-B196-1.md`, `audits/2026-12-07-B196-1-tokens.md`, `audits/2026-12-07-B196-1-accessibility.md`, `STEPS.md`
+
+---
+
+## Step B197-1 — SideNavigation: design stage (pill indicator)
+
+**Date:** 2026-12-07
+
+**What was done**
+- Design stage of ticket B197 (SideNavigation and NavigationItem, both complete at version 1.1), from the Material-inspired direction of the site redesign (B195). Decisions made by the Design System Lead in the chat, after visual options: selected item as a pill with `primary-50` background and `primary-900` text and icon; new `radius.pill` (999px); white panel with no separation line; a closed parent with a selected child keeps the same pill; default items in `text.secondary` / `icon.secondary`; focus outline `border.focus`; disabled with the disabled color roles instead of `opacity.disabled`.
+- New semantic tokens, names approved by the Design System Lead: `color.background.selected` (primary-50), `color.text.on-selected` and `color.icon.on-selected` (primary-900), `radius.pill` (999px). Contrast pairs added: on-selected text and icon on `background.selected`, and `border.focus` on `background.selected`. `npm run tokens`: 73/73 pairs pass.
+- Specs and design previews of both components updated; the `token-naming` skill lists the new tokens. `meta.json` status and ticket stage set to `guidelines`; version and changelog entry come with the code stage.
+- Pressed state of the default item: 3.97:1 with the state layer, accepted as before (momentary state), as an exception already decided for the Button and NavigationItem 1.0.
+- `ds-accessibility-audit`: one failure (focus ring on the pill missing from the contrast pairs), fixed before the approval. `ds-token-audit`: 0 failure (`audits/2026-12-07-B197-1-tokens.md`).
+
+**Files**
+- `tokens/semantic.json`, `tokens/contrast-pairs.json`, `.claude/skills/token-naming/SKILL.md`, `components/SideNavigation/{spec.md,meta.json,design/}`, `components/NavigationItem/{spec.md,meta.json,design/}`, `backlog/backlog.json`, `audits/2026-12-07-B197-1-tokens.md`, `audits/2026-12-07-B197-1.md`, `STEPS.md`
+
+---
+
+## Step B197-2 — SideNavigation: guidelines stage (pill indicator)
+
+**Date:** 2026-12-07
+
+**What was done**
+- Guidelines stage of ticket B197 for SideNavigation and NavigationItem, approved by the Design System Lead in the chat. Decisions made by the Design System Lead: NavigationItem "when not to use" inverted (not on a dark or colored background; designed for a white or light background); two new do / don't pairs in SideNavigation (one pill on the page displayed / pills on several items; white or light background / dark or colored background), shown visually; the disabled sentence updated (disabled colors, no pill, no state layer).
+- Updated from the approved spec: white panel with no separation line, pill on the selected item, focus ring in `border.focus`.
+- `ds-accessibility-audit`: 5 gaps in the text, fixed before the approval (no keyboard trap and how to leave the open panel, focus never hidden, Tab order of the children of an open parent, announcement of a closed parent with a selected child, target size in SideNavigation). The Design System Lead had no preference on the keyboard exit below desktop and on the announcement of the parent: the current behavior is documented unchanged (burger button and Tab to leave, Escape without effect; closed parent announced like any closed parent, its selected look being visual only).
+- `meta.json` status and ticket stage set to `code`.
+
+**Files**
+- `components/SideNavigation/{guidelines.md,meta.json}`, `components/NavigationItem/{guidelines.md,meta.json}`, `backlog/backlog.json`, `audits/2026-12-07-B197-2.md`, `STEPS.md`
+
+---
+
+## Step B167-1 — Menu: design approved
+
+**Date:** 2026-12-07
+
+**What was done**
+- Design stage of the Menu (molecule: a trigger IconButton `secondary` and a panel with a grid of MenuItem tiles, B184), with the Design System Lead: a panel with no scroll, 3 columns, 9 tiles at most; background `background-surface`, shadow `shadow-dropdown`, radius `radius-8`, padding `space-8`, gap `space-4`, `z-index-dropdown`; optional title in the `label` style, 30 characters max, aligned with the tiles; properties `align` (`right` default / `left`) and `title`; states closed and open (`aria-expanded`); a click outside, Escape or the activation of a tile closes the panel and the focus goes back to the trigger.
+- **New token** (value and name decided by the Design System Lead): `size.menu` = 336px (`--size-menu`), the panel width (3 tiles of 104px, 2 gaps of 4px, 2 paddings of 8px), in `tokens/semantic.json` and the `token-naming` skill. `npm run tokens`: 70/70 contrast pairs pass.
+- Design preview: the open panel with the complete MenuItem tiles.
+- Accessibility check: 5 pass, 0 fail, 4 not applicable. Token audit: 20 values, 0 fail. To detail in the guidelines and the code: keys (arrows, Tab, Escape), focus on opening, ARIA roles; the tile focus outline (same color as the tile) must not be clipped by the panel.
+- Compliance audit: nothing new (`docs/` unchanged), 20 open findings covered by existing tickets.
+- Design approved by the Design System Lead; `meta.json` status and ticket stage set to `guidelines`.
+
+**Files**
+- `components/Menu/meta.json`, `components/Menu/spec.md`, `components/Menu/design/Preview.tsx`, `components/Menu/design/tokens.json`, `tokens/semantic.json`, `.claude/skills/token-naming/SKILL.md`, `backlog/backlog.json`, `audits/2026-12-07-B167-1.md`, `audits/2026-12-07-B167-1-accessibility.md`, `audits/2026-12-07-B167-1-tokens.md`, `STEPS.md`
+
+---
+
+## Step B197-3 — SideNavigation: code stage and release of version 1.2 (pill indicator)
+
+**Date:** 2026-12-07
+
+**What was done**
+- Code stage of ticket B197, approved by the Design System Lead in the chat, which completes the ticket. `NavigationItem.css`: pill shape (`radius.pill`), gray items (`text.secondary` / `icon.secondary`), selected item and closed parent with a selected child in `background.selected` with `text.on-selected` / `icon.on-selected`, focus outline `border.focus`, disabled with the disabled color roles (no opacity). `SideNavigation.css`: `background.page`. Examples and playground shown on the white page background. Props and structure unchanged.
+- Version `1.2` for both components (decided by the Design System Lead: a look change that keeps the usage working, not a breaking change), with a changelog entry; `meta.json` status back to `complete`; ticket B197 `done`.
+- Checked in the browser: computed colors and 999px radius, 2px `border.focus` outline not clipped, parent keyboard toggle, panel opening below desktop with `shadow-panel`; the documentation site navigation takes the new look. `npm run typecheck`, `npm run build` and `npm run tokens` (73/73 pairs) pass.
+- `ds-accessibility-audit`: 0 failure; to check by hand: 200% text zoom, 320px, full Tab pass. `ds-token-audit`: 0 failure (`audits/2026-12-07-B197-3-tokens.md`). A disabled link has no `href` (so it is not announced as a link): kept, as written in the guidelines.
+
+**Files**
+- `components/NavigationItem/{NavigationItem.css,examples.tsx,playground.tsx,meta.json}`, `components/SideNavigation/{SideNavigation.css,meta.json}`, `backlog/backlog.json`, `audits/2026-12-07-B197-3.md`, `audits/2026-12-07-B197-3-tokens.md`, `STEPS.md`
+
+---
+
+## Step B167-2 — Menu: guidelines approved
+
+**Date:** 2026-12-07
+
+**What was done**
+- Guidelines stage of the Menu, from the approved spec, section by section with the Design System Lead:
+  - When to use: to group several actions or spaces behind a single button. When not to use: a single action → Button / IconButton; navigating between pages → SideNavigation; choosing a value → Select; more than 9 actions (no scroll in the panel).
+  - Best practices: 2 to 9 tiles, the most used first; one Menu open at a time; a title only when the panel needs context; the trigger at the same place on every page; the panel aligned with its trigger (`align`).
+  - Three do / don't pairs shown visually in the chat and approved (9 tiles at most, panel aligned with its trigger, a verb as the trigger name).
+  - Content: title of 30 characters max, sentence case, no punctuation; trigger name starting with a verb; tile labels as in MenuItem.
+  - Behavior: a click, Enter or Space on the trigger opens the panel and the focus goes to the first tile; arrows move between tiles without loop; Tab closes the panel and moves on; Escape, a click outside or the activation of a tile closes it and the focus goes back to the trigger.
+  - Accessibility: trigger with `aria-expanded` and `aria-controls`; panel as a group named by its title (or by the trigger name); tiles as buttons. The panel role was proposed by Claude and approved with the stage.
+  - Related: MenuItem, IconButton, Select.
+- Accessibility check: 5 pass, 0 fail, 1 not applicable. To check at the code stage: the keyboard pass, focus on open and close, 320px width (the panel is 336px) and 200% zoom.
+- Compliance audit: nothing new (`docs/` unchanged), 20 open findings covered by existing tickets.
+- Guidelines approved by the Design System Lead; `meta.json` status and ticket stage set to `code`.
+
+**Files**
+- `components/Menu/guidelines.md`, `components/Menu/meta.json`, `backlog/backlog.json`, `audits/2026-12-07-B167-2.md`, `audits/2026-12-07-B167-2-accessibility.md`, `STEPS.md`
+
+---
+
+## Step B196-2 — Header: optional logo and modern look, guidelines approved
+
+**Date:** 2026-12-07
+
+**Decisions (made by the Design System Lead)**
+- Guidelines changes approved as proposed: without a logo the name alone is the brand (no logo passed, never an empty or transparent image); a logo that already holds the name is not repeated beside it (new do / don't pair, shown visually in the chat); the brand name stays on one line and is never cut; behavior below tablet with and without a logo; the brand link is 32px high with a logo and 24px without (measured in the browser), at least 24×24px in both cases.
+
+**What was done**
+- `components/Header/guidelines.md`: best practices, do's and don'ts, content, behavior, accessibility (logo decorative, the Header's own contrast pairs, focus around the logo when present, target size) and Open questions (search on a phone without a logo, width at 320px).
+- Accessibility check: 4 pass, 2 minor failures (logo decorative, contrast pairs named), both fixed before approval by copying the spec. No token audit at this stage. Compliance audit: `docs/` untouched, counts carried over (85 / 20 / 24), nothing new.
+- Ticket B196 `stage` set to `code`; `meta.json` stays `complete` 1.0 until the code is approved.
+
+**Files**
+- `components/Header/guidelines.md`, `backlog/backlog.json`, `audits/2026-12-07-B196-2.md`, `audits/2026-12-07-B196-2-accessibility.md`, `STEPS.md`
+
+---
+
+## Step B167-3 — Menu: code approved, component complete
+
+**Date:** 2026-12-07
+
+**What was done**
+- Code stage of the Menu, from the approved spec and guidelines: `Menu.tsx` (props `icon`, `label`, `title`, `align`, and `defaultOpen` for the documentation examples; the trigger is an IconButton `secondary` with `aria-expanded` and `aria-controls`; the panel is a group named by its title or by the trigger name; the focus goes to the first tile on opening, the arrows move by 3 columns without loop, Escape, a click outside or the activation of an enabled tile closes the panel and the focus goes back to the trigger, Tab closes it and moves on), `Menu.css` (panel `--size-menu`, `--color-background-surface`, `--shadow-dropdown`, `--radius-8`, `--space-8` / `--space-4`, `--z-index-dropdown`; title in the `label` text style), examples (closed, open aligned right, open aligned left, with a title), Playground, export from `components/index.ts`.
+- Measured in the browser: keyboard and closing behavior as listed above, panel 336px aligned with the trigger and 4px under it, no console error; `tsc` and `npm run build` pass.
+- Decided by the Design System Lead during the stage: `100vw` is an allowed structural literal (added to `component-code/SKILL.md` and `ds-token-audit.md`); below tablet (768px) the panel slides along its trigger and keeps a `--space-8` margin on each side (found at 320px: the panel left the screen with its left edge at -41px; now left 8, right 312, width 304); spec and guidelines updated for it.
+- Accessibility check of the stage: 11 pass, 0 fail, 1 not applicable. Token audit: 22 values, 0 fail. To check by hand: 200% text zoom, a trigger at either screen edge, a screen reader.
+- Compliance audit: nothing new (`docs/` unchanged), 20 open findings covered by existing tickets. The Workspace button of the Header (#76, B174) is the candidate use of the Menu; question for the Design System Lead on B174: a Menu with tiles, or a single link or IconButton.
+- Code approved by the Design System Lead: `meta.json` status `complete`, version 1.0, changelog entry; ticket B167 `done`.
+
+**Files**
+- `components/Menu/Menu.tsx`, `components/Menu/Menu.css`, `components/Menu/examples.tsx`, `components/Menu/playground.tsx`, `components/Menu/spec.md`, `components/Menu/guidelines.md`, `components/Menu/meta.json`, `components/index.ts`, `.claude/skills/component-code/SKILL.md`, `.claude/agents/ds-token-audit.md`, `backlog/backlog.json`, `audits/2026-12-07-B167-3.md`, `audits/2026-12-07-B167-3-accessibility.md`, `audits/2026-12-07-B167-3-tokens.md`, `STEPS.md`
+
+---
+
+## Step B196-3 — Header: optional logo and modern look, code approved (version 1.1)
+
+**Date:** 2026-12-07
+
+**Decisions (made by the Design System Lead)**
+- Width at 320px without a logo: the bar overflowed by 34px with `heading-5`. Decision: a smaller name below tablet, option A, and **create the text style `heading-6`** (Poppins semibold, `font-size.16`, line height `heading`; the 16px value was proposed by Claude and accepted).
+- Accessibility exception (WCAG 1.4.12, text spacing): without a logo at 320px, with the text spacing of the criterion, the name grows from 158px to 190px and the actions overflow by 27px. Accepted as it is (option A of three); it only concerns a reader who forces the text spacing, and from 360px the bar fits.
+
+**What was done**
+- `Header.tsx`: `brand.logo` is optional; without it the Header gets `ds-header--no-logo` and the logo image is not rendered.
+- `Header.css`: background `--color-background-page`; the brand link has `min-height: var(--space-24)` and uses `heading-6` below tablet and `heading-5` from tablet; without a logo the name always shows and the search and its Divider (`ds-header-search-divider`) are hidden below tablet; with a logo nothing changes.
+- New semantic text style `typography.heading-6` in `tokens/semantic.json` (generates `--typography-heading-6-*` and `.ds-text-heading-6`); `npm run tokens` passes (14 text styles, 73/73 contrast pairs). `token-naming` skill table, `page-header` skill (site name: `heading-5`, `heading-6` below tablet without a logo) and `CLAUDE.md` (14 text styles) updated.
+- `spec.md` and `guidelines.md` updated for `heading-6` and the 24px minimum height of the brand link (approved again with the code).
+- Examples: names alone by default and a new "With a logo" example; Playground: new `logo` control.
+- Site (`docs/src/AppShell.tsx`): the Header brand has no logo, the avatar image is no longer imported. `project/site-redesign` edits the same lines (transparent pixel): at its merge, keep this version.
+- Measured in the browser: 320px fits (brand 24px high, 158px wide), 375px fits, 800px `heading-5` with the search shown. `npm run typecheck` and `npm run build` pass.
+- Accessibility check: 12 pass, 3 not applicable, 1 failure accepted as an exception. Token audit: 38 values, 0 fail. Compliance audit: see `audits/2026-12-07-B196-3.md`.
+- `meta.json`: version 1.1 and its changelog entry; ticket B196 `done`.
+
+**Files**
+- `components/Header/Header.tsx`, `components/Header/Header.css`, `components/Header/examples.tsx`, `components/Header/playground.tsx`, `components/Header/spec.md`, `components/Header/guidelines.md`, `components/Header/meta.json`, `tokens/semantic.json`, `docs/src/AppShell.tsx`, `.claude/skills/token-naming/SKILL.md`, `.claude/skills/page-header/SKILL.md`, `CLAUDE.md`, `backlog/backlog.json`, `audits/2026-12-07-B196-3.md`, `audits/2026-12-07-B196-3-accessibility.md`, `audits/2026-12-07-B196-3-tokens.md`, `STEPS.md`
+
+---
+
 ## Step B195-1 — Site redesign: light landing page, text logo, Portfolio space
 
 **Date:** 2026-12-07
@@ -7093,3 +7297,18 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `tokens/semantic.json`, `docs/src/docs.css`, `CLAUDE.md`, `audits/2026-12-07-B195-2.md`, `STEPS.md`
+
+---
+
+## Step B195-3 — Site redesign: develop merged, Header logo workaround removed, project done
+
+**Date:** 2026-12-07
+
+**What was done**
+- `develop` merged into `project/site-redesign`: it brings the Header 1.1 with an optional logo (B196), the SideNavigation 1.2 with a pill indicator (B197) and the Menu and MenuItem components. Conflicts in `STEPS.md` (all entries kept) and `backlog/backlog.json` (the B195 ticket added next to `develop`'s tickets) resolved.
+- The site no longer passes a transparent pixel as the Header logo and the two overrides of `docs.css` are removed: the brand is the site name only.
+- B195 set to `done`, at the request of the Design System Lead who asked to merge the project into `develop`.
+- `ds-compliance-audit`: 85 compliant, 20 non-compliant, 24 not in the design system; finding #88 fixed (`audits/2026-12-07-B195-3.md`).
+
+**Files**
+- `docs/src/AppShell.tsx`, `docs/src/docs.css`, `backlog/backlog.json`, `audits/2026-12-07-B195-3.md`, `STEPS.md`

@@ -13,7 +13,7 @@ Output: `components/<Name>/<Name>.tsx`, `<Name>.css`, `examples.tsx`, `playgroun
 - **The approved spec is the source of truth**: `spec.md` + `design/tokens.json` (and `guidelines.md` for behavior). Code exactly what was approved.
   - If coding reveals a gap (missing state, impossible combination, edge case): **stop**, propose the change to the Design System Lead, update and re-approve the spec / guidelines first (`never-invent`).
 - **Semantic tokens only** (`token-naming`): every visual value is `var(--…)` of a semantic token. **Never** a raw value (no `#795b55`, no `13px`) and **never** a primitive token.
-  - The only literals allowed are structural: `0`, `100%`, `auto`, `none`, `inherit`, `currentColor`. Border widths always use `--border-width-*`.
+  - The only literals allowed are structural: `0`, `100%`, `100vw` (a window length, for example in `calc(100vw - var(--space-16))`; decided by the Design System Lead, B167), `auto`, `none`, `inherit`, `currentColor`. Border widths always use `--border-width-*`.
 - `design/Preview.tsx` is a mock-up: **do not import it** in the component. The component is written from scratch.
 - English only (code, comments, prop names).
 

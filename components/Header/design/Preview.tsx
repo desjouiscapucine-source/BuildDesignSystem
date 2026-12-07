@@ -1,5 +1,5 @@
 // Header design preview (stage 1) — NOT the final component code.
-// Parts: brand (the site logo + name) | search (TextInput type search) + the site's time-spent clock | actions (workspace button that will open a Menu of widgets, log in / log out toggle).
+// Parts: brand (the name, with an optional logo; variant `with-logo` shows it) | search (TextInput type search) + the site's time-spent clock | actions (workspace button that will open a Menu of widgets, log in / log out toggle).
 // Dividers between the parts are the coded Divider. Height: --size-header. The spaces links are not in the header.
 // The clock is site content passed to the Header: it keeps the look of the site (docs.css, .shell-work-time).
 import type { PreviewProps } from "../../../docs/src/types";
@@ -8,7 +8,7 @@ import { Divider } from "../../Divider/Divider";
 import { IconButton } from "../../IconButton/IconButton";
 import { TextInput } from "../../TextInput/TextInput";
 
-export function Preview({ text, state }: PreviewProps) {
+export function Preview({ text, state, variant }: PreviewProps) {
   return (
     <header
       style={{
@@ -42,7 +42,7 @@ export function Preview({ text, state }: PreviewProps) {
           whiteSpace: "nowrap",
         }}
       >
-        <img src={logo} alt="" style={{ width: "var(--size-logo)", height: "var(--size-logo)" }} />
+        {variant === "with-logo" && <img src={logo} alt="" style={{ width: "var(--size-logo)", height: "var(--size-logo)" }} />}
         {text}
       </a>
       <Divider orientation="vertical" style={{ height: "var(--space-32)", alignSelf: "center" }} />

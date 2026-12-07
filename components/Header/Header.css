@@ -9,7 +9,7 @@
   gap: var(--space-8);
   height: var(--size-header);
   padding: 0 var(--space-16);
-  background: var(--color-background-brand-subtle);
+  background: var(--color-background-page);
   border-bottom: var(--border-width-1) solid var(--color-border-default);
 }
 
@@ -21,21 +21,27 @@
   align-items: center;
   gap: var(--space-8);
   flex-shrink: 0;
+  min-height: var(--space-24);
   color: var(--color-text-primary);
   text-decoration: none;
   white-space: nowrap;
-  font-family: var(--typography-heading-5-family);
-  font-size: var(--typography-heading-5-size);
-  line-height: var(--typography-heading-5-line-height);
-  font-weight: var(--typography-heading-5-weight);
+  /* heading-6 below tablet, so the name fits next to the burger and the actions on a 320px screen. */
+  font-family: var(--typography-heading-6-family);
+  font-size: var(--typography-heading-6-size);
+  line-height: var(--typography-heading-6-line-height);
+  font-weight: var(--typography-heading-6-weight);
 }
 .ds-header-brand:focus-visible {
   outline: var(--border-width-2) solid var(--color-border-focus);
   outline-offset: var(--border-width-2);
 }
 .ds-header-logo { width: var(--size-logo); height: var(--size-logo); }
-/* The name is hidden below tablet; the logo stays. */
+/* With a logo, the name is hidden below tablet and the logo stays. Without a logo, the name always shows. */
 .ds-header-brand-name { display: none; }
+.ds-header--no-logo .ds-header-brand-name { display: inline; }
+/* Without a logo, the search and its Divider are hidden below tablet. */
+.ds-header--no-logo .ds-header-search,
+.ds-header--no-logo .ds-divider.ds-header-search-divider { display: none; }
 
 .ds-divider.ds-header-divider {
   height: var(--space-32);
@@ -54,7 +60,15 @@
 
 /* Tablet: --breakpoint-tablet (768px) */
 @media (min-width: 768px) {
+  .ds-header-brand {
+    font-family: var(--typography-heading-5-family);
+    font-size: var(--typography-heading-5-size);
+    line-height: var(--typography-heading-5-line-height);
+    font-weight: var(--typography-heading-5-weight);
+  }
   .ds-header-brand-name { display: inline; }
+  .ds-header--no-logo .ds-header-search { display: block; }
+  .ds-header--no-logo .ds-divider.ds-header-search-divider { display: block; }
 }
 
 /* Desktop: --breakpoint-desktop (1024px) */

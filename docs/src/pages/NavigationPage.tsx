@@ -46,7 +46,6 @@ const structure: NavNode = {
             { label: "How to use skills", level: 3 },
             { label: "Agents", level: 3 },
             { label: "Git workflow", level: 3 },
-            { label: "Branches", level: 3 },
             { label: "Changelog", level: 3 },
             { label: "Navigation structure", level: 3, note: "this page" },
             { label: "Release planning", level: 3 },

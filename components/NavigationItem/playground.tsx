@@ -1,5 +1,5 @@
 // Playground tab of the documentation site: the navigation item live, with a control per prop.
-// The item sits on the brand background, as in the side navigation.
+// The item sits on the white page background, as in the side navigation.
 import { definePlayground, jsx } from "../../docs/src/playground";
 import { NavigationItem } from "./NavigationItem";
 
@@ -12,7 +12,7 @@ export const playground = definePlayground({
     disabled: { type: "boolean", default: false, description: "The page is not available (to avoid: prefer hiding the item)." },
   },
   render: ({ children, icon, href, selected, disabled }) => (
-    <div style={{ background: "var(--color-background-brand)", padding: "var(--space-8)", borderRadius: "var(--radius-8)", width: "240px" }}>
+    <div style={{ background: "var(--color-background-page)", border: "var(--border-width-1) solid var(--color-border-subtle)", padding: "var(--space-8)", borderRadius: "var(--radius-8)", width: "240px" }}>
       {disabled ? (
         <NavigationItem icon={icon} href={href} disabled>
           {children}

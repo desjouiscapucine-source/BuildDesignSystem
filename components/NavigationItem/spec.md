@@ -10,7 +10,7 @@ A link in a navigation, with an icon and a label. It always leads to a page (`<a
 
 A **parent** item groups child items: it does not lead to a page, it only opens and closes its children, with an arrow on the right (B098).
 
-It sits on the **brand background** of the side navigation.
+It sits on the **white background** of the side navigation (`background.page`). Its selected state is a **pill** with a light brand tint (B197).
 
 ## Types
 | Type | Purpose |
@@ -73,59 +73,60 @@ One size only.
 - Gap between icon, label and arrow: `--space-8`.
 - Arrow (parent): `--icon-size-20`, same as the icon.
 - Children: indented by `--space-16` from the left edge of their parent — `--space-16` more at each level (level 1: 16px, level 2: 32px…).
-- Corner radius: `--radius-8`.
+- Corner radius: `--radius-pill` — a pill (fully rounded ends) at any height; an item that wraps on several lines stays a pill.
 - Interactive target: full width × ≈ 37px, above the 24×24px minimum (WCAG 2.5.8).
 
 ## States
 - Interaction (state layers, in the content color): **Default · Hover** (`--state-layer-hover`) **· Focus** (`--state-layer-focus` + outline) **· Pressed** (`--state-layer-pressed`)
-- **Selected** — the item of the page currently displayed: cream background, brown label in semibold.
-- **Disabled** — the whole item at `--opacity-disabled` (0.38), no state layer.
+- **Selected** — the item of the page currently displayed: a **pill** with a light brand background (`--color-background-selected`), dark brown label and icon, label in semibold.
+- **Disabled** — disabled text and icon colors (`--color-text-disabled`, `--color-icon-disabled`), no state layer, no pill. (On a white background the disabled color roles are used, not `--opacity-disabled`: B197.)
 - **Closed / Open** (parent) — closed: arrow down (`expand_more`), children hidden. Open: arrow up (`expand_less`, the same icon turned by 180°), children shown below.
   - Default: **closed**, except when the page displayed is one of its children → **open**.
   - Animation: the arrow turns in `--duration-200` `--easing-ease-in-out`; the children appear at once, no animation.
-- **Child selected** (parent, closed) — when the page displayed is one of its hidden children, the parent takes the **selected look** (cream background, brown semibold label), so the current place stays visible. Open, the parent keeps its default look: the selected child shows it.
+- **Child selected** (parent, closed) — when the page displayed is one of its hidden children, the parent takes the **selected look** (the pill, dark brown semibold label), so the current place stays visible. Open, the parent keeps its default look: the selected child shows it.
 
-Focus outline: `--border-width-2` solid `--color-border-focus-inverse` (white on the brand background).
+Focus outline: `--border-width-2` solid `--color-border-focus` (brand color on the white background), following the pill shape.
 
 ## Design tokens
 | Part | Property | Variant / state | Token |
 | ---- | -------- | --------------- | ----- |
-| Context | Background the item sits on | all | `--color-background-brand` |
+| Context | Background the item sits on | all | `--color-background-page` |
 | Container | Background | default | none (transparent) |
-| Container | Background | selected | `--color-background-brand-subtle` |
+| Container | Background | selected | `--color-background-selected` |
 | Container | Padding | all | `--space-8` |
 | Container | Gap | all | `--space-8` |
-| Container | Radius | all | `--radius-8` |
-| Container | Focus outline | focus | `--border-width-2` · `--color-border-focus-inverse` |
+| Container | Radius | all | `--radius-pill` |
+| Container | Focus outline | focus | `--border-width-2` · `--color-border-focus` |
 | Container | State layer | hover / focus / pressed | `--state-layer-hover` / `--state-layer-focus` / `--state-layer-pressed` |
-| Container | Opacity | disabled | `--opacity-disabled` |
 | Label | Text style | default | `body` |
 | Label | Text style | selected | `label` |
-| Label | Color | default | `--color-text-inverse` |
-| Label | Color | selected | `--color-text-brand` |
+| Label | Color | default | `--color-text-secondary` |
+| Label | Color | selected | `--color-text-on-selected` |
+| Label | Color | disabled | `--color-text-disabled` |
 | Icon | Size | all | `--icon-size-20` |
-| Icon | Color | default | `--color-icon-inverse` |
-| Icon | Color | selected | `--color-icon-brand` |
+| Icon | Color | default | `--color-icon-secondary` |
+| Icon | Color | selected | `--color-icon-on-selected` |
+| Icon | Color | disabled | `--color-icon-disabled` |
 | Arrow | Size | parent | `--icon-size-20` |
-| Arrow | Color | parent | same as the icon (`--color-icon-inverse`, or `--color-icon-brand` with the selected look) |
+| Arrow | Color | parent | same as the icon (`--color-icon-secondary`, or `--color-icon-on-selected` with the selected look) |
 | Arrow | Rotation | open | `--duration-200` · `--easing-ease-in-out` |
 | Children | Left indent | child | `--space-16` per level |
 
 ### Contrast (WCAG 2.2 AA)
 | State | Label | Icon | Focus outline |
 | ----- | ----- | ---- | ------------- |
-| Default (white on brand) | 6.10:1 ✓ | 6.10:1 ✓ | 6.10:1 ✓ |
-| Selected (brand on cream) | 5.35:1 ✓ | 5.35:1 ✓ | — |
+| Default (gray on white) | 5.49:1 ✓ | 5.49:1 ✓ | 6.10:1 ✓ |
+| Selected (dark brown on light brand tint) | 12.44:1 ✓ | 12.44:1 ✓ | 5.56:1 ✓ |
 | Disabled | exempt | exempt | — |
 
 **With the state layer applied:**
 
 | State | Hover | Focus | Pressed |
 | ----- | ----- | ----- | ------- |
-| Default | 5.07:1 ✓ | 4.64:1 ✓ | 3.58:1 — accepted |
-| Selected | 4.82:1 ✓ | 4.57:1 ✓ | 3.87:1 — accepted |
+| Default | 4.95:1 ✓ | 4.69:1 ✓ | 3.97:1 — accepted |
+| Selected | 10.77:1 ✓ | 9.98:1 ✓ | 7.85:1 ✓ |
 
-Decision of the Design System Lead: as for the Button, the **pressed** state is momentary, so its lower contrast is **accepted**.
+Decision of the Design System Lead (on the first version): as for the Button, the **pressed** state is momentary, so its lower contrast is **accepted**.
 
 ## Open questions
 - **Counter**: a counter will be added with the future **Badge** component (spec update to approve then).

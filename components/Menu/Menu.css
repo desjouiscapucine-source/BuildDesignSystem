@@ -1,0 +1,54 @@
+/* Menu — semantic design tokens only. See spec.md.
+   Classes: .ds-menu · parts .ds-menu-trigger, -panel, -title, -grid · modifiers .ds-menu-panel--<align> */
+.ds-menu {
+  position: relative;
+  display: inline-block;
+}
+
+.ds-menu-trigger {
+  display: inline-flex;
+}
+
+/* Panel: floats under the trigger, in front of the page, no scroll */
+.ds-menu-panel {
+  position: absolute;
+  top: 100%;
+  z-index: var(--z-index-dropdown);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: var(--size-menu);
+  max-width: calc(100vw - var(--space-16));
+  margin-top: var(--space-4);
+  padding: var(--space-8);
+  border-radius: var(--radius-8);
+  background: var(--color-background-surface);
+  box-shadow: var(--shadow-dropdown);
+}
+.ds-menu-panel--right { right: 0; }
+.ds-menu-panel--left { left: 0; }
+
+/* Below tablet: the panel slides along its trigger to stay inside the screen (--ds-menu-shift, set by Menu.tsx) */
+.ds-menu-panel { transform: translateX(var(--ds-menu-shift, 0)); }
+
+/* Title: label text style, one line cut with an ellipsis, aligned with the tiles */
+.ds-menu-title {
+  margin: 0;
+  padding: 0 var(--space-8);
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-family: var(--typography-label-family);
+  font-size: var(--typography-label-size);
+  font-weight: var(--typography-label-weight);
+  line-height: var(--typography-label-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Grid: 3 columns */
+.ds-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}

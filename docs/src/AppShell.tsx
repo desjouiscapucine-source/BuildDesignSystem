@@ -15,10 +15,6 @@ import { useAuth } from "./auth";
 import { allPages, pathTo, spaces, type NavNode } from "./structure";
 import saved from "./work-time.json";
 
-// The site has no logo image (B195): the brand is its name only. The Header still asks for a logo, so a transparent
-// pixel is passed and hidden in docs.css, until the Header logo becomes optional.
-const logo = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
-
 interface AppShellProps {
   current: string; // current page in the navigation, e.g. "#/backlog"
   route?: string; // displayed route when it is not in the navigation (a ticket, "#/backlog/B083"): its parent is `current`
@@ -90,7 +86,7 @@ function navItems(nodes: NavNode[], current: string): ReactElement<NavigationIte
   });
 }
 
-// Layout of the documentation site: Header component (logo → landing page, search, clock, workspace, log in) + side navigation of the current space + content.
+// Layout of the documentation site: Header component (brand name → landing page, search, clock, workspace, log in) + side navigation of the current space + content.
 // Breadcrumb (Breadcrumb guidelines): pages from Level 2 to Level 4, from Level 0 (the landing page) down to the parent.
 // Level 1 pages have none: Portfolio is its own only page (same label as its space).
 function breadcrumbLevels(path: NavNode[], inNavigation: boolean): BreadcrumbLevel[] {
@@ -121,9 +117,9 @@ export function AppShell({ current, route = current, children }: AppShellProps) 
       <a className="shell-skip" href="#main">
         Skip to content
       </a>
-      {/* Level 0: the logo goes back to the landing page from every level. The spaces are chosen there, or in the "Spaces" item of the side navigation. */}
+      {/* Level 0: the brand goes back to the landing page from every level. The spaces are chosen there, or in the "Spaces" item of the side navigation. */}
       <Header
-        brand={{ logo, name: "BuildDesignSystem", href: "/" }}
+        brand={{ name: "BuildDesignSystem", href: "/" }}
         menuOpen={navOpen}
         onMenuClick={() => setNavOpen(!navOpen)}
         menuControls="shell-nav"

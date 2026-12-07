@@ -61,9 +61,9 @@ Pattern: **`color.<property>.<role>`** → `--color-<property>-<role>` (structur
 
 | Property | Roles |
 | -------- | ----- |
-| `text` | `primary`, `secondary`, `disabled`, `inverse`, `link`, `link-hover`, `link-pressed`, `link-visited`, `brand`, `success`, `warning`, `error`, `info` |
+| `text` | `primary`, `secondary`, `disabled`, `inverse`, `link`, `link-hover`, `link-pressed`, `link-visited`, `brand`, `on-selected`, `success`, `warning`, `error`, `info` |
 | `icon` | Same roles as `text`, except `link-hover`, `link-pressed` and `link-visited` |
-| `background` | `page`, `surface`, `subtle`, `inverse`, `disabled`, `overlay`, `brand`, `brand-subtle`, `success-subtle`, `warning-subtle`, `error-subtle`, `info-subtle`, `success`, `warning`, `error`, `info` |
+| `background` | `page`, `surface`, `subtle`, `inverse`, `disabled`, `overlay`, `brand`, `brand-subtle`, `success-subtle`, `warning-subtle`, `error-subtle`, `info-subtle`, `success`, `warning`, `error`, `info`, `selected` |
 | `border` | `default`, `subtle`, `strong`, `focus`, `focus-inverse`, `success`, `warning`, `error`, `info` |
 
 **States:** there are **no per-role state tokens** (no `.hover`): interactive states use **state layers** (see below).
@@ -139,6 +139,7 @@ Each style also generates a CSS class: **`.ds-text-<style>`**.
 | `heading-3` | heading | 28 | semibold | heading |
 | `heading-4` | heading | 24 | semibold | heading |
 | `heading-5` | heading | 20 | semibold | heading |
+| `heading-6` | heading | 16 | semibold | heading |
 | `lead` | body | 18 | regular | body |
 | `body-lg` | body | 16 | regular | body |
 | `body` | body | 14 | regular | body |
@@ -158,6 +159,7 @@ Semantic tier: **`space.<px>`** → `--space-<px>`, named by the value in pixels
 Semantic tier: **`radius.<px>`** → `--radius-<px>`, named by the value in pixels. Values in **px**.
 
 - On the grid: `radius.0`, `radius.4`, `radius.8`, `radius.16`
+- **`radius.pill`** = `999px` — fully rounded ends on a rectangle, whatever its height (selected item of the side navigation; decided by the Design System Lead, B197).
 - **`radius.full`** = `50%` — a circle on a square element (avatars, round icon buttons). On a rectangle it gives an ellipse, not a pill.
 
 ## Border width tokens
@@ -213,6 +215,7 @@ Semantic tier: **`size.<usage>`** → `--size-<usage>`, named by usage. Values i
 | `size.dialog-small` | 400px | Maximum width of a small Dialog |
 | `size.dialog-medium` | 560px | Maximum width of a medium Dialog (default) |
 | `size.dialog-large` | 800px | Maximum width of a large Dialog |
+| `size.menu` | 336px | Width of the Menu panel (3 tiles of 104px, 2 gaps of 4px, 2 paddings of 8px) — decided by the Design System Lead, B167 |
 | `size.panel` | 400px | Default width of the Panel of the UX playground |
 | `size.panel-min` | 280px | Minimum width of the Panel when it is resized |
 | `size.panel-max` | 480px | Maximum width of the Panel when it is resized |
