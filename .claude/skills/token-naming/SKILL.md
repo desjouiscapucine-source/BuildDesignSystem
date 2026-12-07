@@ -214,6 +214,7 @@ Semantic tier: **`size.<usage>`** → `--size-<usage>`, named by usage. Values i
 | `size.dialog-small` | 400px | Maximum width of a small Dialog |
 | `size.dialog-medium` | 560px | Maximum width of a medium Dialog (default) |
 | `size.dialog-large` | 800px | Maximum width of a large Dialog |
+| `size.menu` | 336px | Width of the Menu panel (3 tiles of 104px, 2 gaps of 4px, 2 paddings of 8px) — decided by the Design System Lead, B167 |
 | `size.panel` | 400px | Default width of the Panel of the UX playground |
 | `size.panel-min` | 280px | Minimum width of the Panel when it is resized |
 | `size.panel-max` | 480px | Maximum width of the Panel when it is resized |
