@@ -3,8 +3,13 @@
   "description": "The top bar of a page: brand, search and actions available on every page.",
   "level": "organism",
   "status": "complete",
-  "version": "1.0",
+  "version": "1.1",
   "changelog": [
+    {
+      "version": "1.1",
+      "date": "2026-12-07",
+      "changes": "The logo is optional (the name alone is the brand, always visible; below tablet it uses the new text style heading-6 and the search is hidden), and the bar has a white background (background.page)."
+    },
     {
       "version": "1.0",
       "date": "2026-11-23",

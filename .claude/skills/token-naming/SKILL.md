@@ -139,6 +139,7 @@ Each style also generates a CSS class: **`.ds-text-<style>`**.
 | `heading-3` | heading | 28 | semibold | heading |
 | `heading-4` | heading | 24 | semibold | heading |
 | `heading-5` | heading | 20 | semibold | heading |
+| `heading-6` | heading | 16 | semibold | heading |
 | `lead` | body | 18 | regular | body |
 | `body-lg` | body | 16 | regular | body |
 | `body` | body | 14 | regular | body |

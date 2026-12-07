@@ -7223,3 +7223,27 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `components/Header/guidelines.md`, `backlog/backlog.json`, `audits/2026-12-07-B196-2.md`, `audits/2026-12-07-B196-2-accessibility.md`, `STEPS.md`
+
+---
+
+## Step B196-3 — Header: optional logo and modern look, code approved (version 1.1)
+
+**Date:** 2026-12-07
+
+**Decisions (made by the Design System Lead)**
+- Width at 320px without a logo: the bar overflowed by 34px with `heading-5`. Decision: a smaller name below tablet, option A, and **create the text style `heading-6`** (Poppins semibold, `font-size.16`, line height `heading`; the 16px value was proposed by Claude and accepted).
+- Accessibility exception (WCAG 1.4.12, text spacing): without a logo at 320px, with the text spacing of the criterion, the name grows from 158px to 190px and the actions overflow by 27px. Accepted as it is (option A of three); it only concerns a reader who forces the text spacing, and from 360px the bar fits.
+
+**What was done**
+- `Header.tsx`: `brand.logo` is optional; without it the Header gets `ds-header--no-logo` and the logo image is not rendered.
+- `Header.css`: background `--color-background-page`; the brand link has `min-height: var(--space-24)` and uses `heading-6` below tablet and `heading-5` from tablet; without a logo the name always shows and the search and its Divider (`ds-header-search-divider`) are hidden below tablet; with a logo nothing changes.
+- New semantic text style `typography.heading-6` in `tokens/semantic.json` (generates `--typography-heading-6-*` and `.ds-text-heading-6`); `npm run tokens` passes (14 text styles, 73/73 contrast pairs). `token-naming` skill table, `page-header` skill (site name: `heading-5`, `heading-6` below tablet without a logo) and `CLAUDE.md` (14 text styles) updated.
+- `spec.md` and `guidelines.md` updated for `heading-6` and the 24px minimum height of the brand link (approved again with the code).
+- Examples: names alone by default and a new "With a logo" example; Playground: new `logo` control.
+- Site (`docs/src/AppShell.tsx`): the Header brand has no logo, the avatar image is no longer imported. `project/site-redesign` edits the same lines (transparent pixel): at its merge, keep this version.
+- Measured in the browser: 320px fits (brand 24px high, 158px wide), 375px fits, 800px `heading-5` with the search shown. `npm run typecheck` and `npm run build` pass.
+- Accessibility check: 12 pass, 3 not applicable, 1 failure accepted as an exception. Token audit: 38 values, 0 fail. Compliance audit: see `audits/2026-12-07-B196-3.md`.
+- `meta.json`: version 1.1 and its changelog entry; ticket B196 `done`.
+
+**Files**
+- `components/Header/Header.tsx`, `components/Header/Header.css`, `components/Header/examples.tsx`, `components/Header/playground.tsx`, `components/Header/spec.md`, `components/Header/guidelines.md`, `components/Header/meta.json`, `tokens/semantic.json`, `docs/src/AppShell.tsx`, `.claude/skills/token-naming/SKILL.md`, `.claude/skills/page-header/SKILL.md`, `CLAUDE.md`, `backlog/backlog.json`, `audits/2026-12-07-B196-3.md`, `audits/2026-12-07-B196-3-accessibility.md`, `audits/2026-12-07-B196-3-tokens.md`, `STEPS.md`

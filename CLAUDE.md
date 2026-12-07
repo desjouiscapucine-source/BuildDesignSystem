@@ -161,7 +161,7 @@ Approved by the Design System Lead on 2026-10-16.
   - Feedback palettes `success`, `warning` (orange), `error`, `info` (option B, 50 → 950).
   - `neutral.0` = white (#ffffff). The interface uses the `neutral` palette (pure gray).
   - **Semantic colors** (`tokens/semantic.json`): 48 roles across `text`, `icon`, `background`, `border` — see the `token-naming` skill. Interactive states use **state layers** (`state-layer.hover` 0.08, `.focus` 0.12, `.pressed` 0.24, in the content color) instead of per-role hover tokens; one exception, Link: `text.link-hover` (primary-700), `text.link-pressed` and `text.link-visited` (primary-800). `border.focus-inverse` (white) is the focus ring on brand or dark backgrounds. `background.overlay` = neutral-950 at 40% (dimmed background behind a panel).
-  - **Typography** (`tokens/semantic.json`): font families `heading` (Poppins) and `body` (Open Sans), weights regular / semibold / bold, 11 font sizes in rem (base 14px), line heights `heading` 1.2 and `body` 1.5, and 13 text styles with CSS classes `.ds-text-<style>` — see the `token-naming` skill.
+  - **Typography** (`tokens/semantic.json`): font families `heading` (Poppins) and `body` (Open Sans), weights regular / semibold / bold, 11 font sizes in rem (base 14px), line heights `heading` 1.2 and `body` 1.5, and 14 text styles with CSS classes `.ds-text-<style>` — see the `token-naming` skill.
   - **Spacing** (`tokens/semantic.json`): 8px grid in px, `space.0` → `space.64`, plus `space.4`.
   - **Radius** (`tokens/semantic.json`): `radius.0`, `.4`, `.8`, `.16` in px, and `radius.full` = 50%.
   - **Border width** (`tokens/semantic.json`): `border-width.0`, `.1`, `.2`, `.4` in px.

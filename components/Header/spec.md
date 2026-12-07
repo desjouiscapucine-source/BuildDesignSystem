@@ -64,7 +64,7 @@ One size.
 ## Responsive
 - Below desktop (1024px, `--breakpoint-desktop`): the burger appears at the left, the information is hidden with its Divider, the search takes the remaining width, the padding and the gap are smaller (table above).
 - Below tablet (768px, `--breakpoint-tablet`), **with a logo**: the brand name is hidden, the logo stays, and the search keeps showing (unchanged from version 1.0).
-- Below tablet (768px, `--breakpoint-tablet`), **without a logo**: the brand name stays on every screen size (it is the whole brand) and the search is hidden, with the Divider that comes before it, so the burger, the name and the actions fit on a phone (375px).
+- Below tablet (768px, `--breakpoint-tablet`), **without a logo**: the brand name stays on every screen size (it is the whole brand) and the search is hidden, with the Divider that comes before it, so the burger, the name and the actions fit on a phone (down to 320px). The name then uses the text style `heading-6` (16px) instead of `heading-5` (20px).
 - A Divider disappears with the part it separates; the Divider before the actions stays.
 
 ## Position
@@ -100,7 +100,9 @@ The brand is a link of the Header (the logo and the name, without underline; the
 | Header | Gap between the parts | below desktop | `--space-8` |
 | Header | Stacking order | all | `--z-index-sticky` |
 | Brand | Text color | all | `--color-text-primary` |
-| Brand | Text style | all | `heading-5` (`--typography-heading-5-*`) |
+| Brand | Text style | tablet and above (below tablet with a logo, the name is hidden) | `heading-5` (`--typography-heading-5-*`) |
+| Brand | Text style | below tablet, without a logo | `heading-6` (`--typography-heading-6-*`) |
+| Brand | Link minimum height | all | `--space-24` |
 | Brand | Focus outline width | focus | `--border-width-2` |
 | Brand | Focus outline color | focus | `--color-border-focus` |
 | Logo (when present) | Size | all | `--size-logo` |
@@ -109,6 +111,6 @@ The brand is a link of the Header (the logo and the name, without underline; the
 
 ## Open questions
 - **Search on a phone, without a logo**: the search is hidden below tablet and the Header offers no other way to search there. Accepted for now (decided 2026-12-07); how to reach the search on a phone is decided later, e.g. with the SideNavigation (B197) or the Menu (B167).
-- **Width at 320px, without a logo**: the burger, the name, two icon buttons and the margins add up to about 340px. To be checked in the browser at the code stage; a decision is asked if the bar overflows.
+- **Width at 320px, without a logo**: measured at the code stage, the bar overflowed by 34px with `heading-5`; the Design System Lead chose a smaller name below tablet, the new text style `heading-6` (16px, same family, weight and line height as `heading-5`), 2026-12-07.
 - The Menu (B167) is not in the design system yet: the Workspace button does not open anything until it exists.
 - The chatbot (B105): where it opens is decided with the Chatbot component.

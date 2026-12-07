@@ -367,6 +367,21 @@
         "$value": "{line-height.heading}"
       }
     },
+    "heading-6": {
+      "$description": "Smallest title (the site name in the Header below tablet, B196)",
+      "family": {
+        "$value": "{font-family.heading}"
+      },
+      "size": {
+        "$value": "{font-size.16}"
+      },
+      "weight": {
+        "$value": "{font-weight.semibold}"
+      },
+      "line-height": {
+        "$value": "{line-height.heading}"
+      }
+    },
     "lead": {
       "$description": "Intro paragraph",
       "family": {
