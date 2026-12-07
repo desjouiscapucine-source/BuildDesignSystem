@@ -350,6 +350,21 @@
       "foreground": "color.icon.brand",
       "background": "color.background.subtle",
       "min": 3
+    },
+    {
+      "foreground": "color.text.on-selected",
+      "background": "color.background.selected",
+      "min": 4.5
+    },
+    {
+      "foreground": "color.icon.on-selected",
+      "background": "color.background.selected",
+      "min": 3
+    },
+    {
+      "foreground": "color.border.focus",
+      "background": "color.background.selected",
+      "min": 3
     }
   ]
 }

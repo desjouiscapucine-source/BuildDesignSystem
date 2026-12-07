@@ -7100,6 +7100,61 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 ---
 
+## Step B196-1 — Header: optional logo and modern look, design approved
+
+**Date:** 2026-12-07
+
+**Decisions (made by the Design System Lead)**
+- Look of the bar: **A**, white (`--color-background-page`, same as the page) with a thin bottom line (`--color-border-default`); no new token. Looks B (light gray, no line) and C (yellow, today) were shown and not chosen.
+- Shapes of the search field and the buttons: unchanged, radius 8 (`radius.16` and a pill shape were shown; a pill would need a new `radius.pill` token and a change to TextInput and IconButton, not decided here).
+- The logo is optional (`brand: { logo?, name, href }`): the brand is the name alone, or the logo before the name.
+- Without a logo: the name stays visible on every screen size and the search is hidden below tablet (768px). With a logo: unchanged (name hidden below tablet, search visible).
+- The search hidden on a phone has no other way in for now: accepted, to be decided later (SideNavigation B197 or Menu B167).
+- Actions: icon buttons only (the text "Log in" button of the landing page mockup is not used).
+
+**What was done**
+- `components/Header/spec.md`: anatomy, variants (logo or not), content, props, sizes, responsive rules with and without a logo, states, accessibility and the Design tokens table (background `--color-background-page`); Open questions updated (search on a phone, width at 320px to check at the code stage).
+- Design preview: background token changed to `color.background.page`; variants `without-logo` and `with-logo` (same tokens).
+- Accessibility check: 5 pass, 0 fail. Token audit: 41 values, 0 fail. Compliance audit: `docs/` untouched, counts carried over (85 / 20 / 24), nothing new.
+- `meta.json` stays `complete` 1.0 until the code of B196 is approved (as for B098); the ticket `stage` is set to `guidelines`. Version 1.1 and its changelog entry are written with the code stage.
+- Reminder for the code stage: the site stops passing a transparent pixel and removes its CSS override of the Header logo (`docs/src/AppShell.tsx`, `docs/src/docs.css`).
+
+**Files**
+- `components/Header/spec.md`, `components/Header/design/Preview.tsx`, `components/Header/design/tokens.json`, `backlog/backlog.json`, `audits/2026-12-07-B196-1.md`, `audits/2026-12-07-B196-1-tokens.md`, `audits/2026-12-07-B196-1-accessibility.md`, `STEPS.md`
+
+---
+
+## Step B197-1 — SideNavigation: design stage (pill indicator)
+
+**Date:** 2026-12-07
+
+**What was done**
+- Design stage of ticket B197 (SideNavigation and NavigationItem, both complete at version 1.1), from the Material-inspired direction of the site redesign (B195). Decisions made by the Design System Lead in the chat, after visual options: selected item as a pill with `primary-50` background and `primary-900` text and icon; new `radius.pill` (999px); white panel with no separation line; a closed parent with a selected child keeps the same pill; default items in `text.secondary` / `icon.secondary`; focus outline `border.focus`; disabled with the disabled color roles instead of `opacity.disabled`.
+- New semantic tokens, names approved by the Design System Lead: `color.background.selected` (primary-50), `color.text.on-selected` and `color.icon.on-selected` (primary-900), `radius.pill` (999px). Contrast pairs added: on-selected text and icon on `background.selected`, and `border.focus` on `background.selected`. `npm run tokens`: 73/73 pairs pass.
+- Specs and design previews of both components updated; the `token-naming` skill lists the new tokens. `meta.json` status and ticket stage set to `guidelines`; version and changelog entry come with the code stage.
+- Pressed state of the default item: 3.97:1 with the state layer, accepted as before (momentary state), as an exception already decided for the Button and NavigationItem 1.0.
+- `ds-accessibility-audit`: one failure (focus ring on the pill missing from the contrast pairs), fixed before the approval. `ds-token-audit`: 0 failure (`audits/2026-12-07-B197-1-tokens.md`).
+
+**Files**
+- `tokens/semantic.json`, `tokens/contrast-pairs.json`, `.claude/skills/token-naming/SKILL.md`, `components/SideNavigation/{spec.md,meta.json,design/}`, `components/NavigationItem/{spec.md,meta.json,design/}`, `backlog/backlog.json`, `audits/2026-12-07-B197-1-tokens.md`, `audits/2026-12-07-B197-1.md`, `STEPS.md`
+
+---
+
+## Step B197-2 — SideNavigation: guidelines stage (pill indicator)
+
+**Date:** 2026-12-07
+
+**What was done**
+- Guidelines stage of ticket B197 for SideNavigation and NavigationItem, approved by the Design System Lead in the chat. Decisions made by the Design System Lead: NavigationItem "when not to use" inverted (not on a dark or colored background; designed for a white or light background); two new do / don't pairs in SideNavigation (one pill on the page displayed / pills on several items; white or light background / dark or colored background), shown visually; the disabled sentence updated (disabled colors, no pill, no state layer).
+- Updated from the approved spec: white panel with no separation line, pill on the selected item, focus ring in `border.focus`.
+- `ds-accessibility-audit`: 5 gaps in the text, fixed before the approval (no keyboard trap and how to leave the open panel, focus never hidden, Tab order of the children of an open parent, announcement of a closed parent with a selected child, target size in SideNavigation). The Design System Lead had no preference on the keyboard exit below desktop and on the announcement of the parent: the current behavior is documented unchanged (burger button and Tab to leave, Escape without effect; closed parent announced like any closed parent, its selected look being visual only).
+- `meta.json` status and ticket stage set to `code`.
+
+**Files**
+- `components/SideNavigation/{guidelines.md,meta.json}`, `components/NavigationItem/{guidelines.md,meta.json}`, `backlog/backlog.json`, `audits/2026-12-07-B197-2.md`, `STEPS.md`
+
+---
+
 ## Step B167-1 — Menu: design approved
 
 **Date:** 2026-12-07

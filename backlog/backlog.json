@@ -2357,6 +2357,46 @@
           "decision": "validated"
         }
       ]
+    },
+    {
+      "id": "B196",
+      "title": "Header: optional logo and modern look",
+      "category": "Components",
+      "status": "in-progress",
+      "origin": "decided",
+      "priority": "high",
+      "release": "R11",
+      "description": "The Header component can be used without a logo image (the brand is then the site name in text) and takes the light, modern look chosen for the documentation site redesign.",
+      "why": "The site redesign (B195, 2026-12-07) drops the logo image: the Header still asks for one, so the site passes a transparent pixel hidden in docs.css. The Design System Lead also wants the Header to follow the Material-inspired direction validated on the landing page mockup.",
+      "scope": "Included: the logo becomes optional (the name alone, on every screen size); the look of the Header (background, colors, shape of its elements) is decided with the Design System Lead in the design stage, from the validated mockup; spec, guidelines, code, version and changelog updated; the site stops using the transparent pixel and its CSS override. Not included: new palettes; any token created without approval (each is its own decision).",
+      "doneWhen": [
+        "The Header works with or without a logo, and the spec and guidelines say so.",
+        "The look of the Header is approved by the Design System Lead at each stage.",
+        "The documentation site passes no transparent pixel and has no CSS override for the Header logo.",
+        "The accessibility and token audits pass, the version and changelog are updated.",
+        "npm run typecheck and npm run build pass."
+      ],
+      "stage": "guidelines"
+    },
+    {
+      "id": "B197",
+      "title": "SideNavigation: modern look with a pill indicator",
+      "category": "Components",
+      "status": "in-progress",
+      "origin": "decided",
+      "priority": "high",
+      "release": "R11",
+      "description": "The SideNavigation component takes the light, modern look chosen for the documentation site redesign, with a pill shape on the selected item.",
+      "why": "The site redesign (B195, 2026-12-07) follows the Material-inspired direction validated on the landing page mockup: a light side navigation whose selected item has a pill indicator, instead of the current brown panel.",
+      "scope": "Included: the look of the SideNavigation and of its NavigationItem (background, colors, selected item as a pill, states) decided with the Design System Lead in the design stage, from the validated mockup; a new radius token or semantic color only if the Design System Lead approves it; spec, guidelines, code, version and changelog updated. Not included: new palettes; any token created without approval (each is its own decision).",
+      "doneWhen": [
+        "The selected item of the SideNavigation is shown as a pill, as approved by the Design System Lead.",
+        "The look of the SideNavigation is approved at each stage (design, guidelines, code).",
+        "The accessibility and token audits pass, the version and changelog are updated.",
+        "The documentation site shows the new SideNavigation.",
+        "npm run typecheck and npm run build pass."
+      ],
+      "stage": "code"
     }
   ]
 }

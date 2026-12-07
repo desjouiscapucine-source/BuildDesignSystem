@@ -2,7 +2,7 @@
   "name": "NavigationItem",
   "description": "A link in a navigation, with an icon and a label.",
   "level": "molecule",
-  "status": "complete",
+  "status": "code",
   "version": "1.1",
   "changelog": [
     {

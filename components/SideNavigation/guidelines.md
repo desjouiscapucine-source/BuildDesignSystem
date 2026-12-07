@@ -11,6 +11,7 @@
 ## Usage best practices
 - **Placement**: always on the **left** of the screen, along the left edge, on the full height.
 - **One side navigation per page**.
+- **White background**, like the page, with no separation line: the navigation reads as part of the page.
 - **Only NavigationItems** inside: no buttons, no text.
 - **One selected item**: the item of the page displayed is always selected (see NavigationItem).
 - **Number of items**: no limit — the navigation scrolls when the items do not fit.
@@ -21,6 +22,8 @@
 | -- | ----- |
 | Select the item of the page displayed. | Leave the navigation without a selected item. |
 | Put only NavigationItems in the navigation. | Add buttons or text to the navigation. |
+| Show one pill, on the item of the page displayed. | Show a pill on several items. |
+| Place the navigation on a white or light background. | Place it on a dark or colored background: the gray items become unreadable. |
 
 ## Content guidelines
 - The labels follow the NavigationItem content rules (a noun, same as the page title, sentence case, 20 characters maximum).
@@ -34,11 +37,12 @@
 
 ## Accessibility
 - **Landmark:** a navigation region (`<nav>`) named "Main navigation" by default (`label`).
-- **Keyboard:** Tab moves from one item to the next, in the order of the list; disabled items are skipped.
-- **Focus:** white focus ring on each item (see NavigationItem).
+- **Keyboard:** Tab moves from one item to the next, in the order of the list; disabled items are skipped. Tab and Shift+Tab always leave the navigation: there is no keyboard trap. Below desktop, the open panel closes with the burger button or when a page is opened (Escape has no effect).
+- **Focus:** a visible focus ring in the brand color on each item (see NavigationItem). The focused item is never hidden: it scrolls into view when the navigation scrolls, and the open panel never covers it.
 - **Burger button** (below desktop): `aria-expanded` gives the state, `aria-controls` points to the navigation; its label says the action ("Open navigation" / "Close navigation").
 - **Screen reader:** the items are announced as a list of links; the selected item is announced as the current page.
 - **Contrast:** see NavigationItem.
+- **Touch target:** the items follow NavigationItem (full width × ≈ 37px); the burger button is an IconButton (see its spec).
 
 ## Related components
 - **NavigationItem** — the items of the navigation.
