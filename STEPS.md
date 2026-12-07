@@ -7060,3 +7060,24 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `releases/R10.md`, `audits/2026-12-06-R10.md`, `audits/2026-12-06-R10-tokens.md`, `docs/src/work-time.json`, `STEPS.md`
+
+---
+
+## Step B184-2 — MenuItem: guidelines approved
+
+**Date:** 2026-12-07
+
+**What was done**
+- Guidelines stage of MenuItem, from the approved spec, section by section with the Design System Lead:
+  - When to use: inside a Menu only. When not to use: a lone action → Button / IconButton; navigating between pages → NavigationItem; choosing a value → Select / SelectOption.
+  - Best practices: tiles grouped by 3, 9 tiles at most per Menu, one icon per tile (never the same twice), hide rather than disable.
+  - Three do / don't pairs shown visually in the chat and approved (short label, one icon per tile, tiles inside a Menu grid).
+  - Content: sentence case, no punctuation, 20 characters max. Behavior: a click, Enter or Space runs the action and closes the Menu; long label cut with an ellipsis, full name in `title`; a disabled tile does nothing but stays announced.
+  - Accessibility: Enter and Space activate; arrows, focus order, Tab / Shift+Tab and Escape are handled by the Menu; accessible name = label, icon `aria-hidden`, `aria-disabled`; focused tile never hidden by the panel.
+  - Related: Menu (not in the design system yet, B167).
+- Accessibility check: the first run found 2 failures (keyboard exit and focus order; focus never hidden), fixed with the wording chosen by the Design System Lead (by reference to the Menu); the re-check passes with 0 failure. To confirm at the Menu stage: no keyboard trap, the panel never hides the focused tile.
+- Compliance audit: nothing new (`docs/` unchanged), 20 open findings all covered by existing tickets.
+- Guidelines approved by the Design System Lead; `meta.json` status and ticket stage set to `code`.
+
+**Files**
+- `components/MenuItem/guidelines.md`, `components/MenuItem/meta.json`, `backlog/backlog.json`, `audits/2026-12-07-B184-2.md`, `audits/2026-12-07-B184-2-accessibility.md`, `STEPS.md`
