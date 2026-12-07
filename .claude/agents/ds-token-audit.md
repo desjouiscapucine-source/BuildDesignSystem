@@ -36,7 +36,7 @@ For every visual value (color, size, spacing, radius, border width, shadow, dura
 3. **Unknown token**: a `var(--…)` that is not in `semantic.json` (nor a `--preview-<slot>` variable of the design preview, nor a `--state-layer-*` / `--typography-*` variable generated from it) → fail.
 4. **Name** not following `token-naming` (e.g. a local custom property that looks like a token) → fail.
 
-**Allowed without a token** (practice approved on 2026-11-05): `0`, `100%`, `auto`, `inherit`, `currentColor`, `transparent`, `none`, CSS keywords (`flex`, `center`, `relative`, `nowrap`…), flex ratios (`1`, `none`), `opacity: 0` and `opacity: 1`; and the media query widths `768px` / `1024px` with a comment naming the breakpoint token (`token-naming`). Never a color, a size, a duration or a shadow.
+**Allowed without a token** (practice approved on 2026-11-05): `0`, `100%`, `100vw` (decided 2026-12-07, B167), `auto`, `inherit`, `currentColor`, `transparent`, `none`, CSS keywords (`flex`, `center`, `relative`, `nowrap`…), flex ratios (`1`, `none`), `opacity: 0` and `opacity: 1`; and the media query widths `768px` / `1024px` with a comment naming the breakpoint token (`token-naming`). Never a color, a size, a duration or a shadow.
 
 Every failure has a `file:line` reference, the value found and what the rule expects.
 

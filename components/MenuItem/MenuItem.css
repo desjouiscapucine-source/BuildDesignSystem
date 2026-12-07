@@ -1,0 +1,68 @@
+/* MenuItem — semantic design tokens only. See spec.md.
+   Sits on the Menu panel (--color-background-surface). Classes: .ds-menu-item
+   · parts .ds-menu-item-icon, -label · state [aria-disabled] */
+.ds-menu-item {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-16) var(--space-8);
+  border: 0;
+  border-radius: var(--radius-8);
+  background: var(--color-background-brand);
+  color: var(--color-text-inverse);
+  font-family: var(--typography-body-sm-family);
+  font-size: var(--typography-body-sm-size);
+  font-weight: var(--typography-body-sm-weight);
+  line-height: var(--typography-body-sm-line-height);
+  text-align: center;
+  cursor: pointer;
+}
+
+/* State layers: overlay in the content color */
+.ds-menu-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-100) var(--easing-ease-out);
+}
+.ds-menu-item:hover::after { opacity: var(--state-layer-hover); }
+.ds-menu-item:focus-visible::after { opacity: var(--state-layer-focus); }
+.ds-menu-item:active::after { opacity: var(--state-layer-pressed); }
+
+/* Focus: the outline sits outside the tile, on the Menu surface */
+.ds-menu-item:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: var(--border-width-2);
+}
+
+/* Parts */
+.ds-menu-item-icon {
+  font-size: var(--icon-size-32);
+  color: var(--color-icon-inverse);
+}
+
+/* Label: single line, cut with an ellipsis */
+.ds-menu-item-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Disabled: disabled roles on the brand background, no state layer (stays focusable) */
+.ds-menu-item[aria-disabled="true"] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+.ds-menu-item[aria-disabled="true"] .ds-menu-item-icon { color: var(--color-icon-disabled); }
+.ds-menu-item[aria-disabled="true"]::after { display: none; }
