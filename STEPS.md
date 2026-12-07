@@ -7226,6 +7226,23 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 ---
 
+## Step B167-3 — Menu: code approved, component complete
+
+**Date:** 2026-12-07
+
+**What was done**
+- Code stage of the Menu, from the approved spec and guidelines: `Menu.tsx` (props `icon`, `label`, `title`, `align`, and `defaultOpen` for the documentation examples; the trigger is an IconButton `secondary` with `aria-expanded` and `aria-controls`; the panel is a group named by its title or by the trigger name; the focus goes to the first tile on opening, the arrows move by 3 columns without loop, Escape, a click outside or the activation of an enabled tile closes the panel and the focus goes back to the trigger, Tab closes it and moves on), `Menu.css` (panel `--size-menu`, `--color-background-surface`, `--shadow-dropdown`, `--radius-8`, `--space-8` / `--space-4`, `--z-index-dropdown`; title in the `label` text style), examples (closed, open aligned right, open aligned left, with a title), Playground, export from `components/index.ts`.
+- Measured in the browser: keyboard and closing behavior as listed above, panel 336px aligned with the trigger and 4px under it, no console error; `tsc` and `npm run build` pass.
+- Decided by the Design System Lead during the stage: `100vw` is an allowed structural literal (added to `component-code/SKILL.md` and `ds-token-audit.md`); below tablet (768px) the panel slides along its trigger and keeps a `--space-8` margin on each side (found at 320px: the panel left the screen with its left edge at -41px; now left 8, right 312, width 304); spec and guidelines updated for it.
+- Accessibility check of the stage: 11 pass, 0 fail, 1 not applicable. Token audit: 22 values, 0 fail. To check by hand: 200% text zoom, a trigger at either screen edge, a screen reader.
+- Compliance audit: nothing new (`docs/` unchanged), 20 open findings covered by existing tickets. The Workspace button of the Header (#76, B174) is the candidate use of the Menu; question for the Design System Lead on B174: a Menu with tiles, or a single link or IconButton.
+- Code approved by the Design System Lead: `meta.json` status `complete`, version 1.0, changelog entry; ticket B167 `done`.
+
+**Files**
+- `components/Menu/Menu.tsx`, `components/Menu/Menu.css`, `components/Menu/examples.tsx`, `components/Menu/playground.tsx`, `components/Menu/spec.md`, `components/Menu/guidelines.md`, `components/Menu/meta.json`, `components/index.ts`, `.claude/skills/component-code/SKILL.md`, `.claude/agents/ds-token-audit.md`, `backlog/backlog.json`, `audits/2026-12-07-B167-3.md`, `audits/2026-12-07-B167-3-accessibility.md`, `audits/2026-12-07-B167-3-tokens.md`, `STEPS.md`
+
+---
+
 ## Step B196-3 — Header: optional logo and modern look, code approved (version 1.1)
 
 **Date:** 2026-12-07

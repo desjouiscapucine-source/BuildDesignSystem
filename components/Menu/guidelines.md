@@ -35,6 +35,7 @@
 - **Open**: a click, Enter or Space on the trigger opens the panel under it (`aria-expanded="true"`), and the focus goes to the first tile.
 - **Close**: a click outside the panel, Escape, or the activation of a tile closes it, and the focus goes back to the trigger.
 - **Tab** closes the panel and moves to the next element of the page.
+- **Narrow screen** (below tablet): the panel never leaves the screen; it slides along its trigger and keeps a margin of `--space-8` on each side, its width at most the screen width minus those margins.
 - **Panel**: no scroll, the tiles are always shown in full. The panel floats in front of the page (`--z-index-dropdown`).
 - **Disabled tile**: stays in the grid and reached with the arrows; it does nothing (see **MenuItem**).
 
