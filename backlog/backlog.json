@@ -2357,6 +2357,25 @@
           "decision": "validated"
         }
       ]
+    },
+    {
+      "id": "B195",
+      "title": "Documentation site: modern redesign inspired by Material Design",
+      "category": "Tooling",
+      "status": "in-progress",
+      "origin": "decided",
+      "priority": "high",
+      "release": "R11",
+      "description": "The documentation site gets a more modern look inspired by the Google Material Design site (m3.material.io), keeps only the design system content in its navigation and drops the illustrations, with the same two brand colors.",
+      "why": "The Design System Lead wants to change the DNA of the site (2026-12-07): the current look, with its illustrations and mixed content, feels dated and does not focus on the design system.",
+      "scope": "Included: a one-page mockup of the landing page first, to choose the direction; then the redesign of the site once the mockup is validated: illustrations removed (landing background, avatar), header logo, navigation reduced to the design system (Portfolio, Projects and Prototypes leave the navigation and move under Portfolio), primary and secondary colors kept, Material-inspired style (elements to be chosen on the mockup). Not included: new palettes; any change to tokens/ or components/ before the Design System Lead approves it (each is its own decision).",
+      "doneWhen": [
+        "The landing page mockup is validated by the Design System Lead.",
+        "No illustration remains on the site.",
+        "The navigation only shows the design system; Portfolio, Projects and Prototypes are reached from Portfolio.",
+        "The site keeps the primary and secondary colors and follows the validated Material-inspired style.",
+        "npm run typecheck and npm run build pass."
+      ]
     }
   ]
 }
