@@ -1,15 +1,13 @@
-import "./home-clouds";
 import saved from "./docs/src/work-time.json";
 
-// Landing page animation: the avatar types on its laptop (CSS, docs.css) while the
-// work-time clock counts up to the time spent building the site, once, on load.
+// Landing page: the work-time clock counts up to the time spent building the site, once, on load.
 interface WorkTimeData {
   seconds: number;
   lastActivity: number | null;
   pauseMs: number;
 }
 
-const COUNT_UP_MS = 2400; // Same length as the typing animation: 12 × --duration-200.
+const COUNT_UP_MS = 2400;
 const clock = document.querySelector<HTMLElement>(".home-work-time")!;
 const display = clock.querySelector<HTMLTimeElement>("time")!;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;

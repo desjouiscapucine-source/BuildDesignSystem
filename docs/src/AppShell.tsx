@@ -11,10 +11,13 @@ import {
   type BreadcrumbLevel,
   type NavigationItemProps,
 } from "@ds/components";
-import logo from "../../assets/logo/avatar-logo.svg";
 import { useAuth } from "./auth";
 import { allPages, pathTo, spaces, type NavNode } from "./structure";
 import saved from "./work-time.json";
+
+// The site has no logo image (B195): the brand is its name only. The Header still asks for a logo, so a transparent
+// pixel is passed and hidden in docs.css, until the Header logo becomes optional.
+const logo = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 interface AppShellProps {
   current: string; // current page in the navigation, e.g. "#/backlog"

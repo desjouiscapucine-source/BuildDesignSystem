@@ -7060,3 +7060,21 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `releases/R10.md`, `audits/2026-12-06-R10.md`, `audits/2026-12-06-R10-tokens.md`, `docs/src/work-time.json`, `STEPS.md`
+
+---
+
+## Step B195-1 — Site redesign: light landing page, text logo, Portfolio space
+
+**Date:** 2026-12-07
+
+**What was done**
+- The Design System Lead asked to change the DNA of the site (ticket B195, `project/site-redesign`): a more modern site inspired by the Google Material Design site, no illustrations, only the design system in the navigation, same two brand colors. Priority high, release R11, decided by the Design System Lead.
+- A one-page mockup of the landing page was shown in the chat first; the Design System Lead validated the direction and chose the text-only logo.
+- Landing page: the avatar and the clouds background removed (`home-clouds.ts` deleted); light page, title in `text.brand`, tonal cards (`background.subtle`, `radius-16`, no border, no shadow, `background.brand-subtle` on hover). Semantic tokens only; no token or component created or changed.
+- Header: the brand is the site name in text; the Header component still asks for a logo, so a transparent pixel is passed and hidden in `docs.css` (until B196).
+- Navigation: Prototypes and Projects moved from the Design system space to the Portfolio space, which now has a side navigation; the Navigation structure page and the `navigation` skill updated.
+- Tickets created, decided by the Design System Lead (high, R11): B196 (Header: optional logo and modern look) and B197 (SideNavigation: modern look with a pill indicator).
+- `ds-compliance-audit`: 87 compliant, 21 non-compliant (1 new: the transparent pixel, covered by B196), 24 not in the design system (`audits/2026-12-07-B195-1.md`). Open question: remove or keep the token `size.home-avatar` (now unused).
+
+**Files**
+- `index.html`, `home.ts`, `home-clouds.ts` (deleted), `docs/src/docs.css`, `docs/src/AppShell.tsx`, `docs/src/structure.ts`, `docs/src/pages/NavigationPage.tsx`, `.claude/skills/navigation/SKILL.md`, `backlog/backlog.json`, `audits/2026-12-07-B195-1.md`, `STEPS.md`

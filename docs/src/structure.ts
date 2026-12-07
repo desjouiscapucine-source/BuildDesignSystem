@@ -62,7 +62,7 @@ const documentation: NavNode = {
   href: "#/",
   label: "Design system",
   icon: "menu_book",
-  description: "Governance, foundations, components, prototypes and projects",
+  description: "Governance, foundations and components",
   children: [
     { href: "#/", label: "Overview", icon: "home", description: "What the design system contains" },
     {
@@ -149,8 +149,6 @@ const documentation: NavNode = {
         };
       }),
     },
-    prototypesSection,
-    projectsSection,
     playgroundSection,
   ],
 };
@@ -159,8 +157,8 @@ const portfolio: NavNode = {
   href: "#/portfolio",
   label: "Portfolio",
   icon: "work",
-  description: "Experience, skills and education",
-  children: [{ href: "#/portfolio", label: "Portfolio", icon: "work" }],
+  description: "Experience, skills, projects and prototypes",
+  children: [{ href: "#/portfolio", label: "Portfolio", icon: "work" }, prototypesSection, projectsSection],
 };
 
 /** Level 1 spaces, in the order of the navigation skill. */
