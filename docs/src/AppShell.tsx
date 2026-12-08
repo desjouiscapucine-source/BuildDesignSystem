@@ -88,7 +88,7 @@ function navItems(nodes: NavNode[], current: string): ReactElement<NavigationIte
 
 // Layout of the documentation site: Header component (brand name → landing page, search, clock, workspace, log in) + side navigation of the current space + content.
 // Breadcrumb (Breadcrumb guidelines): pages from Level 2 to Level 4, from Level 0 (the landing page) down to the parent.
-// Level 1 pages have none: Portfolio is its own only page (same label as its space).
+// Level 1 pages have none: a space that is its own only page has the same label as its space.
 function breadcrumbLevels(path: NavNode[], inNavigation: boolean): BreadcrumbLevel[] {
   if (path.length < 2 || path[1].label === path[0].label) return [];
   // A section reached through its own "All …" item (e.g. Projects → All projects) is the page itself, not a level above it.
@@ -106,7 +106,7 @@ export function AppShell({ current, route = current, children }: AppShellProps) 
   const path = pathTo(current);
   const space = path[0] ?? spaces[0];
   const levels = breadcrumbLevels(path, route === current);
-  // A space that is its own only page (Portfolio) has no side navigation on desktop; below desktop the burger
+  // A space that is its own only page has no side navigation on desktop; below desktop the burger
   // still opens it, for the "Spaces" item only.
   const singlePage = (space.children ?? []).every((node) => node.href === space.href);
   // The UX playground (B130) uses the full width for its canvas: no side navigation on desktop either (B183).

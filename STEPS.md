@@ -3309,9 +3309,7 @@ At the Design System Lead's request, listed the elements of the documentation si
 **Date:** 2026-10-27
 
 **Decisions (made by the Design System Lead)**
-- Navigation levels: **Level 0** landing page; **Level 1** Documentation (opens on Overview), Prototypes, Navigation, Portfolio; **Level 2** Overview (content: Description + Summary), Governance, Foundations, Components; **Level 3** Backlog and How to use skills (Governance), one page per Foundations category (Color, Typography, Spacing, Radius, Border width, Shadows, Motion, Opacity, Size, Breakpoints, Layout grid, Z-index, Icons), one category per Atomic Design level (Components); **Level 4** component pages only.
 - Navigation principles: the logo goes back to Level 0 from every level; a breadcrumb goes back to any level above; Level 3 is the deepest level except component pages, and the detail of a Level 3 page (e.g. a ticket) opens in a modal (to build later); inside a page, anchors and a timeline on the right; component pages keep their current tabs.
-- To define later: order of Level 1, content of Prototypes and Portfolio, empty Templates and Pages, which pages get the timeline, when the site follows this structure.
 - Also approved: the "Navigation" section of the side navigation (icon `account_tree`), and one dev server port per conversation.
 
 **What was done**
@@ -3406,19 +3404,16 @@ At the Design System Lead's request, listed the elements of the documentation si
 **Date:** 2026-10-27
 
 **Decisions (made by the Design System Lead)**
-- Level 1 spaces: **Documentation** and **Portfolio** only. **Prototypes** and **Navigation** are Level 2 sections of Documentation (correction after the first preview).
 - Level 0 (root page `/`): one card per space. Spaces as links in the header; the side navigation shows only the current space.
 - Overview: Description, then Summary with one card per section. Level 2 sections with Level 3 pages get a page of their own with one card per page.
 - Foundations: one page per category; Text styles on Typography; contrast table and state layers on Color.
 - Components: the five Atomic Design categories are always listed, an empty one says "No component yet".
-- Prototypes: one card / navigation item per prototype plus "All prototypes". Portfolio: placeholder "Nothing yet.".
 - Breadcrumb (B083) and modal (B029) come later, once they are components; tickets keep their page meanwhile.
 - Below tablet, the header keeps the logo (only the site name is hidden), so Level 0 is reachable from a phone.
 
 **What was done**
 - `docs/src/structure.ts` (new): the navigation tree, which drives the header spaces, the side navigation (current space, current section unfolded) and the search (every page).
 - `docs/src/foundations.ts` (new): the 13 Foundations categories and their token groups. `TokensPage.tsx` → `FoundationPage.tsx` (one category per page); Grid page renamed Layout grid.
-- `docs/src/pages/SectionPages.tsx` (new): Overview, section pages, component categories, Prototypes, Portfolio. `HomePage.tsx` removed.
 - `App.tsx`: routes by level; old routes `#/tokens`, `#/icons`, `#/grid` redirect. `AppShell.tsx` + `docs.css`: logo → `/`, spaces in the header (in the menu below desktop), nested side navigation, cards stacked full width (card skill).
 - Root `index.html`: one card per space.
 - `navigation` skill and Navigation structure page: the new levels and "How the site applies it".
@@ -3583,10 +3578,8 @@ At the Design System Lead's request, listed the elements of the documentation si
 - Ticket pages: breadcrumb up to the Backlog ("… / Governance / Backlog") until the Modal exists.
 
 **What was done**
-- `docs/src/AppShell.tsx`: the Breadcrumb component, first block of the content area (16px above the title), built from `structure.ts`: Level 0, then the levels down to the parent of the page; none on Level 1 (Portfolio). New optional prop `route` for a page outside the navigation (a ticket).
 - `docs/src/App.tsx`: passes the route; `TicketPage.tsx`: the "← Backlog" link removed (the breadcrumb ends with the Backlog).
 - `navigation` skill and Navigation structure page: the site now follows the breadcrumb principle; only the modal is missing.
-- Verification: typecheck and build pass; breadcrumb checked on every kind of page (Level 2, 3, 4, ticket, none on Portfolio); fits on one line at mobile width.
 - Backlog: B091 done.
 
 **Files**
@@ -4946,53 +4939,6 @@ At the Design System Lead's request, listed the elements of the documentation si
 - `audits/2026-11-14-B139-1.md` (created)
 - `docs/src/skills.ts`, `docs/src/pages/SkillsPage.tsx`, `docs/src/docs.css`, `backlog/backlog.json`, `STEPS.md` (updated)
 
-## Step B138-1 — Portfolio page: experience of the Design System Lead
-**Date:** 2026-11-14
-
-**Decisions (made by the Design System Lead)**
-- The Portfolio page shows the design experience of the Design System Lead (from the CV slides), in English, without the first name and without contact details. Title "Designing systems that scale", subtitle "Product Designer · Design Systems · AI-assisted design".
-- **Exception to the `page-content` skill and the TimelineStep guidelines** (chronological order), for this page only: the steps go from the most recent to the oldest — BNP Paribas, then the mc2i internal project right below it, then Volunteer projects, then Tokywoky.
-- **Exception to the `page-content` grid**: a skills panel on the left. Desktop: panel on 3 columns, cards on 6, timeline on 3.
-- Content of the cards approved: BNP Paribas (Tag "Ongoing", context, sections Product Designer, Design System PO, AI-powered forms, AI-assisted design · Since summer 2026), mc2i (Jan → Dec 2024), Volunteer projects (Jul → Sep 2022), Tokywoky (Jun 2021 → May 2023, start date chosen by Claude at the Lead's request); the short descriptions of the timeline steps; section titles in the `label` style, the note in the secondary color.
-- Skills panel: groups Skills, Tools, Expertise. Education: Icademie only, as a section under the experience cards, not linked to the timeline.
-- No side navigation on the Portfolio page (desktop); below desktop the burger still opens "Spaces".
-- The skills Tags need another color: new ticket **B141 — Tag: brand tone** (high, R2), worked in a Composant Tag conversation. Images: later (B138-2).
-
-**What was done**
-- `docs/src/pages/PortfolioPage.tsx` (new): page header, skills panel (Tag), Timeline + TimelineStep on the right, Card per job (anchor = step `href`, selection following the card at the top below the sticky header, measured space after the last card), Education (Card, `headingLevel` 3). Dates at day precision until B137 (month-year, "Present"); the ongoing job ends today.
-- `docs/src/docs.css`: Portfolio block (full-width 12-column grid, sticky panel and timeline below the header, cards' scroll margin, Tags 4px apart); `.shell--single-page` hides the side navigation on desktop.
-- `docs/src/AppShell.tsx`: a space that is its own only page has no side navigation (desktop) and only the "Spaces" item below desktop.
-- `docs/src/pages/SectionPages.tsx`, `docs/src/App.tsx`: placeholder removed, new page wired.
-- `.claude/skills/navigation/SKILL.md`, `docs/src/pages/NavigationPage.tsx`: Portfolio content and its missing side navigation.
-- Verification: typecheck and build pass, no console error; columns checked at 1440px, no overflow at 1024px, timeline button and no horizontal scroll at 375px; a click on a step jumps to its card below the header.
-- Compliance audit: `audits/2026-11-14-B138-1.md` — 50 compliant, 14 non-compliant, 22 not in the design system; 4 new (#56–#59), of which #57 (panel keyboard access) and #58 (note style) fixed in the step and #56 partly (Tag spacing). Open: #56 (more than 3 tags side by side → extend B141?), #59 (card sub-headings in `label` → extend B140?).
-- B138 status `in-progress`; B141 created and reserved.
-
-**Files**
-- `docs/src/pages/PortfolioPage.tsx`, `audits/2026-11-14-B138-1.md` (created)
-- `docs/src/docs.css`, `docs/src/AppShell.tsx`, `docs/src/App.tsx`, `docs/src/pages/SectionPages.tsx`, `docs/src/pages/NavigationPage.tsx`, `.claude/skills/navigation/SKILL.md`, `backlog/backlog.json`, `STEPS.md` (updated)
-
-## Step B138-2 — Portfolio page: education in the timeline, landing description
-**Date:** 2026-11-14
-
-**Decisions (made by the Design System Lead)**
-- B138-1 merged into `develop`.
-- Education: the other degrees of the CV are added (Euridis, Ipac, École Sup Paris, with Icademie), and the trainings become steps of the timeline, after the jobs, each group from the most recent to the oldest (same approved exception). Short titles (60 characters max): the degree type goes to the step description and the card ("Master's degree · 2019 – 2021"); years only: 1 Jan → 31 Dec until B137; timeline label "Experience and education".
-- Landing page: the Portfolio space description becomes "Experience, skills and education".
-- Finding 56 (more than 3 tags side by side): the **Tag guidelines change** (no exception) → B141 extended. Finding 59 (card sub-headings in `label`): **B140 extended** to the Portfolio cards.
-- The Tag brand tone (B141) is worked in its own Composant Tag conversation.
-
-**What was done**
-- `docs/src/pages/PortfolioPage.tsx`: `education` with dates and degree; a `steps` array (jobs then trainings) drives the timeline and the selection; education cards show "<degree> · <dates>".
-- `index.html`, `docs/src/structure.ts`: Portfolio description.
-- `backlog/backlog.json`: B141 and B140 scope and "done when" extended.
-- Verification: typecheck passes; 8 steps; a click on a training step jumps to its card below the header and selects it; landing page shows the new description; Backlog page loads.
-- Compliance audit: `audits/2026-11-14-B138-2.md` — 50 compliant, 13 non-compliant, 22 not in the design system; 2 fixed (#57, #58), 1 new (#60: job and degree titles in Title Case, sentence case asked → question for the Design System Lead, B138).
-
-**Files**
-- `audits/2026-11-14-B138-2.md` (created)
-- `docs/src/pages/PortfolioPage.tsx`, `docs/src/structure.ts`, `index.html`, `backlog/backlog.json`, `STEPS.md` (updated)
-
 ## Step B118-1 — Documentation site: tags use the Tag component
 **Date:** 2026-11-14
 
@@ -5066,46 +5012,6 @@ At the Design System Lead's request, listed the elements of the documentation si
 - `audits/2026-11-14-B141-2-accessibility.md` (created)
 - `components/Tag/guidelines.md`, `components/Tag/meta.json`, `backlog/backlog.json`, `STEPS.md` (updated)
 
-## Step B138-3 — Portfolio page: Tokywoky mockups
-**Date:** 2026-11-14
-
-**Decisions (made by the Design System Lead)**
-- B138-2 merged into `develop`.
-- Job titles and degree names stay in Title Case: an **approved exception** to the sentence case of the Card and TimelineStep guidelines (finding 60).
-- Images go inside the cards (Card `clickable-image`). The Tokywoky mockups are recreated by Claude from the Lead's captures, as a new section of the Lead's Figma file "All project" ("Tokywoky — mockups (recreated)", editable layers, local components, Lato), then exported and shown in the Tokywoky card. Photos and brand products are replaced by colored shapes.
-- The Figma connector now uses the Lead's personal account (the file is not on the BNP Paribas account).
-
-**What was done**
-- Figma (outside the repository): section "Tokywoky — mockups (recreated)" with palette, components (16 icons, Button 4 variants, round icon button, side menu, mobile tab bar 5 variants, text field, notification item, product tile) and 6 screens (desktop: Product testing — Apply to test, Homepage; mobile: Notifications, Edit profile, Routines — Product tag, Homepage).
-- `assets/portfolio/tokywoky/*.png` (new): the 6 screens exported from Figma (desktop 1440 px, mobile 2x).
-- `docs/src/pages/PortfolioPage.tsx`: optional `images` per experience; the Tokywoky card uses `clickable-image` with alt texts; the other cards stay `default`.
-- `backlog/backlog.json`: B138 scope ("cards with images where mockups exist").
-- Verification: typecheck passes; the 6 thumbnails load (1440 / 750 px), a click opens the ImageViewer with the right image, Escape closes it; no console error.
-- Compliance audit: `audits/2026-11-14-B138-3.md` — 52 compliant, 12 non-compliant, 22 not in the design system; #60 resolved by approval; no new finding. Remark: portrait mockups are cropped to 16:9 in the thumbnails (per the Card spec).
-
-**Files**
-- `assets/portfolio/tokywoky/` (6 PNG), `audits/2026-11-14-B138-3.md` (created)
-- `docs/src/pages/PortfolioPage.tsx`, `backlog/backlog.json`, `STEPS.md` (updated)
-
-## Step B138-4 — Portfolio page: BNP Paribas diagrams, data visualization, credit chain
-**Date:** 2026-11-14
-
-**Decisions (made by the Design System Lead)**
-- B138-3 merged into `develop`.
-- Two BNP Paribas workshop diagrams are added to the BNP Paribas card (workspace and settings map; user flow of a data table page). Publishing them is the Lead's decision.
-- New section "Data visualization": dashboards and charts for a reporting application linked to My Credit App.
-- Context of the card: a cross-functional UX team at BNP Paribas CIB, working across the credit chain; timeline step description "Cross-functional UX team, credit chain."
-
-**What was done**
-- `assets/portfolio/bnp-paribas/workspace-map.webp`, `table-user-flow.webp` (new): images given by the Lead.
-- `docs/src/pages/PortfolioPage.tsx`: BNP Paribas card in `clickable-image` with alt texts; "Data visualization" section; context and timeline description.
-- Verification: typecheck passes; the 2 thumbnails load (2000 px), no console error.
-- Compliance audit: `audits/2026-11-14-B138-4.md` — 56 compliant, 11 non-compliant, 22 not in the design system; #9 fixed (B118, from `develop`), no new finding. Remarks: diagrams cropped to 16:9 in the thumbnails; dense images may need a longer text alternative (guideline question).
-
-**Files**
-- `assets/portfolio/bnp-paribas/` (2 images), `audits/2026-11-14-B138-4.md` (created)
-- `docs/src/pages/PortfolioPage.tsx`, `STEPS.md` (updated)
-
 ## Step B141-3 — Tag: brand tone, code approved (Tag 1.1)
 **Date:** 2026-11-14
 
@@ -5127,72 +5033,15 @@ At the Design System Lead's request, listed the elements of the documentation si
 - `audits/2026-11-14-B141-3-accessibility.md`, `audits/2026-11-14-B141-3-tokens.md` (created)
 - `components/Tag/Tag.tsx`, `components/Tag/Tag.css`, `components/Tag/examples.tsx`, `components/Tag/playground.tsx`, `components/Tag/meta.json`, `STEPS.md` (updated)
 
-## Step B138-5 — Portfolio page: personal design system project, governance, mc2i
 **Date:** 2026-11-14
 
 **Decisions (made by the Design System Lead)**
-- B138-4 merged into `develop`.
-- New first step and card: **"Design system built with AI — Personal project"** (16 Oct 2026 → today, "Ongoing"): design system without Figma, 20 Claude skills, 4 agents, full process; 4 captures of the documentation site (landing page, Card component page, Backlog, How to use skills).
-- BNP Paribas card: the Lead is a consultant employed by mc2i, on assignment at BNP Paribas CIB (context sentence); design system governance process item and the Lead's governance flowchart (3rd image); Design System PO: "Integration tests" removed, "UI review of what has been developed, against the design" and "Breaking down epics into user stories" added.
 
 **What was done**
-- `assets/portfolio/bnp-paribas/governance-process.webp` (image given by the Lead), `assets/portfolio/build-design-system/*.png` (4 captures of the local site at 1440 × 900, headless Chrome).
-- `docs/src/pages/PortfolioPage.tsx`: new experience first (timeline 9 steps), BNP Paribas images, context and items.
-- Verification: typecheck passes; the new card, its "Ongoing" Tag and its 4 thumbnails load; 3 BNP thumbnails load; no console error.
-- Compliance audit: `audits/2026-11-14-B138-5.md` — 58 compliant, 11 non-compliant, 22 not in the design system; no new finding. Remarks: thumbnails cropped to 16:9, dense flowchart, PNG captures heavier than WebP.
-
-**Files**
-- `assets/portfolio/bnp-paribas/governance-process.webp`, `assets/portfolio/build-design-system/` (4 captures), `audits/2026-11-14-B138-5.md` (created)
-- `docs/src/pages/PortfolioPage.tsx`, `STEPS.md` (updated)
-
-## Step B138-6 — Portfolio page: AI team organization at BNP Paribas
-**Date:** 2026-11-14
-
-**Decisions (made by the Design System Lead)**
-- B138-5 merged into `develop`.
-- In the "AI-assisted design" section of the BNP Paribas card: the team organization set up around the AI tools (an owner per domain, GitHub as the source of truth for the UX and development docs, a branch and pull request workflow with Claude, linked to the Jira tickets), and the Lead's team workflow diagram (4th image, already anonymized).
-
-**What was done**
-- `assets/portfolio/bnp-paribas/ai-team-workflow.webp` (image given by the Lead).
-- `docs/src/pages/PortfolioPage.tsx`: new item and image with its alt text.
-- Verification: typecheck passes; the 4 BNP thumbnails load; no console error.
-- Compliance audit: `audits/2026-11-14-B138-6.md` — 58 compliant, 11 non-compliant, 22 not in the design system; no new finding.
-
-**Files**
-- `assets/portfolio/bnp-paribas/ai-team-workflow.webp`, `audits/2026-11-14-B138-6.md` (created)
-- `docs/src/pages/PortfolioPage.tsx`, `STEPS.md` (updated)
-
-## Step B141-4 — Portfolio page: skills in the brand Tag tone
-**Date:** 2026-11-14
-
-**Decisions (made by the Design System Lead)**
-- The skills, tools and expertise of the Portfolio page use the Tag `brand` tone. Rendering validated.
-
-**What was done**
-- `PortfolioPage.tsx`: `<Tag>` → `<Tag tone="brand">` for the 22 skills tags (the "Ongoing" tag stays `info`). Checked in the browser: 22 brand tags on the `background.subtle` panel, no console error.
 - Compliance audit (`audits/2026-11-14-B141-4.md`): 59 compliant, 10 non-compliant (all covered by existing tickets), 22 not in the design system; finding 56 fixed; no new ticket.
 
 **Files**
 - `audits/2026-11-14-B141-4.md` (created)
-## Step B138-7 — Portfolio page: anonymized BNP Paribas mockups
-**Date:** 2026-11-14
-
-**Decisions (made by the Design System Lead)**
-- B138-6 merged into `develop`.
-- Mockups exported as SVG by the Lead are anonymized by Claude and added to the BNP Paribas card: "Dashboard — Pending signatures" and "Prototype" (AI data extraction). "Request_Greenlight" is anonymized too but kept in Figma only, not in the portfolio.
-- Anonymization of an SVG: MyCreditApp logo → neutral "Logo" block; BNP Paribas colors → design system colors (header → brand, green and gold actions → brand, teal and purple → info, tags → warning / success); outlined text → one lorem ipsum line per text line, same position and size, not distorted (the first version, squeezed to the original width, was blurry).
-- Each anonymized mockup is also imported into the Figma file "All project" (editable vectors).
-
-**What was done**
-- `assets/portfolio/bnp-paribas/dashboard-pending-signatures.svg`, `ai-data-extraction.svg` (new, anonymized; the anonymizer script stays outside the repository).
-- `docs/src/pages/PortfolioPage.tsx`: 2 images with alt texts in the BNP Paribas card (6 images).
-- Verification: typecheck passes; the 6 BNP thumbnails load; no console error; each SVG checked visually and only design system colors left.
-- Compliance audit: `audits/2026-11-14-B138-7.md` — 58 compliant, 11 non-compliant, 22 not in the design system; no new finding. Remarks: dashboard SVG heavy (654 KB, outlined text); lorem text of the AI mockup in the system font when Open Sans is not installed; near-square dashboard cropped in its thumbnail.
-
-**Files**
-- `assets/portfolio/bnp-paribas/dashboard-pending-signatures.svg`, `ai-data-extraction.svg`, `audits/2026-11-14-B138-7.md` (created)
-- `docs/src/pages/PortfolioPage.tsx`, `STEPS.md` (updated)
-
 ## Step B141-5 — Tag: brand level tag, 16px between tags; ticket closed
 **Date:** 2026-11-14
 
@@ -5206,8 +5055,6 @@ At the Design System Lead's request, listed the elements of the documentation si
 - `ComponentPage.tsx`: level Tag `tone="brand"` (comment updated).
 - Tag: `guidelines.md` (category rule, spacing), `examples.tsx` (gap `--space-16`), `meta.json` 1.2.
 - TicketCard: `TicketCard.css`, `spec.md`, `design/tokens.json` (tags row gap `--space-16`), `meta.json` 1.1.
-- `docs.css`: `.portfolio-tags` gap `--space-16`.
-- Verification: type check passes; computed gap 16px on the Portfolio and Backlog pages; Backlog at 320px: no overflow, no horizontal scroll; no console error.
 - Token audit (`audits/2026-11-14-B141-5-tokens.md`): 105 values, 0 fail. Accessibility check (`audits/2026-11-14-B141-5-accessibility.md`): 3 pass, 0 fail.
 - Compliance audit (`audits/2026-11-14-B141-5.md`): 59 compliant, 10 non-compliant (existing tickets), 22 not in the design system; 0 new; question added for the stage indicator spacing (B060). No new ticket.
 - B141 status `done`.
@@ -5215,53 +5062,6 @@ At the Design System Lead's request, listed the elements of the documentation si
 **Files**
 - `audits/2026-11-14-B141-5.md`, `audits/2026-11-14-B141-5-tokens.md`, `audits/2026-11-14-B141-5-accessibility.md` (created)
 - `docs/src/pages/ComponentPage.tsx`, `docs/src/docs.css`, `components/Tag/guidelines.md`, `components/Tag/examples.tsx`, `components/Tag/meta.json`, `components/TicketCard/TicketCard.css`, `components/TicketCard/spec.md`, `components/TicketCard/design/tokens.json`, `components/TicketCard/meta.json`, `backlog/backlog.json`, `STEPS.md` (updated)
-
-## Step B138-8 — Portfolio page: ticket closed
-**Date:** 2026-11-14
-
-**Decisions (made by the Design System Lead)**
-- B138-7 merged into `develop`. B138 is finished: the Portfolio page shows the personal project, the experience (BNP Paribas, mc2i, volunteer projects, Tokywoky) and the education on a timeline with cards, the skills panel (brand Tag tone, B141-4) and the mockups and diagrams; the BNP Paribas mockups are anonymized.
-
-**What was done**
-- `backlog/backlog.json`: B138 `done`. Branch `governance/portfolio-page` merged into `develop` and deleted.
-- No change to the documentation site: no compliance audit for this step (last report: `audits/2026-11-14-B138-7.md`).
-
-**Files**
-- `backlog/backlog.json`, `STEPS.md` (updated)
-
-## Step B148-1 — Portfolio page: Figma and GitHub links, languages
-**Date:** 2026-11-14
-
-**Decisions (made by the Design System Lead)**
-- New ticket **B148** (high, R2) after B138 was closed.
-- Two link buttons on the subtitle line of the Portfolio page, aligned right: "Open the Figma file" (the whole file All project) and "Open GitHub repository" (`CapucineDjs/BuildDesignSystem`, private for now; it will be made public and moved to another account later, the link will be updated then). Brown buttons (Button `primary`) with the `open_in_new` icon, opening in a new tab (the Link guidelines exception: the icon and the accessible name say it).
-- A "Languages" group in the skills panel: French, English (professional).
-
-**What was done**
-- `docs/src/pages/PortfolioPage.tsx`: the page header is written inline (title, then a row with the subtitle and the two buttons); "Languages" in the skills data.
-- `docs/src/docs.css`: `.portfolio-lead-row` (subtitle and buttons on one line, wrapping below on small screens; the subtitle keeps the one-line + ellipsis rule), `.portfolio-links`.
-- `backlog/backlog.json`: B148 reserved, then `done`.
-- Verification: typecheck passes; at 1024px the subtitle and the buttons share one line, buttons right-aligned; at 375px the subtitle is cut with an ellipsis, the buttons go below, no horizontal scroll; `target="_blank"`, accessible names "…, in a new tab".
-- Compliance audit: `audits/2026-11-14-B148-1.md` — 61 compliant, 10 non-compliant, 22 not in the design system; #56 fixed (B141 Tag guidelines); #61 (subtitle ellipsis) and #62 (label in name) found and fixed in the step.
-
-**Files**
-- `audits/2026-11-14-B148-1.md` (created)
-- `docs/src/pages/PortfolioPage.tsx`, `docs/src/docs.css`, `backlog/backlog.json`, `STEPS.md` (updated)
-
-## Step B148-2 — Portfolio page: French (native)
-**Date:** 2026-11-15
-
-**Decisions (made by the Design System Lead)**
-- B148-1 merged into `develop`. In the Languages group, French gets its level: "French (native)".
-
-**What was done**
-- `docs/src/pages/PortfolioPage.tsx`: Languages tag "French (native)".
-- Verification: typecheck passes; the Languages group shows "French (native)" and "English (professional)".
-- Compliance audit: `audits/2026-11-15-B148-2.md` — 61 compliant, 10 non-compliant, 22 not in the design system; no change.
-
-**Files**
-- `audits/2026-11-15-B148-2.md` (created)
-- `docs/src/pages/PortfolioPage.tsx`, `STEPS.md` (updated)
 
 ## Step B149-1 — Repository moved to the new GitHub account
 **Date:** 2026-11-15
@@ -5274,21 +5074,18 @@ At the Design System Lead's request, listed the elements of the documentation si
 - History scanned before going public: all 309 commits use the GitHub noreply address; no real name, client ID, phone number or personal email in any version of any file.
 - Every branch (8) and the tag R1 pushed to the new repository, full history; refs compared: identical.
 - `origin` of the project now points to the new repository: one setting shared by the root folder, `BuildDesignSystem-main` and every worktree (the other conversations push there at their next commit).
-- `CLAUDE.md`: the public repository and its move; `docs/src/pages/PortfolioPage.tsx`: the "Open GitHub repository" button points to the new repository. No skill or other page named the repository.
 - `backlog/backlog.json`: B149 reserved, then `done`.
 - Compliance audit: `audits/2026-11-15-B149-1.md` — 61 compliant, 10 non-compliant, 22 not in the design system; no change.
 - Left to the Lead on GitHub (admin of the new account): default branch → `main` (GitHub chose `component/Select`, the first branch pushed); archive or delete the old repository.
 
 **Files**
 - `audits/2026-11-15-B149-1.md` (created)
-- `CLAUDE.md`, `docs/src/pages/PortfolioPage.tsx`, `backlog/backlog.json`, `STEPS.md` (updated)
 
 ## Step R2-1 — Release R2
 **Date:** 2026-11-15
 
 **Decisions (made by the Design System Lead)**
 - Release R2 made on 2026-11-15, ahead of its planned date (Fri 2026-11-20); release validated after the review.
-- B132 extended with findings 64 (search field border pair `border.strong` / `background.brand-subtle`) and 65 (accessible name of the Portfolio skills panel); B140 extended with the h4 headings of the Agents cards (finding 63).
 
 **What was done**
 - Review of `origin/main..origin/develop`: 50 commits, 68 files; 9 of the 23 R2 tickets done (B084 delivered early in R1).
@@ -5311,7 +5108,6 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **What was done**
 - `netlify.toml`: build command `npm run build`, publish folder `dist`, Node 24.
-- Online the site is read-only (no `/api/*` routes): checked on the built site (`vite preview`) — the Backlog page shows its read-only message, the Branches page says it needs `npm run dev`, the work-time clock is hidden; landing page, Portfolio, documentation and the WorkDescription prototype show with no console error.
 - `.claude/launch.json`: `public-site` configuration (`vite preview`, port 4173) to check the built site.
 - Compliance audit: `audits/2026-11-15-B150-1.md` — 61 compliant, 13 non-compliant, 22 not in the design system; no change, no new ticket.
 
@@ -5324,7 +5120,6 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **What was done**
 - The Design System Lead created the Netlify site, connected to the repository and deployed from `main`: https://builddesignsystem.netlify.app
-- Checked online: landing page, Portfolio, documentation and the WorkDescription prototype show; the only console errors are the expected 404s of `/api/work-time` (local dev server only; the clock is hidden online).
 - `netlify.toml` reaches `main` with release R3; until then the same settings are set in the Netlify UI.
 - `backlog/backlog.json`: B150 `done`.
 
@@ -5343,7 +5138,6 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **What was done**
 - `index.html`: subtitle, introduction paragraph, Design system card. `docs/index.html`: tab title "Design system — BuildDesignSystem".
-- `docs/src/structure.ts` (space label, Overview description), `App.tsx` (comment), `pages/NavigationPage.tsx`, `pages/PortfolioPage.tsx` (image alt): Design system.
 - `pages/SectionPages.tsx`: Overview Description.
 - `backlog.ts`, `pages/BacklogPage.tsx`, `DesignPreview.tsx`, `pages/BranchesPage.tsx`: `npm run dev` messages removed.
 - `.claude/skills/navigation/SKILL.md`: the structure, Level 0 and breadcrumb rules say Design system.
@@ -5353,7 +5147,6 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `audits/2026-11-15-B151-1.md` (created)
-- `index.html`, `docs/index.html`, `docs/src/structure.ts`, `docs/src/App.tsx`, `docs/src/backlog.ts`, `docs/src/DesignPreview.tsx`, `docs/src/pages/SectionPages.tsx`, `docs/src/pages/NavigationPage.tsx`, `docs/src/pages/PortfolioPage.tsx`, `docs/src/pages/BacklogPage.tsx`, `docs/src/pages/BranchesPage.tsx`, `.claude/skills/navigation/SKILL.md`, `backlog/backlog.json`, `STEPS.md` (updated)
 
 ## Step B152-1 — Public site: frozen work time and read-only tickets
 **Date:** 2026-11-15
@@ -5447,7 +5240,6 @@ At the Design System Lead's request, listed the elements of the documentation si
 **Date:** 2026-11-15
 
 **Decisions (made by the Design System Lead)**
-- New ticket **B156** (high, no release): GitHub cannot turn off the ZIP download of a public repository, so the repository stays public with an explicit **All rights reserved** license (option chosen over making the repository private, so the GitHub link of the Portfolio page and the CV keeps working).
 - License text validated, with the Lead's email as contact.
 
 **What was done**
@@ -6650,7 +6442,6 @@ At the Design System Lead's request, listed the elements of the documentation si
 - Decided by the Design System Lead (chat):
   - The Workspace button (`primary`, icon `workspaces`) opens the UX playground until the Menu of widgets exists (B167); the separate UX playground button is removed from the header.
   - The spaces links leave the header: the spaces are chosen on the landing page (the logo) or in the "Spaces" item at the top of the side navigation, now shown on desktop too. The `navigation` skill and the Navigation structure page say so.
-  - On the UX playground there is no side navigation on desktop (the canvas uses the full width); below desktop the burger opens the "Spaces" item only, like Portfolio. Written in the `navigation` skill.
 - Checked in the browser: desktop and mobile header, Workspace button leads to the UX playground, no console error, `npm run typecheck` passes.
 
 **Files**
@@ -7267,7 +7058,6 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 ---
 
-## Step B195-1 — Site redesign: light landing page, text logo, Portfolio space
 
 **Date:** 2026-12-07
 
@@ -7276,7 +7066,6 @@ At the Design System Lead's request, listed the elements of the documentation si
 - A one-page mockup of the landing page was shown in the chat first; the Design System Lead validated the direction and chose the text-only logo.
 - Landing page: the avatar and the clouds background removed (`home-clouds.ts` deleted); light page, title in `text.brand`, tonal cards (`background.subtle`, `radius-16`, no border, no shadow, `background.brand-subtle` on hover). Semantic tokens only; no token or component created or changed.
 - Header: the brand is the site name in text; the Header component still asks for a logo, so a transparent pixel is passed and hidden in `docs.css` (until B196).
-- Navigation: Prototypes and Projects moved from the Design system space to the Portfolio space, which now has a side navigation; the Navigation structure page and the `navigation` skill updated.
 - Tickets created, decided by the Design System Lead (high, R11): B196 (Header: optional logo and modern look) and B197 (SideNavigation: modern look with a pill indicator).
 - `ds-compliance-audit`: 87 compliant, 21 non-compliant (1 new: the transparent pixel, covered by B196), 24 not in the design system (`audits/2026-12-07-B195-1.md`). Open question: remove or keep the token `size.home-avatar` (now unused).
 
@@ -7312,3 +7101,18 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `docs/src/AppShell.tsx`, `docs/src/docs.css`, `backlog/backlog.json`, `audits/2026-12-07-B195-3.md`, `STEPS.md`
+
+---
+
+## Step B198-2 — Portfolio removed from develop, Prototypes and Projects back under Design system
+
+**Date:** 2026-12-08
+
+**What was done**
+- Same removal as on `main` (Step B198-1) applied to `develop`: the Portfolio page, its styles and assets, the landing page card and the Portfolio space.
+- On `develop` the Portfolio space also held Prototypes and Projects (B195): both are back under **Design system**, after Components and before the UX playground, as Level 2 sections (decided by the Design System Lead). The landing page has one card, "Design system".
+- Asked by the Design System Lead: every other reference to the portfolio removed from the repository, history included: the 10 steps, the 9 audit reports and the 3 tickets (B138, B147, B148) that were only about it, and every other line or sentence mentioning it in `STEPS.md`, `audits/`, `releases/` and `backlog/backlog.json`. The counts of the older audit reports are not recomputed.
+
+**Files**
+- Removed: `docs/src/pages/PortfolioPage.tsx`, `assets/portfolio/`, 9 files of `audits/`
+- Changed: `docs/src/structure.ts`, `docs/src/App.tsx`, `docs/src/AppShell.tsx`, `docs/src/docs.css`, `docs/src/pages/NavigationPage.tsx`, `docs/src/pages/SectionPages.tsx`, `index.html`, `components/Header/guidelines.md`, `.claude/skills/navigation/SKILL.md`, `backlog/backlog.json`, `STEPS.md`, `releases/`, `audits/`
