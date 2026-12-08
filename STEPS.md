@@ -7101,5 +7101,3 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `docs/src/AppShell.tsx`, `docs/src/docs.css`, `backlog/backlog.json`, `audits/2026-12-07-B195-3.md`, `STEPS.md`
-
----
