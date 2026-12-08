@@ -6851,5 +6851,3 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `releases/R10.md`, `audits/2026-12-06-R10.md`, `audits/2026-12-06-R10-tokens.md`, `docs/src/work-time.json`, `STEPS.md`
-
----
