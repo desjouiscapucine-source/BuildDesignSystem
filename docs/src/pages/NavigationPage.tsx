@@ -76,13 +76,12 @@ const structure: NavNode = {
         { label: "Projects", level: 2, note: "one page per project (Level 3): user journey, then user flow and prototype" },
       ],
     },
-    { label: "Portfolio", level: 1, note: "experience, skills and education" },
   ],
 };
 
 const levelRows = [
   { level: 0, content: "Landing page" },
-  { level: 1, content: "Spaces: Design system, Portfolio (chosen on the landing page or in the \"Spaces\" item of the side navigation, not in the header)" },
+  { level: 1, content: "Spaces: Design system (chosen on the landing page or in the \"Spaces\" item of the side navigation, not in the header)" },
   { level: 2, content: "Sections of a space: Overview, Governance, Foundations, Components, Prototypes, Projects" },
   { level: 3, content: "Pages of a section (e.g. one prototype), or categories of components" },
   { level: 4, content: "Component pages only" },

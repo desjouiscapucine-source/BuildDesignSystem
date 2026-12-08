@@ -205,7 +205,7 @@ code {
 @media (min-width: 1024px) {
   /* The navigation stays in view while the page scrolls (below desktop the component places it over the page). */
   .ds-side-navigation.shell-nav { position: sticky; }
-  /* A space that is its own only page (Portfolio): no side navigation (B138). */
+  /* A space that is its own only page has no side navigation (B138). */
   .shell--single-page .ds-side-navigation.shell-nav { display: none; }
 }
 
@@ -790,59 +790,6 @@ body.playground-frame { padding: var(--space-24); }
 /* --breakpoint-desktop (1024px) */
 @media (min-width: 1024px) {
   .user-flow-boxes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
-
-/* ---------- Portfolio (B138) ---------- */
-/* page-content skill: the 12-column grid on the full width (no --size-content maximum), as the Backlog (B127). */
-.shell-content:has(.portfolio-content) { max-width: none; }
-.shell-content > :is(.portfolio-content, .portfolio-lead-row) { margin-top: 0; margin-bottom: 0; }
-/* Subtitle and external link buttons on one line, the buttons aligned right; they wrap below on small screens (B148). */
-.portfolio-lead-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-16); }
-/* page-header skill: the subtitle stays on one line, cut with an ellipsis as a safety net. */
-.portfolio-lead-row .lead { flex: 1 1 0; margin: 0; min-width: 0; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.portfolio-links { display: flex; flex-wrap: wrap; gap: var(--space-16); }
-/* Skills panel: groups of Tags on a subtle background (not a Card, so it is not read as an experience). */
-.portfolio-skills {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-16);
-  padding: var(--space-16);
-  border-radius: var(--radius-8);
-  background: var(--color-background-subtle);
-}
-.portfolio-skills h2 { margin: 0 0 var(--space-8); }
-.portfolio-tags { display: flex; flex-wrap: wrap; gap: var(--space-16); /* Tag guidelines */ margin: 0; padding: 0; list-style: none; }
-/* Cards stacked, full width of their column, 16px apart (card skill); the jump to a card stops below the sticky header. */
-.portfolio-content { display: flex; flex-direction: column; gap: var(--space-16); }
-.portfolio-cards { display: flex; flex-direction: column; gap: var(--space-16); }
-.portfolio-cards .ds-card { scroll-margin-top: calc(var(--doc-header-height) + var(--space-24)); }
-.portfolio-cards > .portfolio-education-title { margin: var(--space-24) 0 0; }
-.portfolio-section h3 { margin: 0 0 var(--space-8); }
-.portfolio-section ul { margin: 0; }
-.portfolio-section-note { color: var(--color-text-secondary); } /* same label style, secondary color */
-/* Desktop and above: --breakpoint-desktop (1024px) — skills panel on columns 1–3, cards on columns 4–9, the timeline
-   filling columns 10–12; panel and timeline fixed below the sticky header while the cards scroll (page-content skill,
-   with the skills panel approved 2026-11-14). */
-@media (min-width: 1024px) {
-  .portfolio-content {
-    display: grid;
-    grid-template-columns: repeat(var(--grid-columns-desktop), minmax(0, 1fr));
-    column-gap: var(--grid-gutter);
-    align-items: start;
-  }
-  .portfolio-skills,
-  .portfolio-timeline {
-    grid-row: 1;
-    position: sticky;
-    top: calc(var(--doc-header-height) + var(--space-24));
-  }
-  .portfolio-skills {
-    grid-column: 1 / span 3;
-    max-height: calc(100dvh - var(--doc-header-height) - 2 * var(--space-24));
-    overflow-y: auto;
-  }
-  .portfolio-cards { grid-column: 4 / span 6; grid-row: 1; }
-  .portfolio-timeline { grid-column: 10 / span 3; }
 }
 
 /* ---------- UX playground page (B130) ---------- */

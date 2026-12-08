@@ -155,16 +155,8 @@ const documentation: NavNode = {
   ],
 };
 
-const portfolio: NavNode = {
-  href: "#/portfolio",
-  label: "Portfolio",
-  icon: "work",
-  description: "Experience, skills and education",
-  children: [{ href: "#/portfolio", label: "Portfolio", icon: "work" }],
-};
-
 /** Level 1 spaces, in the order of the navigation skill. */
-export const spaces: NavNode[] = [documentation, portfolio];
+export const spaces: NavNode[] = [documentation];
 
 /** Nodes from the space down to the page at `href` (deepest match), or [] if the page is not in the structure. */
 export function pathTo(href: string, nodes: NavNode[] = spaces): NavNode[] {

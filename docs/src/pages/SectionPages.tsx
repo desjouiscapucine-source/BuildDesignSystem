@@ -113,4 +113,3 @@ export function PrototypesPage() {
   );
 }
 
-// Level 1 — Portfolio: content not defined yet.

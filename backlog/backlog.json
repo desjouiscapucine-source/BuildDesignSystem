@@ -1,5 +1,5 @@
 {
-  "$description": "Project backlog — source of truth for the Backlog page of the documentation site. status: todo | in-progress | done | rejected. priority (optional): high | medium | low. release (optional): R1, R2… (dates from releases: first release, then every everyDays days). origin: decided (Design System Lead) | proposal (suggested by Claude, approved in the chat).",
+  "$description": "Project backlog \u2014 source of truth for the Backlog page of the documentation site. status: todo | in-progress | done | rejected. priority (optional): high | medium | low. release (optional): R1, R2\u2026 (dates from releases: first release, then every everyDays days). origin: decided (Design System Lead) | proposal (suggested by Claude, approved in the chat).",
   "releases": {
     "first": "2026-11-06",
     "everyDays": 14,
@@ -12,7 +12,7 @@
       "category": "Foundations",
       "status": "done",
       "origin": "decided",
-      "description": "Design → Guidelines → Code → Prototype."
+      "description": "Design \u2192 Guidelines \u2192 Code \u2192 Prototype."
     },
     {
       "id": "B002",
@@ -110,7 +110,7 @@
       "category": "Foundations",
       "status": "done",
       "origin": "proposal",
-      "description": "Stacking order (dropdown, modal, tooltip…). Used on the documentation site: header, mobile navigation and skip link stacking (site-only values). The Timeline panel uses a raw z-index (100) until z-index tokens exist."
+      "description": "Stacking order (dropdown, modal, tooltip\u2026). Used on the documentation site: header, mobile navigation and skip link stacking (site-only values). The Timeline panel uses a raw z-index (100) until z-index tokens exist."
     },
     {
       "id": "B014",
@@ -290,7 +290,7 @@
           "decision": "changes-requested"
         },
         {
-          "feedback": "Validé tel quel",
+          "feedback": "Valid\u00e9 tel quel",
           "decision": "validated"
         }
       ],
@@ -311,7 +311,7 @@
       "category": "Tooling",
       "status": "done",
       "origin": "proposal",
-      "description": "One documentation page per category (colors, typography, spacing…)."
+      "description": "One documentation page per category (colors, typography, spacing\u2026)."
     },
     {
       "id": "B034",
@@ -375,7 +375,7 @@
       "category": "Skills",
       "status": "todo",
       "origin": "proposal",
-      "description": "Which semantic token to pick for each need (text, background, border, spacing, text style…), with examples."
+      "description": "Which semantic token to pick for each need (text, background, border, spacing, text style\u2026), with examples."
     },
     {
       "id": "B042",
@@ -424,7 +424,7 @@
       "category": "Components",
       "status": "todo",
       "origin": "proposal",
-      "description": "Propose a level (atom, molecule, organism…) for each component in the backlog, for approval."
+      "description": "Propose a level (atom, molecule, organism\u2026) for each component in the backlog, for approval."
     },
     {
       "id": "B048",
@@ -432,7 +432,7 @@
       "category": "Prototypes",
       "status": "done",
       "origin": "decided",
-      "description": "Decided: prototypes = user journeys built with components; templates and pages are independent layout references, with stages Design → Code → Prototype (no guidelines)."
+      "description": "Decided: prototypes = user journeys built with components; templates and pages are independent layout references, with stages Design \u2192 Code \u2192 Prototype (no guidelines)."
     },
     {
       "id": "B049",
@@ -831,7 +831,7 @@
       "category": "Components",
       "status": "todo",
       "origin": "decided",
-      "description": "ChipGroup (molecule): arranges the Chips (B030) and handles the selection — one chip selected at a time, always one. Horizontal scroll when the chips do not fit (chosen while it was Tabs, to confirm). Replaces the chips of the documentation site (Backlog filter, Design preview variant switch).",
+      "description": "ChipGroup (molecule): arranges the Chips (B030) and handles the selection \u2014 one chip selected at a time, always one. Horizontal scroll when the chips do not fit (chosen while it was Tabs, to confirm). Replaces the chips of the documentation site (Backlog filter, Design preview variant switch).",
       "stage": "design",
       "doneWhen": [
         "The documentation site uses ChipGroup (Backlog category filter, Design preview variant switch, Playground screen sizes)."
@@ -922,7 +922,7 @@
       "category": "Tooling",
       "status": "done",
       "origin": "decided",
-      "description": "Releases R1, R2… every two weeks on Friday, starting on 2026-11-06: each one is a batch of backlog tickets (field release). Release planning page in Governance, and a Release list on the Backlog page."
+      "description": "Releases R1, R2\u2026 every two weeks on Friday, starting on 2026-11-06: each one is a batch of backlog tickets (field release). Release planning page in Governance, and a Release list on the Backlog page."
     },
     {
       "id": "B104",
@@ -1414,7 +1414,7 @@
       "origin": "proposal",
       "description": "The headings inside the skill cards of the How to use skills page use an approved text style.",
       "why": "Found by the compliance audit of Step B139-1 (audits/2026-11-14-B139-1.md, finding 56): the headings of the skill body (h5, h6 since B139) have no text style, only font-size: inherit (docs.css), so their weight, line height and margins come from the browser, and ## and ### headings look the same.",
-      "scope": "docs/src/docs.css (.skill-card .ds-card-text :is(h5, h6)) and, if needed, cardBody in docs/src/skills.ts. Decisions asked first: which text style for these headings; whether ## and ### headings look different; whether the rule covers the Agents cards too (same skill-card class) or only the Skills page; whether the theme titles (h3) and the card titles (h4) may share the heading-5 look. Extended on 2026-11-14 (Design System Lead): also the sub-headings inside the Portfolio cards (docs/src/pages/PortfolioPage.tsx, h3 in the label style, approved for B138; finding 59 of audits/2026-11-14-B138-1.md). Extended on 2026-11-15 (Design System Lead, R2 release review, finding 63 of audits/2026-11-15-R2.md): the headings of the Agents cards — ## becomes h4 (docs/src/pages/AgentsPage.tsx), which has no site rule (browser defaults).",
+      "scope": "docs/src/docs.css (.skill-card .ds-card-text :is(h5, h6)) and, if needed, cardBody in docs/src/skills.ts. Decisions asked first: which text style for these headings; whether ## and ### headings look different; whether the rule covers the Agents cards too (same skill-card class) or only the Skills page; whether the theme titles (h3) and the card titles (h4) may share the heading-5 look. Extended on 2026-11-14 (Design System Lead): also the sub-headings inside the Portfolio cards (docs/src/pages/PortfolioPage.tsx, h3 in the label style, approved for B138; finding 59 of audits/2026-11-14-B138-1.md). Extended on 2026-11-15 (Design System Lead, R2 release review, finding 63 of audits/2026-11-15-R2.md): the headings of the Agents cards \u2014 ## becomes h4 (docs/src/pages/AgentsPage.tsx), which has no site rule (browser defaults).",
       "doneWhen": [
         "The headings of the skill body use the approved text style (its four tokens), as decided by the Design System Lead.",
         "The Agents page follows the decision about its cards.",
@@ -1523,7 +1523,7 @@
       "origin": "decided",
       "description": "The Portfolio page of the documentation site shows the experience of the Design System Lead with a Timeline and Cards.",
       "why": "Decided by the Design System Lead: the CV content goes on the Portfolio page (empty today, \"Nothing yet.\"), not in the WorkDescription prototype (B031).",
-      "scope": "docs/src/pages/SectionPages.tsx (PortfolioPage), laid out with the page-content and card skills. Content drafted with the Design System Lead on 2026-11-14 (Composant WorkDescription conversation), in English, design experience only, no contact details: header \"Capucine Desjouis\" / \"Product Designer · Design Systems · AI-assisted design\"; skills as Tags (to review); 4 steps: Product Designer — Tokywoky (2021 → May 2023), UX/UI Designer — Volunteer projects (Jul → Sep 2022), Product Designer · Design System PO — BNP Paribas (Sep 2023 → ongoing, Tag \"Ongoing\" info in its card), Lead Design System — mc2i (2024, in parallel); cards with images where mockups exist (Tokywoky: mockups recreated in Figma, B138-3), a bulleted list of tasks each. Still to decide: step order (most recent first? exception or rule change of page-content and TimelineStep guidelines), the AI part, the skills, the images. Month-year dates and \"Present\": B137.",
+      "scope": "docs/src/pages/SectionPages.tsx (PortfolioPage), laid out with the page-content and card skills. Content drafted with the Design System Lead on 2026-11-14 (Composant WorkDescription conversation), in English, design experience only, no contact details: header \"Capucine Desjouis\" / \"Product Designer \u00b7 Design Systems \u00b7 AI-assisted design\"; skills as Tags (to review); 4 steps: Product Designer \u2014 Tokywoky (2021 \u2192 May 2023), UX/UI Designer \u2014 Volunteer projects (Jul \u2192 Sep 2022), Product Designer \u00b7 Design System PO \u2014 BNP Paribas (Sep 2023 \u2192 ongoing, Tag \"Ongoing\" info in its card), Lead Design System \u2014 mc2i (2024, in parallel); cards with images where mockups exist (Tokywoky: mockups recreated in Figma, B138-3), a bulleted list of tasks each. Still to decide: step order (most recent first? exception or rule change of page-content and TimelineStep guidelines), the AI part, the skills, the images. Month-year dates and \"Present\": B137.",
       "doneWhen": [
         "The Portfolio page shows one card per timeline step with the content approved by the Design System Lead.",
         "The page follows the page-content and card checklists, or an approved exception."
@@ -1559,7 +1559,7 @@
       "origin": "proposal",
       "description": "The BNP Paribas projects imported in the Design System Lead's Figma file (All project) are anonymized and rebuilt with the design system.",
       "why": "Show the BNP Paribas work in the portfolio without any BNP Paribas branding or confidential content. Proposed by Claude, approved by the Design System Lead on 2026-11-14.",
-      "scope": "Figma file All project (personal account), section by section as given by the Design System Lead. First: the design system in Figma — variables (colors, spacing, radius, border width) and text styles with the names and values of tokens/primitives.json and tokens/semantic.json. Then, per section: BNP Paribas logo removed; colors bound to the design system variables; text in lorem ipsum (same length); amounts, rates, dates and numbers removed or neutral placeholders; client, company, user and product names replaced by generic placeholders; layout and structure kept.",
+      "scope": "Figma file All project (personal account), section by section as given by the Design System Lead. First: the design system in Figma \u2014 variables (colors, spacing, radius, border width) and text styles with the names and values of tokens/primitives.json and tokens/semantic.json. Then, per section: BNP Paribas logo removed; colors bound to the design system variables; text in lorem ipsum (same length); amounts, rates, dates and numbers removed or neutral placeholders; client, company, user and product names replaced by generic placeholders; layout and structure kept.",
       "doneWhen": [
         "The design system variables and text styles exist in the Figma file, with the same names and values as the tokens.",
         "Every section given by the Design System Lead has no BNP Paribas logo, color, text, name or amount left, and uses the design system variables and text styles.",
@@ -1678,7 +1678,7 @@
       "status": "done",
       "origin": "proposal",
       "description": "The save message of the Design preview tab is announced by screen readers and styled like the other error messages.",
-      "why": "Compliance audit finding 68 (audits/2026-11-15-B154-1.md): the \"Saved…\" and \"Could not save the change. Try again.\" messages are not announced (WCAG 4.1.3), and the error uses secondary text, unlike the Backlog error.",
+      "why": "Compliance audit finding 68 (audits/2026-11-15-B154-1.md): the \"Saved\u2026\" and \"Could not save the change. Try again.\" messages are not announced (WCAG 4.1.3), and the error uses secondary text, unlike the Backlog error.",
       "scope": "Design preview tab, on the local dev server: live-region role and style of the save message, and the value shown after a failed save. Decisions to ask first: role=\"alert\" or role=\"status\" for the error; same style as the Backlog error or secondary text; after a failed save, keep the tested value or go back to the saved one.",
       "doneWhen": [
         "The save message is announced by screen readers.",
@@ -1762,7 +1762,7 @@
       "origin": "proposal",
       "description": "The site's simulated tablet screens use the size.viewport-tablet tokens, like mobile and desktop.",
       "why": "Compliance audit finding 68 (audits/2026-11-19-B143-1.md): the Playground tab and the Prototype preview frames read the tablet width and height from breakpoint.tablet / breakpoint.desktop (media-query tokens), while size.viewport-tablet / size.viewport-tablet-height now exist for a simulated tablet screen (B143).",
-      "scope": "docs/src/PlaygroundTab.tsx (tablet screen size and its comment) and docs/src/pages/PrototypePage.tsx (tablet preview frame): width from size.viewport-tablet, height from size.viewport-tablet-height. Same values (768 × 1024): no visual change.",
+      "scope": "docs/src/PlaygroundTab.tsx (tablet screen size and its comment) and docs/src/pages/PrototypePage.tsx (tablet preview frame): width from size.viewport-tablet, height from size.viewport-tablet-height. Same values (768 \u00d7 1024): no visual change.",
       "doneWhen": [
         "The site's simulated tablet screens read size.viewport-tablet and size.viewport-tablet-height.",
         "Finding 68 is gone from the next compliance audit."
@@ -1848,12 +1848,12 @@
       "status": "in-progress",
       "origin": "proposal",
       "description": "A grid of tiles opened by a button, like the Google apps menu.",
-      "why": "Found while designing CommentMessage (B160), approved by the Design System Lead on 2026-11-22: the \"…\" button of a message opens its actions. Decided on 2026-11-23: the menu is a grid of icon tiles (like the Google apps menu), not a list, and it replaces the list of actions.",
+      "why": "Found while designing CommentMessage (B160), approved by the Design System Lead on 2026-11-22: the \"\u2026\" button of a message opens its actions. Decided on 2026-11-23: the menu is a grid of icon tiles (like the Google apps menu), not a list, and it replaces the list of actions.",
       "scope": "Design, guidelines and code of the Menu component, each stage approved by the Design System Lead (component skill). Menu (molecule) is a panel with a shadow holding a 3-column grid of MenuItem tiles (B184). Anatomy, variants, sizes, states and tokens are decided in the design stage, on component/Menu (never-invent). Related: Dropdown list (B057).",
       "doneWhen": [
         "The Menu design, guidelines and code are approved; meta.json status complete, version 1.0.",
         "The accessibility and token audits pass.",
-        "Menu is exported from @ds/components, ready for the \"…\" button of CommentMessage (B160)."
+        "Menu is exported from @ds/components, ready for the \"\u2026\" button of CommentMessage (B160)."
       ],
       "stage": "design",
       "priority": "high",
@@ -1918,7 +1918,7 @@
       "status": "done",
       "origin": "decided",
       "description": "A password login on the public site: once the Design System Lead logs in, the Backlog page becomes live-editable again, like the local work tool.",
-      "why": "Asked by the Design System Lead on 2026-11-22: the public site is a showcase (B152, read-only), but she also wants to use it as a real work tool — keep the showcase for visitors, and get the live, editable Backlog herself once logged in.",
+      "why": "Asked by the Design System Lead on 2026-11-22: the public site is a showcase (B152, read-only), but she also wants to use it as a real work tool \u2014 keep the showcase for visitors, and get the live, editable Backlog herself once logged in.",
       "scope": "A login control in the site header (one account, a password); the session is a signed cookie. Logged out: the site stays exactly as today (showcase, Backlog read-only, last release shown). Logged in: the Backlog page's menus (status, priority, release, stage) work again, saving straight to `develop` on GitHub through a new Netlify Function, the same change rules as the local dev server (B092). Not in scope: several accounts; the Branches page (needs a local git worktree, cannot run on Netlify); live editing of design tokens or work time on the public site (could follow the same pattern later, on request).",
       "doneWhen": [
         "Logged out, the public site looks and behaves exactly as before (B152): Backlog menus disabled, last release shown.",
@@ -2291,9 +2291,9 @@
       "release": "R6",
       "description": "The Hungry prototype gets a restaurant detail screen between the restaurants and the booking, and the booking asks for a first name and a last name.",
       "why": "The Design System Lead asked on 2026-12-06, after the brief of the UX/UI exercise (screen 1: restaurant detail, screen 2: booking). The prototype of B190 goes from the list straight to the booking, and the Figma frames now have the detail screen and the two name fields.",
-      "scope": "Included: a detail screen for each restaurant (hero with the logo mark, tags, description, address and opening hours, tonight's time slots, \"Réserver une table\"), the booking reached from it (back button to the detail, time slot chosen from the detail), \"Prénom\" and \"Nom\" fields instead of \"Nom\", the update of prototypes/hungry/spec.md. Address and opening hours are invented and to be validated. Not included: new components in the design system, changes to tokens, the Figma file (updated outside the repository).",
+      "scope": "Included: a detail screen for each restaurant (hero with the logo mark, tags, description, address and opening hours, tonight's time slots, \"R\u00e9server une table\"), the booking reached from it (back button to the detail, time slot chosen from the detail), \"Pr\u00e9nom\" and \"Nom\" fields instead of \"Nom\", the update of prototypes/hungry/spec.md. Address and opening hours are invented and to be validated. Not included: new components in the design system, changes to tokens, the Figma file (updated outside the repository).",
       "doneWhen": [
-        "Choosing a restaurant opens its detail screen; \"Réserver une table\" or a time slot opens the booking.",
+        "Choosing a restaurant opens its detail screen; \"R\u00e9server une table\" or a time slot opens the booking.",
         "The booking asks for a first name, a last name and a phone number, each with its error message.",
         "The confirmation shows the phone number entered.",
         "spec.md describes the three screens.",
@@ -2302,7 +2302,7 @@
       "prototype": "hungry",
       "iterations": [
         {
-          "feedback": "Restaurant detail screen between the list and the booking, Prénom and Nom fields, updated from the Figma frames. Address and opening hours are invented. Validated as is.",
+          "feedback": "Restaurant detail screen between the list and the booking, Pr\u00e9nom and Nom fields, updated from the Figma frames. Address and opening hours are invented. Validated as is.",
           "decision": "validated"
         }
       ]
@@ -2317,7 +2317,7 @@
       "release": "R7",
       "description": "The Hungry prototype follows the updated Figma screens: the detail screen gets the menu section and a carousel of dishes, and the booking gets a date picker.",
       "why": "The Design System Lead updated the Figma screens of the UX/UI exercise on 2026-12-06 (menu, carousel, date picker, booking with the chosen slot) and asked to update the prototype like the mockups and to publish it.",
-      "scope": "Included: on the detail screen, \"La carte\" (a section that opens and closes, open at first: the menu in three groups and a carousel of three illustrated dishes with captions and dots, for Chez Marcel only) and \"Réserver une table\"; in the booking, the \"Jour\" date picker (native date input in a field with a calendar icon) and 20h00 chosen at first; spec.md updated. Address, hours, menu, prices and illustrations are invented. Not included: a Date picker or Disclosure component in the design system, menus for the other restaurants, the Figma file.",
+      "scope": "Included: on the detail screen, \"La carte\" (a section that opens and closes, open at first: the menu in three groups and a carousel of three illustrated dishes with captions and dots, for Chez Marcel only) and \"R\u00e9server une table\"; in the booking, the \"Jour\" date picker (native date input in a field with a calendar icon) and 20h00 chosen at first; spec.md updated. Address, hours, menu, prices and illustrations are invented. Not included: a Date picker or Disclosure component in the design system, menus for the other restaurants, the Figma file.",
       "doneWhen": [
         "The detail screen shows the menu section (open at first, it opens and closes) and the carousel of three dishes.",
         "The booking has a date picker and opens with 20h00 chosen.",
@@ -2342,7 +2342,7 @@
       "release": "R8",
       "description": "The Hungry prototype follows the updated Figma detail screen: a rating, the nearest metro with its line badges, an address that opens the map, reviews, and a booking button fixed at the bottom of the screen.",
       "why": "The Design System Lead improved the detail screen in Figma on 2026-12-06 after a review of the UX criteria of the exercise (the booking button was too far down for a 5-minute journey; useful information for a Parisian was missing) and asked to update the prototype like the mockups.",
-      "scope": "Included: on the detail screen, the rating line, the nearest metro row with the badges of the lines (official colors of the Paris metro lines 1 and 11, kept as data in data.ts, decided by the Design System Lead: not design system tokens), the address as a link that opens Apple Maps, a Reviews section, and the \"Réserver une table\" button in a bar fixed at the bottom of the screen; spec.md updated. For Chez Marcel only (rating, metro, reviews). Rating, reviews and metro are invented. Not included: new tokens or components in the design system, the Figma file.",
+      "scope": "Included: on the detail screen, the rating line, the nearest metro row with the badges of the lines (official colors of the Paris metro lines 1 and 11, kept as data in data.ts, decided by the Design System Lead: not design system tokens), the address as a link that opens Apple Maps, a Reviews section, and the \"R\u00e9server une table\" button in a bar fixed at the bottom of the screen; spec.md updated. For Chez Marcel only (rating, metro, reviews). Rating, reviews and metro are invented. Not included: new tokens or components in the design system, the Figma file.",
       "doneWhen": [
         "The detail screen shows the rating, the metro row with the badges of lines 1 and 11, and the Reviews section.",
         "The address opens Apple Maps on that address.",
@@ -2356,6 +2356,21 @@
           "feedback": "Detail screen with the rating (in a pill), the address link to the map, the metro with its line badges, the reviews and a fixed booking button; fixed Confirmer button in the booking; the phone fits the window. More color was tried and reverted. Validated as is.",
           "decision": "validated"
         }
+      ]
+    },
+    {
+      "id": "B198",
+      "title": "Portfolio moved to its own repository",
+      "category": "Tooling",
+      "status": "done",
+      "origin": "decided",
+      "description": "The Portfolio space of the documentation site is removed and lives in its own private repository, desjouiscapucine-source/Portfolio.",
+      "why": "Asked by the Design System Lead on 2026-12-08: the portfolio is not part of the design system documentation.",
+      "scope": "Included: a standalone Vite app in the new repository (PortfolioPage, its images, a copy of the tokens and of the components it uses: Button, Card, IconButton, ImageViewer, Tag, Timeline, TimelineStep); removal of the page, its styles and assets/portfolio from this repository, of the landing page card and of the Portfolio space of the navigation (structure.ts, NavigationPage, navigation skill). Pushed directly to main as asked by the Design System Lead (exception to the release rule), then to develop. Not included: the open tickets about the portfolio content, the Spaces item of the side navigation (kept).",
+      "doneWhen": [
+        "The Portfolio repository builds and shows the same page.",
+        "The documentation site no longer has a Portfolio space and npm run build passes.",
+        "main and develop both have the change."
       ]
     }
   ]
