@@ -2362,6 +2362,21 @@
         "npm run typecheck and npm run build pass."
       ],
       "stage": "code"
+    },
+    {
+      "id": "B198",
+      "title": "Portfolio moved to its own repository",
+      "category": "Tooling",
+      "status": "done",
+      "origin": "decided",
+      "description": "The Portfolio space of the documentation site is removed and lives in its own private repository, desjouiscapucine-source/Portfolio.",
+      "why": "Asked by the Design System Lead on 2026-12-08: the portfolio is not part of the design system documentation.",
+      "scope": "Included: a standalone Vite app in the new repository (PortfolioPage, its images, a copy of the tokens and of the components it uses: Button, Card, IconButton, ImageViewer, Tag, Timeline, TimelineStep); removal of the page, its styles and assets/portfolio from this repository, of the landing page card and of the Portfolio space of the navigation (structure.ts, NavigationPage, navigation skill). Pushed directly to main as asked by the Design System Lead (exception to the release rule), then to develop. Not included: the open tickets about the portfolio content, the Spaces item of the side navigation (kept).",
+      "doneWhen": [
+        "The Portfolio repository builds and shows the same page.",
+        "The documentation site no longer has a Portfolio space and npm run build passes.",
+        "main and develop both have the change."
+      ]
     }
   ]
 }
