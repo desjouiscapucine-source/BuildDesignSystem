@@ -23,7 +23,7 @@
 | Do | Don't |
 | -- | ----- |
 | Actions available on every page: Workspace, log in. | An action of one page only (e.g. Save) in the bar: it belongs to the page. |
-| The brand leads home; the spaces are chosen on the landing page. | Navigation links (Docs, Portfolio, Blog) in the bar: use the SideNavigation. |
+| The brand leads home; the spaces are chosen on the landing page. | Navigation links (Docs, Blog) in the bar: use the SideNavigation. |
 | Icon buttons, each with an accessible name. | Text buttons in the actions zone. |
 
 ## Content guidelines

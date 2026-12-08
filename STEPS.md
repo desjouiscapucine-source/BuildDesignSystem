@@ -7069,7 +7069,7 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **What was done**
 - The Portfolio space of the documentation site now lives in its own private repository, `desjouiscapucine-source/Portfolio`: a standalone Vite app with the page, its images, a copy of the tokens and of the 7 components it uses (Button, Card, IconButton, ImageViewer, Tag, Timeline, TimelineStep).
-- Removed from this repository: the Portfolio page and its styles, `assets/portfolio/`, the landing page card, the Portfolio space of the navigation (`structure.ts`, Navigation structure page, `navigation` skill). The old `#/portfolio` address opens the Overview.
+- Removed from this repository: the Portfolio page and its styles, `assets/portfolio/`, the landing page card, the Portfolio space of the navigation. The old `#/portfolio` address opens the Overview.
 - Asked by the Design System Lead to push straight to `main` (exception to the release rule), then to `develop` so the next release does not bring the portfolio back. Ticket B198 created for it (no priority, no release).
 
 **Files**

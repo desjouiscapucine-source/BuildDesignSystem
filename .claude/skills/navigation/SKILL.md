@@ -16,7 +16,7 @@ Talk about the navigation in levels. **Level 0** is the landing page.
 | Level | Content |
 | ----- | ------- |
 | **Level 0** | Landing page |
-| **Level 1** | Spaces: Design system (the Portfolio space moved to its own repository, `desjouiscapucine-source/Portfolio`, 2026-12-08) |
+| **Level 1** | Spaces: Design system |
 | **Level 2** | Sections of a space: Overview, Governance, Foundations, Components, Prototypes, Projects |
 | **Level 3** | Pages of a section (e.g. one prototype), or categories of components |
 | **Level 4** | Component pages only |
