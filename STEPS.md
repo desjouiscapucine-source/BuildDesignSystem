@@ -6853,16 +6853,3 @@ At the Design System Lead's request, listed the elements of the documentation si
 - `releases/R10.md`, `audits/2026-12-06-R10.md`, `audits/2026-12-06-R10-tokens.md`, `docs/src/work-time.json`, `STEPS.md`
 
 ---
-
-## Step B198-1 — Portfolio moved to its own repository
-
-**Date:** 2026-12-08
-
-**What was done**
-- The Portfolio space of the documentation site now lives in its own private repository, `desjouiscapucine-source/Portfolio`: a standalone Vite app with the page, its images, a copy of the tokens and of the 7 components it uses (Button, Card, IconButton, ImageViewer, Tag, Timeline, TimelineStep).
-- Removed from this repository: the Portfolio page and its styles, `assets/portfolio/`, the landing page card, the Portfolio space of the navigation. The old `#/portfolio` address opens the Overview.
-- Asked by the Design System Lead to push straight to `main` (exception to the release rule), then to `develop` so the next release does not bring the portfolio back. Ticket B198 created for it (no priority, no release). Then, as asked, every other reference removed from the repository, history included (the 10 steps, the 9 audit reports and the 3 tickets B138, B147, B148 that were only about it, and every other line or sentence mentioning it in `STEPS.md`, `audits/`, `releases/` and `backlog/backlog.json`).
-
-**Files**
-- Removed: `docs/src/pages/PortfolioPage.tsx`, `assets/portfolio/`
-- Changed: `docs/src/App.tsx`, `docs/src/AppShell.tsx`, `docs/src/structure.ts`, `docs/src/docs.css`, `docs/src/pages/NavigationPage.tsx`, `docs/src/pages/SectionPages.tsx`, `index.html`, `.claude/skills/navigation/SKILL.md`, `backlog/backlog.json`, `STEPS.md`
