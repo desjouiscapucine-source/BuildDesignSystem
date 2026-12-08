@@ -7101,3 +7101,20 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `docs/src/AppShell.tsx`, `docs/src/docs.css`, `backlog/backlog.json`, `audits/2026-12-07-B195-3.md`, `STEPS.md`
+
+---
+
+## Step R11-1 — Release R11
+
+**Date:** 2026-12-08
+
+**What was done**
+- Release R11, off-calendar (planned 2027-03-26), asked by the Design System Lead. Validated by the Design System Lead in the chat.
+- `develop` merged into `main` (fast-forward) and tagged `R11`. It adds Menu 1.0, MenuItem 1.0, Header 1.1, SideNavigation 1.2 and NavigationItem 1.2 (B167, B184, B195, B196, B197), the documentation site redesign, the removal of the Branches page and the move of the Portfolio to its own repository (B198).
+- Release note `releases/R11.md`; `npm run work-time` saved `docs/src/work-time.json`.
+- Audits: `audits/2026-12-08-R11.md` (no new finding) and `audits/2026-12-08-R11-tokens.md` (0 failure; `--ds-menu-shift` covered by the runtime-property exception).
+
+**Files**
+- `releases/R11.md`, `audits/2026-12-08-R11.md`, `audits/2026-12-08-R11-tokens.md`, `docs/src/work-time.json`, `STEPS.md`
+
+---
