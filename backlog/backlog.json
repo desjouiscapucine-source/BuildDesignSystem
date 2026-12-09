@@ -2362,6 +2362,26 @@
         "npm run typecheck and npm run build pass."
       ],
       "stage": "code"
+    },
+    {
+      "id": "B198",
+      "title": "SideNavigation: new design",
+      "category": "Components",
+      "status": "in-progress",
+      "origin": "decided",
+      "priority": "medium",
+      "release": "R12",
+      "description": "The SideNavigation component gets a new design, as shown by the Design System Lead.",
+      "why": "The Design System Lead wants to change the look of the SideNavigation (complete, version 1.2) from a reference they provide.",
+      "scope": "Included: the design of the SideNavigation and of its NavigationItem, from the reference given by the Design System Lead; spec, design preview, and the guidelines and code that the change touches; version and changelog. Not included: any token or value decided without the Design System Lead's approval (each is its own decision).",
+      "doneWhen": [
+        "The new design is approved by the Design System Lead at each stage it touches (design, guidelines, code).",
+        "The accessibility and token audits pass.",
+        "The version and changelog of the component are updated.",
+        "The documentation site shows the new SideNavigation.",
+        "npm run typecheck and npm run build pass."
+      ],
+      "stage": "design"
     }
   ]
 }
