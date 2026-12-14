@@ -2383,7 +2383,7 @@
       "id": "B200",
       "title": "Agent: component plan runner",
       "category": "Tooling",
-      "status": "in-progress",
+      "status": "done",
       "origin": "decided",
       "priority": "high",
       "description": "An agent that builds a list of components from a plan of decisions approved before it runs.",

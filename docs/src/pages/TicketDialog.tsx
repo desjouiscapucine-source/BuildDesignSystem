@@ -5,7 +5,8 @@ import { decisionLabels, prototypeSpecs, statusLabels, type BacklogItem } from "
 
 // One backlog ticket, opened in a modal over the Backlog page (#/backlog/<id>, navigation skill: the detail of a
 // Level 3 page opens in a modal). Its content follows the ticket skill: Goal, Why, Scope, Done when (B114);
-// for a prototype, also Users, User journey and Components used (B116), its specification and its iterations.
+// for a prototype, also Users, User journey and Components used (B116), its specification and its iterations;
+// for a component built from a plan, its plan (B200).
 export function TicketDialog({
   id,
   items,
@@ -39,6 +40,7 @@ export function TicketDialog({
   const meta = [item.id, item.category, statusLabels[item.status], item.priority && `Priority ${item.priority}`, item.release]
     .filter(Boolean)
     .join(" · ");
+  const planStageLabels = { design: "Design", guidelines: "Guidelines", code: "Code" };
   const notWritten = <p className="empty">Not written yet.</p>;
   const list = (entries: string[] | undefined, ordered = false) => {
     if (!entries?.length) return notWritten;
@@ -94,6 +96,25 @@ export function TicketDialog({
           <h3>Done when</h3>
           {list(item.doneWhen)}
         </section>
+
+        {item.plan && (
+          <section>
+            <h3>Plan</h3>
+            <p>
+              <Tag tone={item.plan.approved ? "success" : "warning"}>
+                {item.plan.approved ? `Approved ${item.plan.approved}` : "Draft"}
+              </Tag>
+            </p>
+            {item.plan.dependsOn?.length ? <p>Depends on: {item.plan.dependsOn.join(", ")}</p> : null}
+            {(["design", "guidelines", "code"] as const).map((stage) =>
+              item.plan?.[stage] ? (
+                <Card key={stage} title={planStageLabels[stage]} headingLevel={4}>
+                  <Markdown source={item.plan[stage]!} />
+                </Card>
+              ) : null,
+            )}
+          </section>
+        )}
 
         {item.prototype && (
           <>

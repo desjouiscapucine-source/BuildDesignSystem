@@ -22,6 +22,7 @@ Branches, ticket IDs, reservation and commits are in the `git-workflow` skill; w
 | `release` | `R1`, `R2`… or absent (not planned) | **Asked at creation**, with the priority; see `release-planning` |
 | `stage` | `design` / `guidelines` / `code` | Components only, same value as `meta.json` `status` |
 | `prototype`, `iterations` | Folder name; reviews (`feedback` + `decision` `changes-requested` / `validated`) | Prototypes only — see `prototypes/README.md` |
+| `plan` | `approved`, `dependsOn`, `design`, `guidelines`, `code` | Components only, for a plan run (`component-plan`) |
 | `users`, `journey`, `components`, `missingComponents` | Users, User journey, Components used (and missing) | Prototypes only (`ticket` skill) |
 
 ## Ticket content

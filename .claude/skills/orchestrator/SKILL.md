@@ -48,6 +48,7 @@ Every task starts here. This skill **only dispatches**: it says which child skil
 | A persona is written, reviewed or changed | `persona` + `never-invent` |
 | A user flow is written, reviewed or changed | `user-flow` + `never-invent` |
 | A defect of the documentation site is reported or a fix of the site is asked (no effect on components or tokens) | `fix` + `git-workflow` + `backlog` |
+| Several components to build from a plan; the plan of a component ticket is written, approved or run | `component-plan` (runs the `ds-component-builder` agent) + `component` + `never-invent` + `git-workflow` |
 | A documentation site compliance ticket is worked on | `git-workflow` (runs the `ds-compliance-fix` agent) + `never-invent` + the skills the ticket touches |
 
 No trigger matches → follow `CLAUDE.md` only.

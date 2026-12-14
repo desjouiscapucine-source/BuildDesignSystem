@@ -7131,3 +7131,21 @@ At the Design System Lead's request, listed the elements of the documentation si
 
 **Files**
 - `CLAUDE.md`, `backlog/backlog.json`, `STEPS.md`
+
+---
+
+## Step B200-1 — Agent ds-component-builder: build components from an approved plan
+
+**Date:** 2026-12-14
+
+**What was done**
+- The Design System Lead wants to define a list of components in a plan, approve it, then let an agent build them. Decisions (chat): the plan holds **pre-approved decisions** (the agent writes them, never decides, and stops on a gap); **one component = one branch + one folder**; the plan lives **in the ticket** (`plan` field). Validated by the Design System Lead.
+- New agent `.claude/agents/ds-component-builder.md`: builds one component (spec and design preview, guidelines, code) from its ticket's plan, in `components/<Name>/` and its export only; gaps reported as questions, git read-only, checks `tokens`, `typecheck`, `build`.
+- New skill `component-plan`: the `plan` field (`approved`, `dependsOn`, `design`, `guidelines`, `code`), how it is written with the question tool and approved, the run (dependency order, one worktree per component, background agents for independent components), the accessibility and token audits, one review per component, the end of the component as usual.
+- `CLAUDE.md` (Agents, Skills): second exception to "agents read and propose only". Orchestrator dispatch table, `backlog` and `ticket` skills updated.
+- Documentation site: `plan` typed in `docs/src/backlog.ts`; the ticket modal shows a **Plan** section (Tag Approved / Draft, depends on, one Card per stage). The Agents page lists the new agent on its own.
+- B200 set to `done`.
+- `ds-compliance-audit`: 83 compliant, 22 non-compliant, 23 not in the design system; 2 new findings (#88, #89: spacing in the Plan section of the modal), not fixed in this step (`audits/2026-12-14-B200-1.md`).
+
+**Files**
+- `.claude/agents/ds-component-builder.md`, `.claude/skills/component-plan/SKILL.md`, `.claude/skills/orchestrator/SKILL.md`, `.claude/skills/backlog/SKILL.md`, `.claude/skills/ticket/SKILL.md`, `CLAUDE.md`, `docs/src/backlog.ts`, `docs/src/pages/TicketDialog.tsx`, `backlog/backlog.json`, `audits/2026-12-14-B200-1.md`, `STEPS.md`

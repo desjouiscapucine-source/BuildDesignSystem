@@ -17,6 +17,20 @@ export interface Iteration {
   decision: IterationDecision;
 }
 
+/** Plan of a component ticket (B200, component-plan skill): the decisions approved before a plan run. */
+export interface ComponentPlan {
+  /** Date the Design System Lead approved the plan (YYYY-MM-DD); absent = draft, cannot run. */
+  approved?: string;
+  /** Components to complete first. */
+  dependsOn?: string[];
+  /** Markdown: decisions of the Design stage. */
+  design?: string;
+  /** Markdown: decisions of the Guidelines stage (absent for templates and pages). */
+  guidelines?: string;
+  /** Markdown: decisions of the Code stage. */
+  code?: string;
+}
+
 export interface BacklogItem {
   id: string;
   title: string;
@@ -47,6 +61,8 @@ export interface BacklogItem {
   prototype?: string;
   /** Prototype tickets: history of the iterations, oldest first. */
   iterations?: Iteration[];
+  /** Component tickets built by a plan run (B200). */
+  plan?: ComponentPlan;
 }
 
 export const statusLabels: Record<BacklogStatus, string> = {

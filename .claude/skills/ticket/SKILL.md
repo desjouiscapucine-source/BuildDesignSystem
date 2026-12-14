@@ -36,6 +36,10 @@ A prototype is a user journey built with the coded components (`prototypes/READM
 - Also the fields of every prototype ticket (`backlog` skill): `prototype` (folder name) and `iterations` (reviews).
 - The ticket says **what** the journey is; the detail of each screen (components and real content) and the final acceptance criteria are in `prototypes/<folder>/spec.md`, written with the Design System Lead before building the screens (`prototype-setup`).
 
+### Components built from a plan (B200)
+
+A component ticket built by a plan run also has a **Plan** (`plan` field): the decisions of each stage approved before the run, and the components it depends on. Its fields and how it is written, approved and run: the `component-plan` skill.
+
 ## 3. Writing rules
 
 - In English, short sentences.
@@ -49,6 +53,7 @@ A click on a ticket of the Backlog page (`/docs/#/backlog`) opens it in a modal 
 1. The menus of its card (status, priority, release, stage).
 2. Goal, Why — then, for a prototype, Users, User journey, Components used — then Scope, Done when. A part not written yet shows "Not written yet."
 3. For a prototype: its specification (`spec.md`) and its iterations.
+4. For a component with a plan: the plan (approval date, depends on, Design, Guidelines, Code).
 
 Built in `docs/src/pages/TicketDialog.tsx`; the fields are typed in `docs/src/backlog.ts`. A new part → add it to both, and to this skill.
 
