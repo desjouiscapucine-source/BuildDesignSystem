@@ -7118,3 +7118,16 @@ At the Design System Lead's request, listed the elements of the documentation si
 - `releases/R11.md`, `audits/2026-12-08-R11.md`, `audits/2026-12-08-R11-tokens.md`, `docs/src/work-time.json`, `STEPS.md`
 
 ---
+
+---
+
+## Step B199-1 — CLAUDE.md: Never invent section completed
+
+**Date:** 2026-12-14
+
+**What was done**
+- The Never invent section of `CLAUDE.md` now carries the key points of the `never-invent` skill: explicit approval only, how to ask, what needs no question, and how to handle unapproved content already in the project. It still points to the skill for the full rule. Decided and validated by the Design System Lead.
+- Ticket B199 created (medium, R12) and set to `done`.
+
+**Files**
+- `CLAUDE.md`, `backlog/backlog.json`, `STEPS.md`

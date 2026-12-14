@@ -31,7 +31,10 @@
 ## Never invent — always ask
 - **Never invent a design system decision** (token values or names, palettes, typography, spacing, component anatomy/variants/states, guidelines, naming). Always ask the Design System Lead first, and wait for an explicit answer.
 - Derived values (a palette scale from a base color, a type scale…) are decisions too: ask first.
-- Proposals may be shown, but are written into `tokens/`, `components/` or `prototypes/` only once approved.
+- Proposals may be shown, but are written into `tokens/`, `components/` or `prototypes/` only once approved. Silence, "ok" to something else or approval of a previous item is not approval.
+- **How to ask**: say what is missing and why, offer 2–4 options labelled as proposals (recommend one if clear), ask related questions together, wait for an explicit answer.
+- **Without asking**: technical implementation that does not change what the design system *is* (build scripts, file structure, types, the docs site's own code), applying a decision exactly as given, and *reporting* a check (e.g. a failing contrast) without fixing the value.
+- Something unapproved already in the project: flag it and ask whether to keep, change or remove it. Once decided, write it exactly as given and log it in `STEPS.md` as made or approved by the Design System Lead.
 - Full rule: `.claude/skills/never-invent/SKILL.md`.
 
 ## Token naming

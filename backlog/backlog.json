@@ -2362,6 +2362,22 @@
         "npm run typecheck and npm run build pass."
       ],
       "stage": "code"
+    },
+    {
+      "id": "B199",
+      "title": "CLAUDE.md: complete the Never invent section",
+      "category": "Skills",
+      "status": "done",
+      "origin": "decided",
+      "priority": "medium",
+      "release": "R12",
+      "description": "The Never invent section of CLAUDE.md carries the key points of the never-invent skill: explicit approval, how to ask, what Claude may do without asking, and what to do with something unapproved already in the project.",
+      "why": "CLAUDE.md is loaded in every session: the Design System Lead wants the rule to be visible there, not only in the skill (2026-12-14).",
+      "scope": "Included: the Never invent section of CLAUDE.md, still pointing to the skill for the full rule. Not included: changes to the never-invent skill itself.",
+      "doneWhen": [
+        "The Never invent section of CLAUDE.md states the rule, how to ask, what needs no question and how to handle unapproved content.",
+        "The section still points to .claude/skills/never-invent/SKILL.md."
+      ]
     }
   ]
 }
