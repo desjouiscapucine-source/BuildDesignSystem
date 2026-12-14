@@ -2395,6 +2395,23 @@
         "Claude runs the plan one component per branch and folder, in dependency order, with the accessibility and token audits, and shows each result to the Design System Lead before any commit.",
         "CLAUDE.md, the orchestrator skill and the Agents page state the new exception."
       ]
+    },
+    {
+      "id": "B201",
+      "title": "Documentation site: spacing in the ticket modal",
+      "category": "Tooling",
+      "status": "todo",
+      "origin": "proposal",
+      "priority": "medium",
+      "release": "R12",
+      "description": "The Plan section and the Markdown blocks of the ticket modal get the spacing of the Card rule.",
+      "why": "Compliance audit of B200-1 (audits/2026-12-14-B200-1.md), findings 88 and 89: the Plan stage cards touch each other, the Tag and \"Depends on\" lines have no space, and the paragraphs and lists rendered by Markdown in the modal (Plan, prototype Specification) have no space between them, because .ticket p, ul, ol have no margin.",
+      "scope": "docs.css only: Plan cards stacked 16px apart (like .ticket-iterations), space between the Tag, \"Depends on\" and the first card; Markdown blocks spaced inside the modal. Decision asked first: the spacing of the Markdown blocks (16px like the Card text rule?). Not included: other findings of the audit.",
+      "doneWhen": [
+        "The Plan cards are 16px apart, with space above them (card skill).",
+        "The paragraphs and lists of a plan stage and of a prototype specification are spaced in the modal.",
+        "Findings 88 and 89 are compliant in the next ds-compliance-audit."
+      ]
     }
   ]
 }
