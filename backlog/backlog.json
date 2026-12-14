@@ -2378,6 +2378,23 @@
         "The Never invent section of CLAUDE.md states the rule, how to ask, what needs no question and how to handle unapproved content.",
         "The section still points to .claude/skills/never-invent/SKILL.md."
       ]
+    },
+    {
+      "id": "B200",
+      "title": "Agent: component plan runner",
+      "category": "Tooling",
+      "status": "in-progress",
+      "origin": "decided",
+      "priority": "high",
+      "description": "An agent that builds a list of components from a plan of decisions approved before it runs.",
+      "why": "Creating components one by one, with a question round at every section, is slow. The Design System Lead wants to define a list of components in a plan, approve it, then let an agent build them.",
+      "scope": "Included: a plan field on component tickets (the pre-approved decisions of each stage, the dependencies), the ds-component-builder agent in .claude/agents/ that writes the files of one component in components/<Name>/ from its plan only and stops on any gap, a component-plan skill (how the plan is written, approved and run: one branch and one folder per component, in dependency order), the exception written in CLAUDE.md and the rule shown on the Agents page, the plan shown in the ticket modal. Not included: commits or merges by the agent, new tokens, skipping the accessibility and token audits or the Design System Lead's validation of the result.",
+      "doneWhen": [
+        "A component ticket can hold a plan, shown in its modal on the Backlog page.",
+        "The agent builds one component from its plan, in components/<Name>/ only, and reports every gap as a question instead of guessing.",
+        "Claude runs the plan one component per branch and folder, in dependency order, with the accessibility and token audits, and shows each result to the Design System Lead before any commit.",
+        "CLAUDE.md, the orchestrator skill and the Agents page state the new exception."
+      ]
     }
   ]
 }
